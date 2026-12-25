@@ -314,6 +314,7 @@ install_msg:"Install NetPilot on your home screen",install_btn:"Install"}};
 
 let S={lang:"ar",live:false,info:null,wifi:null,devices:[],speed:null,events:[],notifs:[],cur:null,search:"",prevMacs:null,unread:0,agentBase:null};
 const $=s=>document.querySelector(s);
+   const $$=s=>[...document.querySelectorAll(s)];
 const t=k=>(I18N[S.lang][k]??k);
 const fmt=(k,...a)=>{let s=t(k);a.forEach((v,i)=>s=s.replace("{"+(i+1)+"}",v));return s};
 function toast(m,type=""){const d=document.createElement("div");d.className="toast "+type;d.textContent=m;$("#toasts").appendChild(d);setTimeout(()=>d.remove(),2800)}

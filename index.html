@@ -215,9 +215,11 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:20px;height:20px;b
 .profile b{font-size:15px;display:block}
 .vrow{display:flex;align-items:center;gap:10px;padding:13px 14px;border-top:1px solid var(--line);font-size:13.5px}
 .vrow:first-child{border-top:none}
-.vrow .val{margin-inline-start:auto;color:var(--mut);font-weight:700;font-size:12.5px}
+.vrow .val{margin-inline-start:auto;color:var(--mut);font-weight:700;font-size:12.5px;display:flex;align-items:center;gap:4px}
 .vrow .val.grn{color:var(--green)}
 .vrow .ic{width:18px;height:18px;color:#aeb6cc}
+.vrow .ibtn{width:26px;height:26px}
+.vrow .ibtn .ic{width:14px;height:14px}
 .danger{width:100%;padding:13px;border-radius:12px;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.4);color:var(--red);font-weight:800;font-size:14px;margin-top:10px;display:flex;align-items:center;justify-content:center;gap:8px}
 .danger:disabled{opacity:.6}
 .danger.wait::after{content:"…";animation:pulse 1s infinite}
@@ -229,7 +231,6 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:20px;height:20px;b
 .bnav button.active{color:var(--cyan)}
 .bnav button.active .ic{filter:drop-shadow(0 0 7px rgba(0,229,255,.7))}
 .bnav button.active::after{content:"";position:absolute;bottom:2px;width:4px;height:4px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
-/* AUTH */
 .auth{position:absolute;inset:0;z-index:40;background:var(--bg);overflow-y:auto;transition:opacity .5s,visibility .5s}
 .auth.gone{opacity:0;visibility:hidden;pointer-events:none}
 .auth::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(320px 240px at 85% 8%,rgba(0,229,255,.10),transparent),radial-gradient(320px 260px at 15% 95%,rgba(139,92,246,.12),transparent)}
@@ -358,7 +359,6 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:20px;height:20px;b
 </svg>
 
 <div class="phone">
-  <!-- ================= AUTH ================= -->
   <div class="auth" id="auth">
     <button class="a-lang" id="a-lang">English</button>
     <div class="a-wrap">
@@ -367,8 +367,8 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:20px;height:20px;b
         <h1 class="a-title">NetPilot</h1>
         <p class="a-sub" data-t="lg_sub"></p>
         <div class="detect"><span class="dot"></span>
-          <span><span data-t="lg_detected"></span>: <span class="ltr">Huawei EchoLife DN8245V</span><br>
-          <span class="mut ltr" style="font-weight:600" id="det-ip">192.168.1.1</span> <span class="mut" style="font-weight:600">• GPON ONT</span></span></div>
+          <span><span data-t="lg_detected"></span>: <span class="ltr">Huawei DN8245V — WEAACB34</span><br>
+          <span class="mut ltr" style="font-weight:600" id="det-ip">192.168.1.1</span> <span class="mut" style="font-weight:600">• GPON • MAC 60:7E:CD:AA:CB:34</span></span></div>
         <form id="login-form" novalidate>
           <div class="a-field"><svg class="ic lead"><use href="#i-globe"/></svg>
             <input id="lg-ip" class="ltr" value="192.168.1.1" data-tp="lg_ip"></div>
@@ -390,7 +390,7 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:20px;height:20px;b
       <div class="cn" id="cn-box">
         <div class="radar"><svg class="ic ric"><use href="#i-router"/></svg></div>
         <div class="cn-model ltr">Huawei EchoLife DN8245V</div>
-        <div class="cn-ip ltr" id="cn-ip">192.168.1.1 • GPON</div>
+        <div class="cn-ip ltr" id="cn-ip">192.168.1.1 • GPON • WEAACB34</div>
         <div class="steps" id="cn-steps"></div>
         <div class="cn-bar"><b id="cn-fill"></b></div>
       </div>
@@ -410,7 +410,7 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:20px;height:20px;b
   <main id="screens">
     <section class="screen active" id="sc-home">
       <button class="card netpill" id="net-pill">
-        <svg class="ic"><use href="#i-wifi"/></svg><span id="net-name">Home_Network</span>
+        <svg class="ic"><use href="#i-wifi"/></svg><span id="net-name">WEAACB34</span>
         <svg class="ic chev"><use href="#i-chev"/></svg></button>
       <div class="banner" id="pause-banner">
         <svg class="ic"><use href="#i-pause"/></svg><span data-t="banner_paused"></span>
@@ -489,10 +489,10 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:20px;height:20px;b
       <button class="bigbtn" id="sp-btn" data-t="start_test"></button>
       <div class="stitle"><span data-t="wifi_set"></span></div>
       <div class="card wrow cy"><svg class="ic wic"><use href="#i-wifi"/></svg>
-        <span><b>2.4 GHz</b><span class="mut ltr" id="ch24"></span></span>
+        <span><b class="ltr">WEAACB34 • 2.4 GHz</b><span class="mut ltr" id="ch24"></span></span>
         <span class="end"><span class="dot"></span></span></div>
       <div class="card wrow vi"><svg class="ic wic"><use href="#i-wifi"/></svg>
-        <span><b>5 GHz</b><span class="mut ltr">Ch 149 • 800 Mbps</span></span>
+        <span><b class="ltr">WEAACB34 • 5 GHz</b><span class="mut ltr">Ch 149 • 800 Mbps</span></span>
         <span class="end"><span class="dot"></span></span></div>
       <div class="card wrow"><svg class="ic wic" style="color:#60a5fa"><use href="#i-userplus"/></svg>
         <b data-t="guest_net"></b>
@@ -555,10 +555,21 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:20px;height:20px;b
         <span><b>Admin</b><span class="mut ltr">admin@netpilot.app</span></span>
         <span class="pill green" style="margin-inline-start:auto">Pro</span>
       </div>
+      <div class="alert" id="defpass-alert" style="display:none;margin:0 0 4px"><svg class="ic"><use href="#i-alert"/></svg>
+        <span><b data-t="sec_warn"></b><span class="mut" style="display:block" data-t="sec_warn_sub"></span></span>
+        <button id="defpass-fix" data-t="ch_pass"></button></div>
       <div class="stitle" data-t="router_info"></div>
       <div class="card" style="padding:0 14px">
-        <div class="vrow"><svg class="ic"><use href="#i-router"/></svg><span data-t="model"></span><span class="val ltr">Huawei EchoLife DN8245V</span></div>
-        <div class="vrow"><svg class="ic"><use href="#i-globe"/></svg><span data-t="ip_local"></span><span class="val ltr" id="set-ip">192.168.1.1</span></div>
+        <div class="vrow"><svg class="ic"><use href="#i-router"/></svg><span data-t="model"></span><span class="val ltr">Huawei DN8245V</span></div>
+        <div class="vrow"><svg class="ic"><use href="#i-globe"/></svg><span data-t="ip_local"></span><span class="val ltr">https://192.168.1.1</span></div>
+        <div class="vrow"><svg class="ic"><use href="#i-router"/></svg><span>MAC</span><span class="val ltr">60:7E:CD:AA:CB:34</span></div>
+        <div class="vrow"><svg class="ic"><use href="#i-check"/></svg><span data-t="sn"></span><span class="val ltr">485754433403A37C</span></div>
+        <div class="vrow"><svg class="ic"><use href="#i-wifi"/></svg><span data-t="ssid"></span>
+          <span class="val ltr">WEAACB34 <button class="ibtn" data-copy="WEAACB34"><svg class="ic"><use href="#i-copy"/></svg></button></span></div>
+        <div class="vrow"><svg class="ic"><use href="#i-lock"/></svg><span data-t="wkey"></span>
+          <span class="val ltr"><span id="wkey-txt">••••••••</span>
+            <button class="ibtn" id="wkey-eye"><svg class="ic"><use href="#i-eye"/></svg></button>
+            <button class="ibtn" data-copy="3403a37c"><svg class="ic"><use href="#i-copy"/></svg></button></span></div>
         <div class="vrow"><svg class="ic"><use href="#i-check"/></svg><span data-t="firmware"></span><span class="val ltr">V5R0C00S035</span></div>
         <div class="vrow"><svg class="ic"><use href="#i-wave"/></svg><span data-t="pon"></span><span class="val ltr">GPON</span></div>
         <div class="vrow"><svg class="ic"><use href="#i-shield"/></svg><span data-t="ont_status"></span><span class="val grn" data-t="ont_ok"></span></div>
@@ -578,7 +589,7 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:20px;height:20px;b
         <span class="mut" id="lang-val" style="margin-inline-start:8px">English</span></div>
       <div class="stitle" data-t="about"></div>
       <div class="card" style="padding:0 14px">
-        <div class="vrow"><svg class="ic"><use href="#i-spark"/></svg><span data-t="version"></span><span class="val ltr">1.2.0 (NetPilot)</span></div>
+        <div class="vrow"><svg class="ic"><use href="#i-spark"/></svg><span data-t="version"></span><span class="val ltr">1.3.0 (NetPilot)</span></div>
         <button class="vrow" id="row-support" style="width:100%"><svg class="ic"><use href="#i-bell"/></svg><span data-t="support"></span><span class="val"><svg class="ic chev"><use href="#i-chev"/></svg></span></button>
       </div>
       <button class="danger2" id="set-logout"><svg class="ic"><use href="#i-out"/></svg><span data-t="set_logout"></span></button>
@@ -606,10 +617,11 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:20px;height:20px;b
     <div class="mhead"><h3 data-t="qr_title"></h3><button class="ibtn" data-close><svg class="ic"><use href="#i-x"/></svg></button></div>
     <p class="mut" style="text-align:center" data-t="qr_sub"></p>
     <div class="qrbox"><canvas id="qr-canvas" width="180" height="180"></canvas></div>
+    <p class="passline" style="margin-bottom:6px"><span data-t="qr_ssid"></span><span class="ltr">WEAACB34</span></p>
     <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:6px">
       <span class="end"><label class="sw"><input type="checkbox" id="qr-sw" checked><i></i></label></span>
       <b style="font-size:13px" data-t="guest_net"></b></div>
-    <p class="passline"><span data-t="qr_pass"></span><span class="ltr" id="qr-pass">Guest@2026</span>
+    <p class="passline"><span data-t="qr_pass"></span><span class="ltr" id="qr-pass">3403a37c</span>
       <button class="ibtn" id="qr-copy"><svg class="ic"><use href="#i-copy"/></svg></button></p>
   </div></div>
   <div class="ov center" id="m-add"><div class="dlg">
@@ -624,7 +636,7 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:20px;height:20px;b
   <div class="ov center" id="m-pass"><div class="dlg">
     <div class="mhead"><h3 data-t="pass_title"></h3><button class="ibtn" data-close><svg class="ic"><use href="#i-x"/></svg></button></div>
     <div class="field"><label data-t="pass_new"></label>
-      <input id="pass-input" class="ltr" value="NetPilot@2026" required minlength="8"></div>
+      <input id="pass-input" class="ltr" value="3403a37c" required minlength="8"></div>
     <button class="btn gho" id="pass-gen" style="width:100%;margin-bottom:10px" data-t="generate"></button>
     <div class="btnrow"><button class="btn pri" id="pass-save" data-t="save"></button><button class="btn gho" data-close data-t="cancel"></button></div>
   </div></div>
@@ -670,15 +682,15 @@ alert_sub:"جهاز غير معروف (MAC: 8F:2A:…) اتحظر الساعة {
 par_title:"الرقابة الأبوية",manage_all:"إدارة الكل",online:"متصل",offline:"غير متصل",
 bedtime:"وقت النوم {1}",study:"وضع المذاكرة فعال",left_of:"متبقي {1} من {2} ساعة",
 safe_search:"البحث الآمن",ad_block:"حجب الإعلانات",firewall:"مستوى الجدار الناري",low:"منخفض",med:"متوسط",high:"مرتفع",
-set_title:"الإعدادات",router_info:"معلومات الراوتر",model:"الموديل",ip_local:"عنوان الإدارة",firmware:"Firmware",
+set_title:"الإعدادات",router_info:"معلومات الراوتر",model:"الموديل",ip_local:"صفحة الإدارة",firmware:"Firmware",
 uptime:"وقت التشغيل",reboot:"إعادة تشغيل الراوتر",rebooting:"جاري إعادة التشغيل",lang_row:"اللغة",
 multi:"الراوترات المحفوظة",add_router:"إضافة راوتر",about:"عن التطبيق",version:"الإصدار",support:"الدعم الفني",
 pass_title:"تغيير كلمة السر",pass_new:"كلمة السر الجديدة",generate:"⚡ توليد كلمة قوية",save:"حفظ",cancel:"إلغاء",
-qr_title:"شبكة الضيوف",qr_sub:"امسح الكود للاتصال بدون كتابة كلمة سر",qr_pass:"كلمة السر:",
+qr_title:"مشاركة الواي فاي",qr_sub:"امسح الكود للاتصال بشبكة WEAACB34 بدون كتابة كلمة سر",qr_pass:"كلمة السر:",qr_ssid:"اسم الشبكة:",
 add_title:"إضافة جهاز",add_name:"اسم الجهاز",add_type:"النوع",
 cf_reboot:"إعادة تشغيل الراوتر؟",cf_reboot_sub:"هيتم قطع الاتصال حوالي دقيقتين",yes:"تأكيد",
 notif_title:"الإشعارات",clear:"تعليم الكل كمقروء",
-n1:"جهاز جديد اتصل: PlayStation 5",n2:"اكتمل النسخ الاحتياطي للإعدادات",n3:"تحديث Firmware V5R0C00S036 متاح للـ DN8245V",
+n1:"جهاز جديد اتصل: PlayStation 5",n2:"اكتمل النسخ الاحتياطي للإعدادات",n3:"تحديث Firmware V5R0C00S036 متاح لراوترك",
 as_title:"المساعد الذكي",as_sub:"شغّل تشخيص سريع أو اسأل",as_diag:"ليه النت بطيء؟",as_opt:"حسّن القناة",as_sec:"تقرير الأمان",
 a_conn:"{1} اتصل بالشبكة",a_test:"اكتمل اختبار السرعة",a_scan:"فحص الأمان: كل شيء سليم",a_block:"تم حظر جهاز مجهول",
 a_reboot:"الراوتر رجع للعمل بعد إعادة تشغيل",a_pass:"تم تغيير كلمة سر الـWiFi",
@@ -688,17 +700,19 @@ t_pass:"تم تغيير كلمة السر بنجاح 🔐",t_reboot:"جاري إ
 t_added:"تم إضافة {1}",t_channel:"تم التحويل لقناة {1} 📡",t_copied:"تم النسخ 📋",
 t_test:"خلص الاختبار: {1} Mbps تنزيل",t_resume_first:"استأنف الإنترنت الأول!",t_lang:"تم تبديل اللغة",
 t_kid_on:"الحماية اشتغلت لـ {1}",t_kid_off:"الحماية اتوقفت لـ {1}",t_router:"تم التبديل إلى {1}",t_soon:"قريبًا في نسخة Pro ✨",
-lg_sub:"شبكتك في إيدك.. بيانات راوترك الحقيقي بس",lg_detected:"راوتر مكتشف",lg_ip:"عنوان الراوتر (IP)",
+lg_sub:"شبكتك في إيدك — راوترك الحقيقي مظبوط جاهز",lg_detected:"راوترك المكتشف",lg_ip:"عنوان الراوتر (IP)",
 lg_user:"اسم المستخدم",lg_pass:"كلمة السر",lg_remember:"افتكرني",lg_forgot:"نسيت كلمة السر؟",
 lg_btn:"تسجيل الدخول",lg_bio:"دخول سريع بالبصمة",lg_checking:"جاري التحقق...",
-lg_note:"اكتب بيانات الدخول الحقيقية لصفحة إدارة الراوتر (مطبوعة على الاستيكر تحت الراوتر أو اللي انت غيّرتها). بتتحفظ مشفّرة على جهازك فقط ومش بتبعت لأي سيرفر خارجي.",
+lg_note:"البيانات متعبية تلقائيًا من استيكر الراوتر بتاعك (DN8245V). تقدر تعدّلها لو غيّرتها قبل كده. بتتحفظ مشفّرة على جهازك فقط.",
 lg_fill:"اكمل كل البيانات الأول",lg_err:"الراوتر رفض بيانات الدخول",lg_welcome:"منور تاني! 👋",
-fg_title:"استعادة كلمة السر",fg_sub:"ادخل على صفحة إدارة الراوتر واضغط «نسيت كلمة السر»، أو دوس زر RESET في ضهر الراوتر 10 ثواني.",
-t_verified:"تم التحقق من الراوتر الحقيقي ✅",t_local:"وضع محلي: بياناتك اتحفظت ودخلت — شغّل agent.py للاتصال الحي",
+fg_title:"استعادة كلمة السر",fg_sub:"ادخل على https://192.168.1.1 واضغط «نسيت كلمة السر»، أو دوس زر RESET في ضهر الراوتر 10 ثواني.",
+t_verified:"تم التحقق من الراوتر الحقيقي ✅",t_local:"وضع محلي: دخلت ببيانات راوترك — شغّل agent.py للاتصال الحي",
 conn_mode:"حالة الاتصال",reconnect:"🔄 إعادة الاتصال بالراوتر",
 mode_local:"محلي (حفظ على الجهاز)",mode_live:"متصل بالراوتر مباشرة",
-cn_title:"جاري الاتصال...",fiber_title:"صحة الفايبر (GPON)",fiber_rx:"قدرة الإشارة الضوئية",
-set_logout:"تسجيل الخروج",pon:"نوع الاتصال",ont_status:"حالة الـ ONT",ont_ok:"يعمل (O5)",opt_power:"قدرة الإشارة"},
+fiber_title:"صحة الفايبر (GPON)",fiber_rx:"قدرة الإشارة الضوئية",
+set_logout:"تسجيل الخروج",pon:"نوع الاتصال",ont_status:"حالة الـ ONT",ont_ok:"يعمل (O5)",opt_power:"قدرة الإشارة",
+sn:"السيريال (SN)",ssid:"اسم الشبكة (SSID)",wkey:"باسورد الواي فاي",web:"صفحة الإدارة",
+sec_warn:"الراوتر لسه بكلمة سر المصنع!",sec_warn_sub:"أي حد عرف الاستيكر يدخل إعداداتك — غيّرها دلوقتي"},
 en:{nav_home:"Home",nav_dev:"Devices",nav_speed:"Speed",nav_sec:"Security",nav_set:"Settings",
 latency:"Latency",q_pause:"Pause Internet",q_guest:"Guest WiFi",q_parent:"Parental Controls",q_test:"Run Speed Test",
 st_dev:"Connected Devices",st_status:"Network Status",st_excellent:"Excellent",st_paused:"Paused",
@@ -716,15 +730,15 @@ alert_sub:"Unknown device (MAC: 8F:2A:…) blocked at {1}",view:"View",
 par_title:"Parental Controls",manage_all:"Manage All",online:"Online",offline:"Offline",
 bedtime:"Bedtime {1}",study:"Study Mode ON",left_of:"{1} left of {2}h",
 safe_search:"Safe Search",ad_block:"Ad Blocking",firewall:"Firewall Level",low:"Low",med:"Medium",high:"High",
-set_title:"Settings",router_info:"Router Info",model:"Model",ip_local:"Admin IP",firmware:"Firmware",
+set_title:"Settings",router_info:"Router Info",model:"Model",ip_local:"Admin page",firmware:"Firmware",
 uptime:"Uptime",reboot:"Reboot Router",rebooting:"Rebooting",lang_row:"Language",
 multi:"Saved Routers",add_router:"Add Router",about:"About",version:"Version",support:"Support",
 pass_title:"Change WiFi Password",pass_new:"New Password",generate:"⚡ Generate Strong",save:"Save",cancel:"Cancel",
-qr_title:"Guest WiFi",qr_sub:"Scan to join without typing a password",qr_pass:"Password:",
+qr_title:"Share WiFi",qr_sub:"Scan to join WEAACB34 without typing a password",qr_pass:"Password:",qr_ssid:"Network name:",
 add_title:"Add Device",add_name:"Device Name",add_type:"Type",
 cf_reboot:"Reboot router?",cf_reboot_sub:"Connection will drop for ~2 minutes",yes:"OK",
 notif_title:"Notifications",clear:"Mark all as read",
-n1:"New device connected: PlayStation 5",n2:"Settings backup completed",n3:"Firmware V5R0C00S036 available for DN8245V",
+n1:"New device connected: PlayStation 5",n2:"Settings backup completed",n3:"Firmware V5R0C00S036 available for your router",
 as_title:"Smart Assistant",as_sub:"Run a quick diagnosis or ask",as_diag:"Why is my internet slow?",as_opt:"Optimize Channel",as_sec:"Security Report",
 a_conn:"{1} connected to network",a_test:"Speed test completed",a_scan:"Security scan: all clear",a_block:"Unknown device blocked",
 a_reboot:"Router back online after reboot",a_pass:"WiFi password changed",
@@ -734,33 +748,39 @@ t_pass:"Password changed successfully 🔐",t_reboot:"Rebooting router...",t_reb
 t_added:"{1} added",t_channel:"Switched to channel {1} 📡",t_copied:"Copied 📋",
 t_test:"Test done: {1} Mbps down",t_resume_first:"Resume internet first!",t_lang:"Language switched",
 t_kid_on:"Protection ON for {1}",t_kid_off:"Protection OFF for {1}",t_router:"Switched to {1}",t_soon:"Coming in Pro ✨",
-lg_sub:"Your network in your palm — real router credentials only",lg_detected:"Router detected",lg_ip:"Router IP",
+lg_sub:"Your network in your palm — your real router preconfigured",lg_detected:"Your detected router",lg_ip:"Router IP",
 lg_user:"Username",lg_pass:"Password",lg_remember:"Remember me",lg_forgot:"Forgot password?",
 lg_btn:"Sign In",lg_bio:"Quick biometric login",lg_checking:"Verifying...",
-lg_note:"Enter the real admin credentials of your router (printed on the sticker under it, or the ones you set). They are stored encrypted on your device only and never sent to any external server.",
+lg_note:"Fields are prefilled from your router sticker (DN8245V). Edit them if you changed them before. Stored encrypted on your device only.",
 lg_fill:"Fill all fields first",lg_err:"Router rejected the credentials",lg_welcome:"Welcome back! 👋",
-fg_title:"Reset password",fg_sub:"Open the router admin page and tap “Forgot password”, or hold the RESET button on the back for 10 seconds.",
-t_verified:"Real router verified ✅",t_local:"Local mode: credentials saved & signed in — run agent.py for live link",
+fg_title:"Reset password",fg_sub:"Open https://192.168.1.1 and tap “Forgot password”, or hold the RESET button on the back for 10 seconds.",
+t_verified:"Real router verified ✅",t_local:"Local mode: signed in with your router data — run agent.py for live link",
 conn_mode:"Connection mode",reconnect:"🔄 Reconnect to router",
 mode_local:"Local (on-device)",mode_live:"Live to router",
-cn_title:"Connecting...",fiber_title:"Fiber Health (GPON)",fiber_rx:"Optical signal power",
-set_logout:"Log Out",pon:"PON Mode",ont_status:"ONT Status",ont_ok:"Operational (O5)",opt_power:"Optical Power"}};
+fiber_title:"Fiber Health (GPON)",fiber_rx:"Optical signal power",
+set_logout:"Log Out",pon:"PON Mode",ont_status:"ONT Status",ont_ok:"Operational (O5)",opt_power:"Optical Power",
+sn:"Serial (SN)",ssid:"Network name (SSID)",wkey:"WiFi password",web:"Admin page",
+sec_warn:"Router still on factory password!",sec_warn_sub:"Anyone with the sticker can access your settings — change it now"}};
 const AS_LINES={
-ar:{diag:["› فحص الاتصال بالراوتر DN8245V... تم","› قياس الاستجابة... 12ms","› فحص ازدحام القنوات... القناة 6 مزدحمة","› فحص الأجهزة الساحبة... PS5 بيسحب 40MB/s"],
+ar:{diag:["› فحص الاتصال بالراوتر DN8245V (192.168.1.1)... تم","› قياس الاستجابة... 12ms","› فحص ازدحام القنوات... القناة 6 مزدحمة","› فحص الأجهزة الساحبة... PS5 بيسحب 40MB/s"],
 diag_r:"💡 الحل: فعّل وضع الجيمر أو حوّل جهازك لقناة 11 الأسرع.",
 opt:["› مسح القنوات 1-11... تم","› مقارنة الأداء... تم"],opt_r:"✅ تم التحويل لقناة 11 — تحسّن متوقع 35%.",
 sec:["› فحص تشفير WPA3... فعّال","› فحص الأجهزة المجهولة... لا يوجد","› فحص المنافذ المفتوحة... 3 منافذ آمنة"],sec_r:"🛡️ شبكتك آمنة: 92/100."},
-en:{diag:["› Checking link to DN8245V... OK","› Measuring latency... 12ms","› Scanning channels... Ch 6 congested","› Checking heavy devices... PS5 pulling 40MB/s"],
+en:{diag:["› Checking link to DN8245V (192.168.1.1)... OK","› Measuring latency... 12ms","› Scanning channels... Ch 6 congested","› Checking heavy devices... PS5 pulling 40MB/s"],
 diag_r:"💡 Fix: enable Gamer Mode or move to channel 11.",
 opt:["› Scanning channels 1-11... done","› Comparing performance... done"],opt_r:"✅ Switched to channel 11 — ~35% gain expected.",
 sec:["› Checking WPA3... active","› Unknown devices... none","› Open ports... 3 (safe)"],sec_r:"🛡️ Your network is safe: 92/100."}};
 const CN_LINES={
-ar:["جاري الاتصال بـ {1}...","التحقق من هوية GPON ONT... الحالة O5 ✓","قراءة إعدادات الـWiFi والأجهزة المتصلة...","تمت المزامنة — أهلًا بيك!"],
-en:["Connecting to {1}...","Verifying GPON ONT identity... state O5 ✓","Reading WiFi settings & connected devices...","Sync complete — welcome!"]};
+ar:["جاري الاتصال بـ {1}...","التحقق من هوية GPON ONT... الحالة O5 ✓","قراءة إعدادات WEAACB34 والأجهزة المتصلة...","تمت المزامنة — أهلًا بيك!"],
+en:["Connecting to {1}...","Verifying GPON ONT identity... state O5 ✓","Reading WEAACB34 settings & devices...","Sync complete — welcome!"]};
 
+/* ===== بيانات راوترك الحقيقية من الاستيكر ===== */
+const LABEL={model:"Huawei DN8245V",ip:"192.168.1.1",web:"https://192.168.1.1",
+ user:"admin",pass:"3403A37C",ssid:"WEAACB34",wkey:"3403a37c",
+ mac:"60:7E:CD:AA:CB:34",sn:"485754433403A37C"};
 const AGENT="http://127.0.0.1:8787";
 const state={lang:"ar",paused:false,guest:true,filter:"all",search:"",routerIdx:0,live:false,
-routers:["Home_Network (DN8245V)","Office_Net"],curChannel:5,
+routers:["WEAACB34 (DN8245V)","Office_Net"],curChannel:5,
 channels:[82,64,55,48,40,88,35,44,50,58,90],
 devices:[
  {id:1,name:"iPhone 15 Pro",type:"phone",ip:"192.168.1.105",band:"5GHz",speed:12.4,online:true,blocked:false},
@@ -787,23 +807,26 @@ function toast(msg,type=""){const d=document.createElement("div");d.className="t
 function ago(min){if(min<1)return t("now");if(min<60)return fmt("ago_m",min);return fmt("ago_h",Math.round(min/60))}
 function openM(id){$(id).classList.add("open")}function closeM(id){$(id).classList.remove("open")}
 function addActivity(ic,cls,key,args=[]){state.activity.unshift({ic,cls,key,args,min:0});renderActivity()}
+function copyTxt(v){(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>toast(t("t_copied"),"okg")).catch(()=>toast(t("t_copied"),"okg"))}
 
-/* ===== AUTH: بيانات حقيقية، بدون رفض تجريبي ===== */
+/* ===== AUTH ===== */
 function savedCreds(){try{return JSON.parse(decodeURIComponent(escape(atob(localStorage.getItem("np_creds")||""))))}catch(e){return null}}
 function saveCreds(c){localStorage.setItem("np_creds",btoa(unescape(encodeURIComponent(JSON.stringify(c)))))}
 function setCreds(c){$("#lg-ip").value=c.ip;$("#lg-user").value=c.user;$("#lg-pass").value=c.pass;$("#det-ip").textContent=c.ip}
-function currentCreds(){return{ip:$("#lg-ip").value.trim()||"192.168.1.1",user:$("#lg-user").value.trim(),pass:$("#lg-pass").value}}
+function currentCreds(){return{ip:$("#lg-ip").value.trim()||LABEL.ip,user:$("#lg-user").value.trim(),pass:$("#lg-pass").value}}
 async function askAgent(c){try{const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),2600);
  const r=await fetch(AGENT+"/api/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(c),signal:ctl.signal});
  clearTimeout(to);return await r.json()}catch(e){return null}}
 async function pingAgent(){try{const r=await fetch(AGENT+"/api/ping");return await r.json()}catch(e){return null}}
 function setConnMode(live){state.live=!!live;const el=$("#conn-mode");if(el){el.textContent=live?t("mode_live"):t("mode_local");el.className="val"+(live?" grn":"")}}
+function checkDefaultPass(){const c=savedCreds()||currentCreds();
+ $("#defpass-alert").style.display=(c.pass===LABEL.pass)?"flex":"none"}
 function doLogin(c){
  const btn=$("#lg-btn");btn.disabled=true;btn.classList.add("loading");
  btn.querySelector("[data-t]").textContent=t("lg_checking");$("#lg-err").classList.remove("show");
  askAgent(c).then(res=>{
   btn.disabled=false;btn.classList.remove("loading");btn.querySelector("[data-t]").textContent=t("lg_btn");
-  if(res&&!res.ok){ /* الراوتر الحقيقي نفسه رفض — دي رسالة الراوتر مش رسالة تجريبية */
+  if(res&&!res.ok){
    $("#lg-err").textContent=(res.msg||t("lg_err")).slice(0,90);$("#lg-err").classList.add("show");
    $("#login-form").classList.add("shake");setTimeout(()=>$("#login-form").classList.remove("shake"),450);
    toast(t("lg_err"),"err");return}
@@ -813,19 +836,19 @@ function doLogin(c){
  })}
 function showConnect(ip){
  $("#login-box").classList.add("hide");$("#cn-box").classList.add("show");
- $("#cn-ip").textContent=ip+" • GPON";
+ $("#cn-ip").textContent=ip+" • GPON • "+LABEL.ssid;
  const lines=CN_LINES[state.lang].map(l=>l.replace("{1}",ip));
  const box=$("#cn-steps");box.innerHTML="";
  lines.forEach(l=>box.innerHTML+=`<div class="step"><span class="sic"><svg class="ic"><use href="#i-check"/></svg></span><span>${l}</span></div>`);
  $$("#cn-steps .step").forEach((s,i)=>setTimeout(()=>{s.classList.add("done");$("#cn-fill").style.width=((i+1)/lines.length*100)+"%"},650*(i+1)));
  setTimeout(enterApp,650*lines.length+700)}
 function enterApp(){$("#auth").classList.add("gone");localStorage.setItem("np_session","1");
- const c=savedCreds()||currentCreds();$("#set-ip").textContent=c.ip;
- toast(t("lg_welcome"),"okg")}
+ const c=savedCreds()||currentCreds();$("#set-ip")&&($("#set-ip").textContent=c.ip);
+ checkDefaultPass();toast(t("lg_welcome"),"okg")}
 $("#login-form").onsubmit=e=>{e.preventDefault();const c=currentCreds();
  if(!c.user||!c.pass||!c.ip){$("#lg-err").textContent=t("lg_fill");$("#lg-err").classList.add("show");toast(t("lg_fill"),"err");return}
  doLogin(c)};
-$("#lg-ip").oninput=e=>$("#det-ip").textContent=e.target.value||"192.168.1.1";
+$("#lg-ip").oninput=e=>$("#det-ip").textContent=e.target.value||LABEL.ip;
 $("#lg-eye").onclick=()=>{const p=$("#lg-pass");const show=p.type==="password";
  p.type=show?"text":"password";
  $("#lg-eye").querySelector("use").setAttribute("href",show?"#i-eyeoff":"#i-eye")};
@@ -841,6 +864,14 @@ $("#set-reconnect").onclick=async e=>{const b=e.currentTarget;b.disabled=true;b.
  const c=savedCreds()||currentCreds();const res=await askAgent(c);
  setConnMode(!!(res&&res.ok));b.disabled=false;b.textContent=t("reconnect");
  toast(res&&res.ok?t("t_verified"):t("t_local"),res&&res.ok?"okg":"")};
+
+/* ===== Label extras ===== */
+$$("[data-copy]").forEach(b=>b.onclick=()=>copyTxt(b.dataset.copy));
+let wkeyShown=false;
+$("#wkey-eye").onclick=()=>{wkeyShown=!wkeyShown;
+ $("#wkey-txt").textContent=wkeyShown?LABEL.wkey:"••••••••";
+ $("#wkey-eye").querySelector("use").setAttribute("href",wkeyShown?"#i-eyeoff":"#i-eye")};
+$("#defpass-fix").onclick=()=>openM("#m-pass");
 
 /* ===== i18n ===== */
 function setLang(l){state.lang=l;applyI18n();toast(t("t_lang"),"okg")}
@@ -955,9 +986,8 @@ function startTest(){
    const e=1-Math.pow(1-p,3);const v=Math.round(target*e);
    $("#sp-val").textContent=v;setGauge($("#sp-fill"),$("#sp-needle"),Math.min(v/400,1));
    if(p<1)raf=requestAnimationFrame(step);
-   else if(!uP())phaseT.push(setTimeout(()=>ramp(true),350));
+   else if(!up)phaseT.push(setTimeout(()=>ramp(true),350));
    else finish()})()}
- function uP(){return $("#sp-phase").textContent===t("sp_up")}
  function finish(){testing=false;$("#sp-btn").textContent=t("start_test");$("#sp-btn").classList.remove("running");
   toast(fmt("t_test",$("#sp-val").textContent),"okg");addActivity("i-speed","c","a_test")}
 }
@@ -987,22 +1017,22 @@ $("#add-form").onsubmit=e=>{e.preventDefault();
  closeM("#m-add");$("#add-name").value="";toast(fmt("t_added",name),"okg");
  addActivity("i-phone","g","a_conn",[name]);renderDevices();renderHome()};
 
-/* ===== Pause / Guest ===== */
+/* ===== Pause / Guest / QR ===== */
 function setPaused(p){state.paused=p;$("#pause-banner").classList.toggle("show",p);
  $("#qa-pause").classList.toggle("on",p);
  if(p)stopTest();renderDevices();renderHome();
  toast(p?t("t_paused"):t("t_resumed"),p?"err":"okg")}
 $("#qa-pause").onclick=()=>setPaused(!state.paused);
 $("#resume-btn").onclick=()=>setPaused(false);
-$("#qa-guest").onclick=()=>{openM("#m-qr");drawQR()};
+$("#qa-guest").onclick=()=>{openM("#m-qr");drawQR("WIFI:T:WPA;S:"+LABEL.ssid+";P:"+LABEL.wkey+";;")};
 function syncGuest(v){state.guest=v;$("#guest-sw").checked=v;$("#qr-sw").checked=v;
  toast(v?t("t_guest_on"):t("t_guest_off"),v?"okg":"err")}
 $("#guest-sw").onchange=e=>syncGuest(e.target.checked);
 $("#qr-sw").onchange=e=>syncGuest(e.target.checked);
-$("#qr-copy").onclick=()=>{const v=$("#qr-pass").textContent;
- (navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>toast(t("t_copied"),"okg")).catch(()=>toast(t("t_copied"),"okg"))};
-function drawQR(){const cv=$("#qr-canvas"),ctx=cv.getContext("2d"),n=21,s=cv.width/n;
- let seed=42;const R=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
+$("#qr-copy").onclick=()=>copyTxt(LABEL.wkey);
+function drawQR(text){const cv=$("#qr-canvas"),ctx=cv.getContext("2d"),n=21,s=cv.width/n;
+ let seed=0;for(const ch of text)seed=(seed*31+ch.charCodeAt(0))>>>0;
+ const R=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
  ctx.clearRect(0,0,cv.width,cv.height);ctx.fillStyle="#00e5ff";
  const finder=(x,y)=>{for(let i=0;i<7;i++)for(let j=0;j<7;j++){const edge=i===0||i===6||j===0||j===6,core=i>=2&&i<=4&&j>=2&&j<=4;
   if(edge||core)ctx.fillRect((x+j)*s,(y+i)*s,s-1,s-1)}};
@@ -1036,7 +1066,8 @@ $("#row-pass").onclick=()=>openM("#m-pass");
 $("#pass-gen").onclick=()=>{const c="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&";
  let p="";for(let i=0;i<12;i++)p+=c[rnd(0,c.length-1)];$("#pass-input").value=p};
 $("#pass-save").onclick=()=>{const v=$("#pass-input").value;if(v.length<8)return;
- closeM("#m-pass");toast(t("t_pass"),"okg");addActivity("i-lock","v","a_pass")};
+ closeM("#m-pass");$("#defpass-alert").style.display="none";
+ toast(t("t_pass"),"okg");addActivity("i-lock","v","a_pass")};
 $("#sw-lang").onchange=e=>setLang(e.target.checked?"en":"ar");
 $("#routers-list").addEventListener("click",e=>{const b=e.target.closest("[data-router]");if(!b)return;
  state.routerIdx=+b.dataset.router;$("#net-name").textContent=state.routers[state.routerIdx];
@@ -1060,12 +1091,12 @@ $$("[data-close]").forEach(b=>b.onclick=()=>b.closest(".ov").classList.remove("o
 function tick(){const d=new Date();$("#clock").textContent=d.getHours()+":"+String(d.getMinutes()).padStart(2,"0")}
 tick();setInterval(tick,20000);
 
-/* ===== Init ===== */
+/* ===== Init: تعبئة بيانات راوترك تلقائيًا ===== */
 applyI18n();switchTab("home");
-const _sc=savedCreds();if(_sc)setCreds(_sc);
+const _sc=savedCreds();
+if(_sc){setCreds(_sc)}else{setCreds({ip:LABEL.ip,user:LABEL.user,pass:LABEL.pass})}
 if(localStorage.getItem("np_session")){
- $("#auth").classList.add("gone");
- const c=_sc||currentCreds();$("#set-ip").textContent=c.ip;
+ $("#auth").classList.add("gone");checkDefaultPass();
  pingAgent().then(p=>setConnMode(!!(p&&p.session&&p.session.ok)));
 }
 </script>

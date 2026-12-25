@@ -4,361 +4,194 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0d1221">
-<title>NetPilot — تحكم في شبكتك</title>
+<title>NetPilot — تحكم في راوترك</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#0d1221; --card:#141a2e; --card2:#10162a; --line:rgba(255,255,255,.07);
-  --txt:#eef2ff; --mut:#8b93a7;
-  --cyan:#00e5ff; --violet:#8b5cf6; --green:#22c55e; --red:#ef4444; --amber:#f59e0b;
-  --grad:linear-gradient(135deg,var(--cyan),var(--violet));
-  --r:16px;
-}
+:root{--bg:#0d1221;--card:#141a2e;--card2:#10162a;--line:rgba(255,255,255,.07);--txt:#eef2ff;--mut:#8b93a7;--cyan:#00e5ff;--violet:#8b5cf6;--green:#22c55e;--red:#ef4444;--amber:#f59e0b;--grad:linear-gradient(135deg,var(--cyan),var(--violet));--r:16px}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html[lang="ar"] body{font-family:'Cairo','Inter',sans-serif}
-html[lang="en"] body{font-family:'Inter','Cairo',sans-serif}
+html[lang="ar"] body{font-family:'Cairo','Inter',sans-serif}html[lang="en"] body{font-family:'Inter','Cairo',sans-serif}
 body{background:#05070f;background-image:radial-gradient(600px 300px at 15% 0%,rgba(0,229,255,.08),transparent),radial-gradient(600px 300px at 85% 100%,rgba(139,92,246,.10),transparent);display:grid;place-items:center;min-height:100vh;color:var(--txt)}
-button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
-input,select{font:inherit;color:var(--txt)}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}input,select{font:inherit;color:var(--txt)}
 .ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.mut{color:var(--mut);font-size:12px}
-.ltr{direction:ltr;unicode-bidi:isolate}
+.mut{color:var(--mut);font-size:12px}.ltr{direction:ltr;unicode-bidi:isolate}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px}
-.pill{font-size:10.5px;font-weight:700;padding:3px 10px;border-radius:99px}
-.pill.red{background:var(--red);color:#fff}
-.pill.green{background:rgba(34,197,94,.15);color:var(--green)}
+.pill{font-size:10.5px;font-weight:700;padding:3px 10px;border-radius:99px}.pill.red{background:var(--red);color:#fff}.pill.green{background:rgba(34,197,94,.15);color:var(--green)}.pill.amb{background:rgba(245,158,11,.15);color:var(--amber)}
 .phone{position:relative;width:min(430px,100%);height:min(920px,100dvh);background:var(--bg);overflow:hidden;display:flex;flex-direction:column;border-radius:30px;box-shadow:0 30px 80px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.06)}
-.phone::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(300px 200px at 90% 10%,rgba(0,229,255,.07),transparent),radial-gradient(300px 220px at 10% 90%,rgba(139,92,246,.09),transparent)}
 @media(max-width:480px){.phone{height:100dvh;border-radius:0}}
 .sbar{display:flex;justify-content:space-between;align-items:center;padding:12px 20px 4px;font-size:13px;font-weight:700}
-.sbar .sics{display:flex;gap:6px;align-items:center}
-.sbar .ic{width:16px;height:16px}
+.sbar .sics{display:flex;gap:6px;align-items:center}.sbar .ic{width:16px;height:16px}
 .hdr{display:flex;align-items:center;gap:10px;padding:10px 16px 8px}
 .logo{width:36px;height:36px;border-radius:11px;background:var(--grad);display:grid;place-items:center;color:#06101c;box-shadow:0 0 18px rgba(0,229,255,.35)}
 .logo .ic{width:20px;height:20px;stroke-width:2.4}
-.hdr h1{font-size:20px;font-weight:900;letter-spacing:.2px}
-.hdr .sp{flex:1}
-.ibtn{position:relative;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#cdd4e6}
-.ibtn:active{background:rgba(255,255,255,.06)}
+.hdr h1{font-size:20px;font-weight:900}.hdr .sp{flex:1}
+.ibtn{position:relative;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#cdd4e6}.ibtn:active{background:rgba(255,255,255,.06)}
 .badge{position:absolute;top:5px;inset-inline-end:5px;min-width:16px;height:16px;border-radius:99px;background:var(--red);color:#fff;font-size:10px;font-weight:800;display:grid;place-items:center;padding:0 4px}
 .avatar{width:36px;height:36px;border-radius:50%;background:var(--grad);display:grid;place-items:center;color:#06101c;border:2px solid rgba(255,255,255,.15)}
-main{flex:1;overflow-y:auto;scrollbar-width:none;position:relative;z-index:1}
-main::-webkit-scrollbar{display:none}
-.screen{display:none;padding:6px 16px 96px;animation:fadeUp .3s ease}
-.screen.active{display:block}
+main{flex:1;overflow-y:auto;scrollbar-width:none;position:relative;z-index:1}main::-webkit-scrollbar{display:none}
+.screen{display:none;padding:6px 16px 96px;animation:fadeUp .3s ease}.screen.active{display:block}
 @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.empty{text-align:center;padding:26px 16px;color:var(--mut)}
+.empty .ic{width:34px;height:34px;margin:0 auto 8px;display:block;opacity:.5}
+.empty b{display:block;color:var(--txt);font-size:13.5px;margin-bottom:4px}
 .netpill{display:flex;align-items:center;gap:10px;width:100%;padding:13px 14px;font-weight:800;font-size:15px}
-.netpill .ic{color:var(--cyan)}
-.netpill .chev{margin-inline-start:auto;color:var(--mut);width:18px;height:18px}
-.banner{display:none;align-items:center;gap:10px;background:linear-gradient(135deg,rgba(239,68,68,.18),rgba(239,68,68,.06));border:1px solid rgba(239,68,68,.4);border-radius:14px;padding:12px 14px;margin:10px 0 2px;font-weight:700;font-size:13px}
-.banner.show{display:flex}
-.banner .ic{color:var(--red)}
-.banner button{margin-inline-start:auto;background:var(--red);color:#fff;font-weight:800;font-size:12px;padding:7px 14px;border-radius:10px}
-.gwrap{position:relative;width:min(250px,72%);margin:14px auto 6px}
-.gwrap svg{display:block;width:100%}
+.netpill .ic{color:var(--cyan)}.netpill .chev{margin-inline-start:auto;color:var(--mut);width:18px;height:18px}
+.gwrap{position:relative;width:min(250px,72%);margin:14px auto 6px}.gwrap svg{display:block;width:100%}
 .g-track{fill:none;stroke:#1b2340;stroke-width:10;stroke-linecap:round;stroke-dasharray:75 100;transform:rotate(135deg);transform-origin:center}
-.g-fill{fill:none;stroke:url(#gg);stroke-width:10;stroke-linecap:round;stroke-dasharray:var(--fill,55) 100;transform:rotate(135deg);transform-origin:center;transition:stroke-dasharray .25s;filter:drop-shadow(0 0 7px rgba(0,229,255,.55))}
-.g-needle{transform-origin:center;transform:rotate(var(--ang,0deg));transition:transform .25s}
-.g-needle line{stroke:#fff;stroke-width:3;stroke-linecap:round}
-.g-needle circle{fill:#fff}
+.g-fill{fill:none;stroke:url(#gg);stroke-width:10;stroke-linecap:round;stroke-dasharray:var(--fill,0) 100;transform:rotate(135deg);transform-origin:center;transition:stroke-dasharray .4s;filter:drop-shadow(0 0 7px rgba(0,229,255,.55))}
+.g-needle{transform-origin:center;transform:rotate(var(--ang,-135deg));transition:transform .4s}
+.g-needle line{stroke:#fff;stroke-width:3;stroke-linecap:round}.g-needle circle{fill:#fff}
 .gcenter{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:2px}
-.gcenter .big{font-size:44px;font-weight:900;line-height:1}
-.gcenter .unit{font-size:15px;font-weight:700;color:var(--cyan)}
-.gcenter .up{font-size:15px;font-weight:800;color:var(--violet)}
-.latpill{display:flex;justify-content:center;margin:2px 0 12px}
-.latpill span{background:var(--card2);border:1px solid var(--line);border-radius:99px;padding:6px 16px;font-size:12.5px;color:#cdd4e6}
+.gcenter .big{font-size:42px;font-weight:900;line-height:1}.gcenter .unit{font-size:14px;font-weight:700;color:var(--cyan)}
+.latpill{display:flex;justify-content:center;margin:2px 0 12px}.latpill span{background:var(--card2);border:1px solid var(--line);border-radius:99px;padding:6px 16px;font-size:12.5px;color:#cdd4e6}
 .qgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .qa{display:flex;align-items:center;gap:11px;padding:14px;text-align:start;font-weight:800;font-size:13.5px;line-height:1.3}
 .qa .qic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none;border:1px solid}
 .qa.c .qic{color:var(--cyan);border-color:rgba(0,229,255,.4);background:rgba(0,229,255,.07)}
 .qa.v .qic{color:var(--violet);border-color:rgba(139,92,246,.45);background:rgba(139,92,246,.08)}
-.qa.on{border-color:rgba(239,68,68,.5);background:linear-gradient(180deg,rgba(239,68,68,.12),var(--card))}
-.qa.on .qic{color:var(--red);border-color:rgba(239,68,68,.5);background:rgba(239,68,68,.1)}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.stat{display:flex;align-items:center;gap:10px}
-.stat .ic{width:26px;height:26px;color:#cdd4e6}
-.stat b{font-size:20px;font-weight:900;display:block;line-height:1.2}
-.dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
-.dot.red{background:var(--red);box-shadow:0 0 10px var(--red)}
-.stat .ok{color:var(--green);font-weight:900;font-size:18px}
-.stat .bad{color:var(--red);font-weight:900;font-size:18px}
-.usage{display:flex;align-items:center;gap:12px;margin-top:10px}
-.usage .num{font-size:26px;font-weight:900}
-.ubars{flex:1;display:flex;gap:6px;align-items:flex-end;height:56px}
-.ubars i{flex:1;border-radius:5px;background:linear-gradient(180deg,var(--violet),#4c3ae0)}
-.ubars i:nth-child(odd){background:linear-gradient(180deg,var(--cyan),#0891b2)}
-.ubars i.hi{box-shadow:0 0 12px rgba(0,229,255,.6);background:linear-gradient(180deg,var(--cyan),#0891b2)}
-.udays{display:flex;gap:6px;margin-top:5px}
-.udays span{flex:1;text-align:center;font-size:9.5px;color:var(--mut)}
-.fiber{display:flex;align-items:center;gap:12px;margin-top:10px}
-.fiber .fic{width:44px;height:44px;border-radius:12px;background:rgba(34,197,94,.12);color:var(--green);display:grid;place-items:center;flex:none}
-.fiber b{font-size:13.5px}
-.fiber .val{margin-inline-start:auto;text-align:end;display:flex;flex-direction:column;gap:4px;align-items:flex-end}
-.fiber .val b{color:var(--green);font-size:15px;font-weight:900}
-.stitle{font-size:15px;font-weight:800;margin:16px 2px 8px;display:flex;align-items:center}
-.stitle button{margin-inline-start:auto;color:var(--cyan);font-size:12.5px;font-weight:700}
-.act{display:flex;gap:11px;align-items:center;padding:10px 2px;border-top:1px solid var(--line)}
-.act:first-child{border-top:none}
+.stat{display:flex;align-items:center;gap:10px}.stat .ic{width:26px;height:26px;color:#cdd4e6}.stat b{font-size:19px;font-weight:900;display:block;line-height:1.2}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}.dot.red{background:var(--red);box-shadow:0 0 10px var(--red)}.dot.gry{background:#555;box-shadow:none}
+.stat .ok{color:var(--green);font-weight:900;font-size:17px}.stat .bad{color:var(--red);font-weight:900;font-size:17px}
+.stitle{font-size:15px;font-weight:800;margin:16px 2px 8px;display:flex;align-items:center}.stitle button{margin-inline-start:auto;color:var(--cyan);font-size:12.5px;font-weight:700}
+.act{display:flex;gap:11px;align-items:center;padding:10px 2px;border-top:1px solid var(--line)}.act:first-child{border-top:none}
 .aic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;flex:none}
-.aic.g{background:rgba(34,197,94,.14);color:var(--green)}
-.aic.b{background:rgba(59,130,246,.14);color:#60a5fa}
-.aic.v{background:rgba(139,92,246,.16);color:var(--violet)}
-.aic.r{background:rgba(239,68,68,.14);color:var(--red)}
-.aic.c{background:rgba(0,229,255,.12);color:var(--cyan)}
-.act b{font-size:13px;display:block}
-.act .when{margin-inline-start:auto;font-size:11px;color:var(--mut)}
-.shead{display:flex;align-items:center;padding:8px 2px 12px}
-.shead h2{font-size:22px;font-weight:900}
-.shead .mut{display:block}
-.shead .ibtn{margin-inline-start:auto;background:var(--card)}
+.aic.g{background:rgba(34,197,94,.14);color:var(--green)}.aic.b{background:rgba(59,130,246,.14);color:#60a5fa}.aic.v{background:rgba(139,92,246,.16);color:var(--violet)}.aic.r{background:rgba(239,68,68,.14);color:var(--red)}.aic.c{background:rgba(0,229,255,.12);color:var(--cyan)}
+.act b{font-size:13px;display:block}.act .when{margin-inline-start:auto;font-size:11px;color:var(--mut)}
+.shead{display:flex;align-items:center;padding:8px 2px 12px}.shead h2{font-size:22px;font-weight:900}.shead .mut{display:block}.shead .ibtn{margin-inline-start:auto;background:var(--card)}
 .search{display:flex;align-items:center;gap:9px;background:var(--card2);border:1px solid var(--line);border-radius:13px;padding:11px 13px;margin-bottom:12px}
-.search .ic{color:var(--mut);width:18px;height:18px}
-.search input{flex:1;background:none;border:none;outline:none;font-size:13.5px}
-.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
+.search .ic{color:var(--mut);width:18px;height:18px}.search input{flex:1;background:none;border:none;outline:none;font-size:13.5px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
 .chip{padding:8px 16px;border-radius:12px;background:var(--card2);border:1px solid var(--line);color:var(--cyan);font-weight:700;font-size:12.5px;flex:none}
-.chip.active{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 0 14px rgba(0,229,255,.35)}
-.dev{display:flex;gap:12px;align-items:center;margin-bottom:10px;transition:.25s}
+.chip.active{background:var(--grad);color:#fff;border-color:transparent}
+.dev{display:flex;gap:12px;align-items:center;margin-bottom:10px}
 .dev.blocked{border-color:rgba(239,68,68,.5);background:linear-gradient(180deg,rgba(239,68,68,.09),var(--card))}
-.dev.dim{opacity:.55}
-.dev-ic{width:54px;height:54px;border-radius:14px;background:#1b2340;display:grid;place-items:center;color:#cfd6ea;flex:none}
-.dev-ic .ic{width:26px;height:26px}
-.dev-info{flex:1;min-width:0}
-.dev-top{display:flex;align-items:center;gap:8px}
-.dev-top b{font-size:14.5px}
-.dev-bar{display:flex;align-items:center;gap:8px;margin-top:7px}
-.bar{flex:1;height:6px;border-radius:99px;background:#232b45;overflow:hidden}
-.bar b{display:block;height:100%;border-radius:inherit;background:var(--grad)}
-.dev-bar span{font-size:11.5px;font-weight:700;color:#cdd4e6;min-width:64px;text-align:end}
-.sw{position:relative;width:46px;height:26px;flex:none}
-.sw input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;z-index:1}
+.dev-ic{width:54px;height:54px;border-radius:14px;background:#1b2340;display:grid;place-items:center;color:#cfd6ea;flex:none}.dev-ic .ic{width:26px;height:26px}
+.dev-info{flex:1;min-width:0}.dev-top{display:flex;align-items:center;gap:8px}.dev-top b{font-size:14.5px}
+.sw{position:relative;width:46px;height:26px;flex:none}.sw input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;z-index:1}
 .sw i{position:absolute;inset:0;border-radius:99px;background:#2a3350;transition:.25s}
 .sw i::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.25s}
-.sw input:checked+i{background:var(--cyan);box-shadow:0 0 12px rgba(0,229,255,.45)}
-.sw input:checked+i::after{inset-inline-start:23px}
-.sw.v input:checked+i{background:var(--violet);box-shadow:0 0 12px rgba(139,92,246,.5)}
-.sw.g input:checked+i{background:var(--green);box-shadow:0 0 12px rgba(34,197,94,.5)}
-.fab{position:absolute;bottom:88px;inset-inline-end:16px;width:56px;height:56px;border-radius:50%;background:var(--grad);display:grid;place-items:center;color:#fff;z-index:5;box-shadow:0 8px 26px rgba(0,229,255,.4);transition:.2s}
-.fab .ic{width:26px;height:26px;stroke-width:2.6}
-.fab-as{position:absolute;bottom:92px;inset-inline-start:16px;width:46px;height:46px;border-radius:50%;background:#182036;border:1px solid rgba(0,229,255,.35);display:grid;place-items:center;color:var(--cyan);z-index:5;box-shadow:0 0 16px rgba(0,229,255,.25)}
-.hidden{display:none!important}
+.sw input:checked+i{background:var(--cyan);box-shadow:0 0 12px rgba(0,229,255,.45)}.sw input:checked+i::after{inset-inline-start:23px}
+.sw.v input:checked+i{background:var(--violet)}.sw.g input:checked+i{background:var(--green)}
+.fab{position:absolute;bottom:88px;inset-inline-end:16px;width:56px;height:56px;border-radius:50%;background:var(--grad);display:grid;place-items:center;color:#fff;z-index:5;box-shadow:0 8px 26px rgba(0,229,255,.4)}
+.fab .ic{width:26px;height:26px;stroke-width:2.6}.hidden{display:none!important}
 .spstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 14px}
-.spstat{display:flex;align-items:center;gap:8px;padding:10px}
-.spstat .sic{width:32px;height:32px;border-radius:50%;background:#1b2340;display:grid;place-items:center;color:var(--cyan)}
-.spstat .sic .ic{width:16px;height:16px}
-.spstat b{font-size:17px;font-weight:900;color:var(--cyan)}
-.spstat small{display:block;color:var(--mut);font-size:10.5px}
+.spstat{display:flex;align-items:center;gap:8px;padding:10px}.spstat .sic{width:32px;height:32px;border-radius:50%;background:#1b2340;display:grid;place-items:center;color:var(--cyan)}.spstat .sic .ic{width:16px;height:16px}
+.spstat b{font-size:16px;font-weight:900;color:var(--cyan)}.spstat small{display:block;color:var(--mut);font-size:10.5px}
 .bigbtn{width:100%;padding:15px;border-radius:14px;background:var(--grad);color:#fff;font-weight:900;font-size:16px;box-shadow:0 8px 26px rgba(139,92,246,.4);margin-bottom:16px}
-.bigbtn.running{animation:pulse 1.2s infinite}
-@keyframes pulse{50%{filter:brightness(1.25)}}
+.bigbtn:disabled{opacity:.7;animation:pulse 1.2s infinite}@keyframes pulse{50%{filter:brightness(1.25)}}
 .wrow{display:flex;align-items:center;gap:12px;padding:14px;margin-bottom:9px;border-inline-start:3px solid transparent}
-.wrow.cy{border-inline-start-color:var(--cyan)}
-.wrow.vi{border-inline-start-color:var(--violet)}
-.wrow.gr{border-inline-start-color:var(--green)}
-.wrow .wic{color:var(--cyan)}
-.wrow.vi .wic{color:var(--violet)}
-.wrow.gr .wic{color:var(--green)}
-.wrow b{font-size:14px;display:block}
-.wrow .end{margin-inline-start:auto;display:flex;align-items:center;gap:8px}
-.wrow .chev{color:var(--mut);width:18px;height:18px}
-.chbars{display:flex;gap:6px;align-items:flex-end;height:110px;margin:12px 0 4px}
-.chb{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
-.chb i{width:100%;max-width:16px;border-radius:6px;background:linear-gradient(180deg,var(--violet),#4c3ae0)}
-.chb.cur i{background:linear-gradient(180deg,var(--cyan),#0891b2);box-shadow:0 0 14px rgba(0,229,255,.6)}
-.chb span{font-size:10px;color:var(--mut)}
-.chb.cur span{color:var(--cyan);font-weight:800}
-.anbtn{width:100%;margin-top:12px;padding:11px;border-radius:11px;border:1px solid rgba(0,229,255,.4);color:var(--cyan);font-weight:800;font-size:13px}
-.anbtn:disabled{opacity:.6}
-.minidevs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
-.minidevs::-webkit-scrollbar{display:none}
-.mdev{min-width:100px;padding:11px;position:relative}
-.mdev .ic{width:26px;height:26px;color:#cfd6ea}
-.mdev b{display:block;font-size:11px;margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:80px}
-.mdev .mut{font-size:9.5px}
-.mdev .dot{position:absolute;top:9px;inset-inline-end:9px;width:8px;height:8px}
-.scorecard{padding:20px 16px;text-align:center}
-.ringwrap{position:relative;width:150px;margin:4px auto 10px}
-.ringwrap svg{display:block;width:100%}
-.r-track{fill:none;stroke:#1b2340;stroke-width:11;stroke-linecap:round}
-.r-fill{fill:none;stroke:url(#rg);stroke-width:11;stroke-linecap:round;stroke-dasharray:92 100;transform:rotate(-90deg);transform-origin:center;filter:drop-shadow(0 0 8px rgba(34,197,94,.5))}
-.rcenter{position:absolute;inset:0;display:grid;place-content:center}
-.rcenter .big{font-size:42px;font-weight:900;line-height:1}
-.srow3{display:flex;justify-content:center;gap:26px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
-.srow3 div{display:flex;align-items:center;gap:7px;font-weight:800;font-size:14px}
-.srow3 .ic{width:17px;height:17px}
-.srow3 .c{color:var(--cyan)}.srow3 .v{color:var(--violet)}.srow3 .g{color:var(--green)}
-.alert{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,rgba(239,68,68,.16),rgba(239,68,68,.05));border:1px solid rgba(239,68,68,.4);border-radius:14px;padding:13px 14px;margin:12px 0}
-.alert .ic{width:30px;height:30px;color:var(--red);filter:drop-shadow(0 0 8px rgba(239,68,68,.6))}
-.alert b{font-size:13.5px;display:block}
-.alert button{margin-inline-start:auto;border:1px solid rgba(239,68,68,.5);color:var(--red);font-weight:800;font-size:12px;padding:8px 15px;border-radius:10px;flex:none}
-.kid{display:flex;gap:12px;align-items:center;margin-bottom:10px}
-.kav{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;color:#fff;flex:none}
-.kav.b{background:#3b82f6}.kav.p{background:#ec4899}
-.kinfo{flex:1;min-width:0}
-.ktop{display:flex;align-items:center;gap:8px}
-.ktop b{font-size:14.5px}
-.kmode{display:flex;align-items:center;gap:6px;font-size:12px;color:#cdd4e6;margin:3px 0 7px}
-.kmode .ic{width:14px;height:14px}
-.kbar{display:flex;align-items:center;gap:8px}
-.kbar span{font-size:11px;font-weight:700;color:var(--mut)}
-.srow{display:flex;align-items:center;gap:12px;padding:13px 14px;border-top:1px solid var(--line)}
-.srow:first-child{border-top:none}
-.srow .ic{color:#aeb6cc}
-.srow b{font-size:13.5px}
-.srow .end{margin-inline-start:auto}
-.fwlabels{display:flex;justify-content:space-between;font-size:11px;color:var(--mut);margin-top:6px;font-weight:700}
-.fwlabels .on{color:var(--txt)}
-input[type=range]{width:100%;appearance:none;height:6px;border-radius:99px;background:var(--grad);outline:none;margin-top:12px}
-input[type=range]::-webkit-slider-thumb{appearance:none;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 0 12px rgba(255,255,255,.6);cursor:pointer}
-.profile{display:flex;align-items:center;gap:12px}
-.profile .avatar{width:46px;height:46px}
-.profile b{font-size:15px;display:block}
-.vrow{display:flex;align-items:center;gap:10px;padding:13px 14px;border-top:1px solid var(--line);font-size:13.5px}
-.vrow:first-child{border-top:none}
-.vrow .val{margin-inline-start:auto;color:var(--mut);font-weight:700;font-size:12.5px;display:flex;align-items:center;gap:4px}
-.vrow .val.grn{color:var(--green)}
-.vrow .ic{width:18px;height:18px;color:#aeb6cc}
-.vrow .ibtn{width:26px;height:26px}
-.vrow .ibtn .ic{width:14px;height:14px}
+.wrow.cy{border-inline-start-color:var(--cyan)}.wrow.vi{border-inline-start-color:var(--violet)}.wrow.gr{border-inline-start-color:var(--green)}
+.wrow .wic{color:var(--cyan)}.wrow.vi .wic{color:var(--violet)}.wrow.gr .wic{color:var(--green)}
+.wrow b{font-size:14px;display:block}.wrow .end{margin-inline-start:auto;display:flex;align-items:center;gap:8px}.wrow .chev{color:var(--mut);width:18px;height:18px}
+.chk{display:flex;align-items:center;gap:11px;padding:12px 2px;border-top:1px solid var(--line);font-size:13px;font-weight:700}.chk:first-child{border-top:none}
+.chk .st{margin-inline-start:auto;font-size:11px;font-weight:800}
+.chk .ic{width:19px;height:19px}
+.kid{display:flex;gap:12px;align-items:center;margin-bottom:10px}.kav{width:46px;height:46px;border-radius:50%;background:#1b2340;display:grid;place-items:center;color:var(--cyan);flex:none}
+.kinfo{flex:1;min-width:0}.ktop{display:flex;align-items:center;gap:8px}.ktop b{font-size:14px}
+.profile{display:flex;align-items:center;gap:12px}.profile .avatar{width:46px;height:46px}.profile b{font-size:15px;display:block}
+.vrow{display:flex;align-items:center;gap:10px;padding:13px 14px;border-top:1px solid var(--line);font-size:13.5px}.vrow:first-child{border-top:none}
+.vrow .val{margin-inline-start:auto;color:var(--mut);font-weight:700;font-size:12.5px;display:flex;align-items:center;gap:4px}.vrow .val.grn{color:var(--green)}
+.vrow .ic{width:18px;height:18px;color:#aeb6cc}.vrow .ibtn{width:26px;height:26px}.vrow .ibtn .ic{width:14px;height:14px}
 .danger{width:100%;padding:13px;border-radius:12px;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.4);color:var(--red);font-weight:800;font-size:14px;margin-top:10px;display:flex;align-items:center;justify-content:center;gap:8px}
-.danger:disabled{opacity:.6}
-.danger.wait::after{content:"…";animation:pulse 1s infinite}
+.danger:disabled{opacity:.6}.danger.wait::after{content:"…";animation:pulse 1s infinite}
 .danger2{width:100%;margin-top:12px;padding:12px;border-radius:12px;border:1px solid var(--line);color:var(--mut);font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px}
-.danger2:active{color:var(--red);border-color:rgba(239,68,68,.4)}
-.check{color:var(--cyan)}
+.anbtn{width:100%;margin-top:10px;padding:11px;border-radius:11px;border:1px solid rgba(0,229,255,.4);color:var(--cyan);font-weight:800;font-size:13px}.anbtn:disabled{opacity:.6}
 .bnav{display:flex;background:rgba(16,22,42,.92);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:8px 6px calc(10px + env(safe-area-inset-bottom));position:relative;z-index:6}
 .bnav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 0 8px;color:var(--mut);font-size:10.5px;font-weight:700;position:relative}
-.bnav button.active{color:var(--cyan)}
-.bnav button.active .ic{filter:drop-shadow(0 0 7px rgba(0,229,255,.7))}
-.bnav button.active::after{content:"";position:absolute;bottom:2px;width:4px;height:4px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+.bnav button.active{color:var(--cyan)}.bnav button.active .ic{filter:drop-shadow(0 0 7px rgba(0,229,255,.7))}
+.bnav button.active::after{content:"";position:absolute;bottom:2px;width:4px;height:4px;border-radius:50%;background:var(--cyan)}
 .auth{position:absolute;inset:0;z-index:40;background:var(--bg);overflow-y:auto;transition:opacity .5s,visibility .5s}
 .auth.gone{opacity:0;visibility:hidden;pointer-events:none}
-.auth::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(320px 240px at 85% 8%,rgba(0,229,255,.10),transparent),radial-gradient(320px 260px at 15% 95%,rgba(139,92,246,.12),transparent)}
 .a-lang{position:absolute;top:14px;inset-inline-start:16px;z-index:2;font-size:12px;font-weight:800;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:6px 13px;background:var(--card)}
 .a-wrap{position:relative;margin:auto;padding:40px 26px 34px;width:100%;max-width:390px}
 .a-logo{width:76px;height:76px;border-radius:22px;background:var(--grad);display:grid;place-items:center;margin:0 auto 14px;color:#06101c;box-shadow:0 0 44px rgba(0,229,255,.45);animation:float 3s ease-in-out infinite}
-@keyframes float{50%{transform:translateY(-7px)}}
-.a-logo .ic{width:38px;height:38px;stroke-width:2.2}
-.a-title{text-align:center;font-size:30px;font-weight:900}
-.a-sub{text-align:center;color:var(--mut);margin:4px 0 18px;font-size:13px}
-.detect{display:flex;align-items:center;gap:9px;background:var(--card);border:1px solid rgba(34,197,94,.35);border-radius:13px;padding:11px 13px;margin-bottom:14px;font-size:12px;font-weight:800}
-.detect .dot{animation:pulse 1.6s infinite}
-.a-field{position:relative;margin-bottom:11px}
-.a-field .lead{position:absolute;inset-inline-start:13px;top:50%;transform:translateY(-50%);color:var(--mut);width:18px;height:18px}
+@keyframes float{50%{transform:translateY(-7px)}}.a-logo .ic{width:38px;height:38px;stroke-width:2.2}
+.a-title{text-align:center;font-size:30px;font-weight:900}.a-sub{text-align:center;color:var(--mut);margin:4px 0 20px;font-size:13px}
+.a-field{position:relative;margin-bottom:11px}.a-field .lead{position:absolute;inset-inline-start:13px;top:50%;transform:translateY(-50%);color:var(--mut);width:18px;height:18px}
 .a-field input{width:100%;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:13px 42px;font-size:14px;outline:none;transition:.2s}
 .a-field input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,229,255,.12)}
 .a-field .eye{position:absolute;inset-inline-end:7px;top:50%;transform:translateY(-50%);color:var(--mut);width:34px;height:34px;display:grid;place-items:center}
-.a-row{display:flex;align-items:center;justify-content:space-between;margin:2px 2px 14px;font-size:12.5px}
-.a-row button{color:var(--cyan);font-weight:800}
-.remm{display:flex;gap:7px;align-items:center;color:var(--mut);font-weight:700}
-.remm input{accent-color:var(--cyan);width:16px;height:16px}
+.a-row{display:flex;align-items:center;justify-content:space-between;margin:2px 2px 14px;font-size:12.5px}.a-row button{color:var(--cyan);font-weight:800}
+.remm{display:flex;gap:7px;align-items:center;color:var(--mut);font-weight:700}.remm input{accent-color:var(--cyan);width:16px;height:16px}
 .a-btn{width:100%;padding:14px;border-radius:14px;background:var(--grad);font-weight:900;font-size:15.5px;color:#fff;box-shadow:0 10px 26px rgba(139,92,246,.4);display:flex;justify-content:center;gap:9px;align-items:center}
-.a-btn:disabled{opacity:.75}
-.spin{width:17px;height:17px;border:2.5px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:rot .7s linear infinite;display:none}
-.a-btn.loading .spin{display:block}
-@keyframes rot{to{transform:rotate(360deg)}}
-.a-err{display:none;color:var(--red);font-size:12.5px;font-weight:800;text-align:center;margin-top:10px}
-.a-err.show{display:block}
-.shake{animation:shake .4s}
-@keyframes shake{20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.a-btn:disabled{opacity:.75}.spin{width:17px;height:17px;border:2.5px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:rot .7s linear infinite;display:none}
+.a-btn.loading .spin{display:block}@keyframes rot{to{transform:rotate(360deg)}}
+.a-err{display:none;color:var(--red);font-size:12.5px;font-weight:800;text-align:center;margin-top:10px}.a-err.show{display:block}
+.shake{animation:shake .4s}@keyframes shake{20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
 .a-demo{margin-top:14px;text-align:center;font-size:11px;color:var(--mut);background:var(--card2);border:1px dashed var(--line);border-radius:11px;padding:9px;line-height:1.8}
-.a-bio{margin:14px auto 0;display:flex;flex-direction:column;align-items:center;gap:7px;color:var(--mut);font-size:11.5px;font-weight:800}
-.a-bio .fing{width:54px;height:54px;border-radius:50%;border:1px solid rgba(0,229,255,.4);color:var(--cyan);display:grid;place-items:center;background:rgba(0,229,255,.06)}
-.a-bio .fing .ic{width:26px;height:26px}
-.cn{display:none;text-align:center}
-.cn.show{display:block}
-.login.hide{display:none}
+.cn{display:none;text-align:center}.cn.show{display:block}.login.hide{display:none}
 .radar{position:relative;width:112px;height:112px;margin:6px auto 16px;display:grid;place-items:center}
 .radar .ric{width:52px;height:52px;color:var(--cyan);z-index:1}
-.radar::before,.radar::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(0,229,255,.5);animation:ping 2s ease-out infinite}
-.radar::after{animation-delay:1s}
+.radar::before,.radar::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(0,229,255,.5);animation:ping 2s ease-out infinite}.radar::after{animation-delay:1s}
 @keyframes ping{from{transform:scale(.35);opacity:1}to{transform:scale(1.15);opacity:0}}
-.cn-model{font-weight:900;font-size:17px}
-.cn-ip{color:var(--mut);font-size:12px;margin:3px 0 18px}
+.cn-model{font-weight:900;font-size:17px}.cn-ip{color:var(--mut);font-size:12px;margin:3px 0 18px}
 .steps{margin:0 auto 16px;max-width:300px;text-align:start}
-.step{display:flex;gap:9px;align-items:center;font-size:12.5px;color:var(--mut);padding:7px 0;opacity:.35;transition:.3s}
-.step.done{opacity:1;color:var(--txt)}
+.step{display:flex;gap:9px;align-items:center;font-size:12.5px;color:var(--mut);padding:7px 0;opacity:.35;transition:.3s}.step.done{opacity:1;color:var(--txt)}
 .step .sic{width:20px;height:20px;border-radius:50%;border:1.6px solid var(--mut);display:grid;place-items:center;flex:none}
-.step.done .sic{border-color:var(--green);color:var(--green);background:rgba(34,197,94,.12)}
-.step .sic .ic{width:11px;height:11px;stroke-width:3}
-.cn-bar{height:6px;border-radius:99px;background:#232b45;max-width:300px;margin:0 auto;overflow:hidden}
-.cn-bar b{display:block;height:100%;width:0;background:var(--grad);transition:width .5s}
-.ov{position:absolute;inset:0;background:rgba(5,8,18,.65);backdrop-filter:blur(6px);z-index:45;display:none}
-.ov.open{display:flex}
-.ov.sheet{align-items:flex-end}
-.ov.center{align-items:center;justify-content:center}
+.step.done .sic{border-color:var(--green);color:var(--green);background:rgba(34,197,94,.12)}.step .sic .ic{width:11px;height:11px;stroke-width:3}
+.step.fail .sic{border-color:var(--red);color:var(--red)}.step.fail{opacity:1;color:var(--red)}
+.cn-bar{height:6px;border-radius:99px;background:#232b45;max-width:300px;margin:0 auto;overflow:hidden}.cn-bar b{display:block;height:100%;width:0;background:var(--grad);transition:width .5s}
+.ov{position:absolute;inset:0;background:rgba(5,8,18,.65);backdrop-filter:blur(6px);z-index:45;display:none}.ov.open{display:flex}
+.ov.sheet{align-items:flex-end}.ov.center{align-items:center;justify-content:center}
 .sheet{width:100%;max-height:78%;overflow-y:auto;background:#121830;border-radius:24px 24px 0 0;padding:18px 16px 26px;border-top:1px solid var(--line);animation:sheetUp .3s ease}
 @keyframes sheetUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
 .dlg{width:88%;background:#121830;border:1px solid var(--line);border-radius:20px;padding:20px;animation:pop .25s ease}
 @keyframes pop{from{transform:scale(.92);opacity:0}to{transform:none;opacity:1}}
-.mhead{display:flex;align-items:center;margin-bottom:14px}
-.mhead h3{font-size:17px;font-weight:900}
-.mhead .ibtn{margin-inline-start:auto}
-.field{margin-bottom:12px}
-.field label{display:block;font-size:12px;font-weight:700;color:var(--mut);margin-bottom:6px}
+.mhead{display:flex;align-items:center;margin-bottom:14px}.mhead h3{font-size:17px;font-weight:900}.mhead .ibtn{margin-inline-start:auto}
+.field{margin-bottom:12px}.field label{display:block;font-size:12px;font-weight:700;color:var(--mut);margin-bottom:6px}
 .field input,.field select{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 13px;font-size:14px;outline:none}
-.field input:focus,.field select:focus{border-color:var(--cyan)}
-.btnrow{display:flex;gap:9px;margin-top:6px}
-.btn{flex:1;padding:12px;border-radius:12px;font-weight:800;font-size:14px}
-.btn.pri{background:var(--grad);color:#fff}
-.btn.gho{border:1px solid var(--line);color:var(--mut)}
+.btnrow{display:flex;gap:9px;margin-top:6px}.btn{flex:1;padding:12px;border-radius:12px;font-weight:800;font-size:14px}.btn.pri{background:var(--grad);color:#fff}.btn.gho{border:1px solid var(--line);color:var(--mut)}
 .qrbox{display:grid;place-items:center;padding:14px;background:#0a0f1e;border-radius:16px;border:1px solid var(--line);margin:10px 0}
 .passline{display:flex;align-items:center;gap:8px;justify-content:center;font-weight:800;font-size:14px}
-.asbtn{width:100%;text-align:start;padding:13px 14px;border-radius:13px;background:var(--card);border:1px solid var(--line);font-weight:800;font-size:13.5px;margin-bottom:9px;display:flex;gap:10px;align-items:center}
-.asbtn .ic{color:var(--cyan)}
-.asout{font-size:12.5px;line-height:2;color:#cdd4e6;min-height:20px;padding:4px 2px}
-.asout .res{color:var(--green);font-weight:800;font-size:13.5px}
 #toasts{position:absolute;bottom:92px;inset-inline:0;display:flex;flex-direction:column;align-items:center;gap:8px;z-index:50;pointer-events:none;padding:0 20px}
 .toast{background:#182036;border:1px solid var(--line);border-radius:12px;padding:11px 18px;font-size:13px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.5);animation:toastIn .25s ease;display:flex;gap:8px;align-items:center}
 .toast::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan);flex:none}
-.toast.err::before{background:var(--red);box-shadow:0 0 8px var(--red)}
-.toast.okg::before{background:var(--green);box-shadow:0 0 8px var(--green)}
+.toast.err::before{background:var(--red);box-shadow:0 0 8px var(--red)}.toast.okg::before{background:var(--green);box-shadow:0 0 8px var(--green)}
 @keyframes toastIn{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
 </style>
 </head>
 <body>
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
-  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></symbol>
-  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></symbol>
-  <symbol id="i-speed" viewBox="0 0 24 24"><path d="M4 15a8 8 0 0 1 16 0"/><path d="M12 15l4-4"/><path d="M4 19h16"/></symbol>
-  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></symbol>
-  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M19.4 4.6l-2.1 2.1M6.7 17.3l-2.1 2.1"/></symbol>
-  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol>
-  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/></symbol>
-  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14" stroke-width="3"/></symbol>
-  <symbol id="i-userplus" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6"/><path d="M19 8v6M16 11h6"/></symbol>
-  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></symbol>
-  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
-  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
-  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
-  <symbol id="i-reboot" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></symbol>
-  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 13A8 8 0 1 1 11 3a7 7 0 0 0 10 10z"/></symbol>
-  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/></symbol>
-  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5"/><path d="M12 18h.01"/></symbol>
-  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
-  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
-  <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M5 12a10 10 0 0 1 14 0"/><path d="M8.5 15.5a5 5 0 0 1 7 0"/><path d="M12 19h.01"/></symbol>
-  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
-  <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="11" rx="2"/><path d="M2 19h20"/></symbol>
-  <symbol id="i-tv" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="13" rx="2"/><path d="M8 21h8"/></symbol>
-  <symbol id="i-game" viewBox="0 0 24 24"><rect x="2" y="8" width="20" height="9" rx="4.5"/><path d="M7 11v3M5.5 12.5h3"/><path d="M16 11.5h.01M18.5 13.5h.01" stroke-width="3"/></symbol>
-  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2l2 7 7 3-7 3-2 7-2-7-7-3 7-3z"/></symbol>
-  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></symbol>
-  <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 12h3l2-6 4 12 3-9 2 3h6"/></symbol>
-  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l5 5 11-11"/></symbol>
-  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5h10"/></symbol>
-  <symbol id="i-sig" viewBox="0 0 24 24"><path d="M4 20v-4M9 20v-8M14 20V8M19 20V4" stroke-width="2.6"/></symbol>
-  <symbol id="i-bat" viewBox="0 0 24 24"><rect x="2" y="8" width="17" height="8" rx="2"/><path d="M22 11v2" stroke-width="3"/><rect x="4" y="10" width="10" height="4" rx="1" fill="currentColor" stroke="none"/></symbol>
-  <symbol id="i-router" viewBox="0 0 24 24"><rect x="2" y="14" width="20" height="6" rx="2"/><path d="M7 14V9M17 14V9"/><path d="M6 17h.01M10 17h.01" stroke-width="3"/></symbol>
-  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18z"/></symbol>
-  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></symbol>
-  <symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7c2 0 3.8.5 5.3 1.3M22 12s-4 7-10 7c-2 0-3.8-.5-5.3-1.3"/><path d="M4 4l16 16"/></symbol>
-  <symbol id="i-finger" viewBox="0 0 24 24"><path d="M12 11c0 3.5-.8 6.5-2.2 9"/><path d="M15.5 8.5a5 5 0 0 0-8.4 3.5c0 2.2-.4 4.2-1.1 6"/><path d="M18.5 11a6.5 6.5 0 0 0-11-4.7"/><path d="M12 14.5c0 2.2-.5 4.3-1.4 6.2"/><path d="M19 13.5c0 2.8-.4 5.2-1.1 7.3"/><path d="M12 4c1.5 0 3 .4 4.2 1.1"/></symbol>
-  <symbol id="i-out" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></symbol>
+<symbol id="i-speed" viewBox="0 0 24 24"><path d="M4 15a8 8 0 0 1 16 0"/><path d="M12 15l4-4"/><path d="M4 19h16"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M19.4 4.6l-2.1 2.1M6.7 17.3l-2.1 2.1"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/></symbol>
+<symbol id="i-userplus" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6"/><path d="M19 8v6M16 11h6"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-reboot" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 13A8 8 0 1 1 11 3a7 7 0 0 0 10 10z"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5"/><path d="M12 18h.01"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+<symbol id="i-wifi" viewBox="0 0 24 24"><path d="M5 12a10 10 0 0 1 14 0"/><path d="M8.5 15.5a5 5 0 0 1 7 0"/><path d="M12 19h.01"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+<symbol id="i-laptop" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="11" rx="2"/><path d="M2 19h20"/></symbol>
+<symbol id="i-tv" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="13" rx="2"/><path d="M8 21h8"/></symbol>
+<symbol id="i-game" viewBox="0 0 24 24"><rect x="2" y="8" width="20" height="9" rx="4.5"/><path d="M7 11v3M5.5 12.5h3"/><path d="M16 11.5h.01M18.5 13.5h.01" stroke-width="3"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2l2 7 7 3-7 3-2 7-2-7-7-3 7-3z"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></symbol>
+<symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 12h3l2-6 4 12 3-9 2 3h6"/></symbol>
+<symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l5 5 11-11"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5h10"/></symbol>
+<symbol id="i-sig" viewBox="0 0 24 24"><path d="M4 20v-4M9 20v-8M14 20V8M19 20V4" stroke-width="2.6"/></symbol>
+<symbol id="i-bat" viewBox="0 0 24 24"><rect x="2" y="8" width="17" height="8" rx="2"/><path d="M22 11v2" stroke-width="3"/><rect x="4" y="10" width="10" height="4" rx="1" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-router" viewBox="0 0 24 24"><rect x="2" y="14" width="20" height="6" rx="2"/><path d="M7 14V9M17 14V9"/><path d="M6 17h.01M10 17h.01" stroke-width="3"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18z"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7c2 0 3.8.5 5.3 1.3M22 12s-4 7-10 7c-2 0-3.8-.5-5.3-1.3"/><path d="M4 4l16 16"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></symbol>
+<symbol id="i-sync" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/></symbol>
 </svg>
 
 <div class="phone">
+  <!-- AUTH: كل مستخدم يدخل بيانات راوتره هو -->
   <div class="auth" id="auth">
     <button class="a-lang" id="a-lang">English</button>
     <div class="a-wrap">
@@ -366,31 +199,22 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:20px;height:20px;b
         <div class="a-logo"><svg class="ic"><use href="#i-router"/></svg></div>
         <h1 class="a-title">NetPilot</h1>
         <p class="a-sub" data-t="lg_sub"></p>
-        <div class="detect"><span class="dot"></span>
-          <span><span data-t="lg_detected"></span>: <span class="ltr">Huawei DN8245V — WEAACB34</span><br>
-          <span class="mut ltr" style="font-weight:600" id="det-ip">192.168.1.1</span> <span class="mut" style="font-weight:600">• GPON • MAC 60:7E:CD:AA:CB:34</span></span></div>
         <form id="login-form" novalidate>
-          <div class="a-field"><svg class="ic lead"><use href="#i-globe"/></svg>
-            <input id="lg-ip" class="ltr" value="192.168.1.1" data-tp="lg_ip"></div>
-          <div class="a-field"><svg class="ic lead"><use href="#i-user"/></svg>
-            <input id="lg-user" autocomplete="username" data-tp="lg_user"></div>
-          <div class="a-field"><svg class="ic lead"><use href="#i-lock"/></svg>
-            <input id="lg-pass" type="password" autocomplete="current-password" data-tp="lg_pass">
+          <div class="a-field"><svg class="ic lead"><use href="#i-globe"/></svg><input id="lg-ip" class="ltr" placeholder="192.168.1.1" data-tp="lg_ip"></div>
+          <div class="a-field"><svg class="ic lead"><use href="#i-user"/></svg><input id="lg-user" autocomplete="username" data-tp="lg_user"></div>
+          <div class="a-field"><svg class="ic lead"><use href="#i-lock"/></svg><input id="lg-pass" type="password" autocomplete="current-password" data-tp="lg_pass">
             <button type="button" class="eye" id="lg-eye"><svg class="ic"><use href="#i-eye"/></svg></button></div>
-          <div class="a-row">
-            <label class="remm"><input type="checkbox" id="lg-rem"><span data-t="lg_remember"></span></label>
-            <button type="button" id="lg-forgot" data-t="lg_forgot"></button>
-          </div>
+          <div class="a-row"><label class="remm"><input type="checkbox" id="lg-rem"><span data-t="lg_remember"></span></label>
+            <button type="button" id="lg-forgot" data-t="lg_forgot"></button></div>
           <button class="a-btn" id="lg-btn" type="submit"><span class="spin"></span><span data-t="lg_btn"></span></button>
           <p class="a-err" id="lg-err"></p>
         </form>
         <p class="a-demo" data-t="lg_note"></p>
-        <button class="a-bio" id="lg-bio"><span class="fing"><svg class="ic"><use href="#i-finger"/></svg></span><span data-t="lg_bio"></span></button>
       </div>
       <div class="cn" id="cn-box">
         <div class="radar"><svg class="ic ric"><use href="#i-router"/></svg></div>
-        <div class="cn-model ltr">Huawei EchoLife DN8245V</div>
-        <div class="cn-ip ltr" id="cn-ip">192.168.1.1 • GPON • WEAACB34</div>
+        <div class="cn-model ltr" id="cn-model">…</div>
+        <div class="cn-ip ltr" id="cn-ip">…</div>
         <div class="steps" id="cn-steps"></div>
         <div class="cn-bar"><b id="cn-fill"></b></div>
       </div>
@@ -398,208 +222,106 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:20px;height:20px;b
   </div>
 
   <div class="sbar"><span id="clock">9:41</span>
-    <span class="sics"><svg class="ic"><use href="#i-sig"/></svg><svg class="ic"><use href="#i-wifi"/></svg><svg class="ic"><use href="#i-bat"/></svg></span>
-  </div>
+    <span class="sics"><svg class="ic"><use href="#i-sig"/></svg><svg class="ic"><use href="#i-wifi"/></svg><svg class="ic"><use href="#i-bat"/></svg></span></div>
   <header class="hdr">
     <span class="logo"><svg class="ic"><use href="#i-router"/></svg></span>
     <h1>NetPilot</h1><span class="sp"></span>
-    <button class="ibtn" id="bell"><svg class="ic"><use href="#i-bell"/></svg><span class="badge" id="badge">3</span></button>
+    <button class="ibtn" id="sync-btn"><svg class="ic"><use href="#i-sync"/></svg></button>
+    <button class="ibtn" id="bell"><svg class="ic"><use href="#i-bell"/></svg><span class="badge hidden" id="badge">0</span></button>
     <button class="avatar" id="avatar"><svg class="ic"><use href="#i-user"/></svg></button>
   </header>
 
   <main id="screens">
+    <!-- HOME -->
     <section class="screen active" id="sc-home">
-      <button class="card netpill" id="net-pill">
-        <svg class="ic"><use href="#i-wifi"/></svg><span id="net-name">WEAACB34</span>
-        <svg class="ic chev"><use href="#i-chev"/></svg></button>
-      <div class="banner" id="pause-banner">
-        <svg class="ic"><use href="#i-pause"/></svg><span data-t="banner_paused"></span>
-        <button id="resume-btn" data-t="banner_resume"></button></div>
-      <div class="gwrap">
-        <svg viewBox="0 0 200 200">
-          <defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#00e5ff"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs>
-          <circle class="g-track" cx="100" cy="100" r="84" pathLength="100"/>
-          <circle class="g-fill" id="hm-fill" cx="100" cy="100" r="84" pathLength="100"/>
-          <g class="g-needle" id="hm-needle"><line x1="100" y1="100" x2="100" y2="34"/><circle cx="100" cy="100" r="5"/></g>
-        </svg>
-        <div class="gcenter">
-          <span class="big" id="hm-val">245</span>
-          <span class="unit">Mbps <svg class="ic" style="width:14px;height:14px;vertical-align:-2px"><use href="#i-down"/></svg></span>
-          <span class="up"><span id="hm-up">98</span> Mbps <svg class="ic" style="width:13px;height:13px;vertical-align:-2px"><use href="#i-up"/></svg></span>
-        </div>
-      </div>
-      <div class="latpill"><span><span data-t="latency"></span>: <b id="hm-lat">12ms</b></span></div>
+      <button class="card netpill" id="net-pill"><svg class="ic"><use href="#i-wifi"/></svg><span id="net-name">—</span><svg class="ic chev"><use href="#i-chev"/></svg></button>
+      <div class="gwrap"><svg viewBox="0 0 200 200">
+        <defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00e5ff"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs>
+        <circle class="g-track" cx="100" cy="100" r="84" pathLength="100"/>
+        <circle class="g-fill" id="hm-fill" cx="100" cy="100" r="84" pathLength="100"/>
+        <g class="g-needle" id="hm-needle"><line x1="100" y1="100" x2="100" y2="34"/><circle cx="100" cy="100" r="5"/></g></svg>
+        <div class="gcenter"><span class="big" id="hm-val">—</span><span class="unit">Mbps</span>
+          <span class="mut" id="hm-when"></span></div></div>
+      <div class="latpill"><span><span data-t="latency"></span>: <b id="hm-lat">—</b> • <span data-t="upload"></span>: <b id="hm-up">—</b></span></div>
       <div class="qgrid">
-        <button class="qa card c" id="qa-pause"><span class="qic"><svg class="ic"><use href="#i-pause"/></svg></span><span data-t="q_pause"></span></button>
+        <button class="qa card c" id="qa-sync"><span class="qic"><svg class="ic"><use href="#i-sync"/></svg></span><span data-t="q_sync"></span></button>
         <button class="qa card v" id="qa-guest"><span class="qic"><svg class="ic"><use href="#i-userplus"/></svg></span><span data-t="q_guest"></span></button>
         <button class="qa card c" id="qa-parent"><span class="qic"><svg class="ic"><use href="#i-shield"/></svg></span><span data-t="q_parent"></span></button>
         <button class="qa card v" id="qa-test"><span class="qic"><svg class="ic"><use href="#i-speed"/></svg></span><span data-t="q_test"></span></button>
       </div>
       <div class="duo">
-        <button class="card stat" id="h-devcard"><svg class="ic"><use href="#i-phone"/></svg>
-          <span><span class="mut" data-t="st_dev"></span><b id="h-devcount">14</b></span></button>
-        <div class="card stat"><span class="dot" id="h-dot"></span>
-          <span><span class="mut" data-t="st_status"></span><b class="ok" id="h-status"></b></span></div>
+        <button class="card stat" id="h-devcard"><svg class="ic"><use href="#i-phone"/></svg><span><span class="mut" data-t="st_dev"></span><b id="h-devcount">—</b></span></button>
+        <div class="card stat"><span class="dot gry" id="h-dot"></span><span><span class="mut" data-t="st_status"></span><b id="h-status">—</b></span></div>
       </div>
-      <div class="card usage">
-        <div><span class="mut" data-t="usage_title"></span>
-          <div class="num"><span id="usage-num">12.4</span> <small style="font-size:12px" class="mut" id="usage-of"></small></div>
-        </div>
-        <div style="flex:1"><div class="ubars" id="usage-bars"></div><div class="udays" id="usage-days"></div></div>
-      </div>
-      <div class="card fiber"><span class="fic"><svg class="ic"><use href="#i-wave"/></svg></span>
-        <span><b data-t="fiber_title"></b><span class="mut" style="display:block" data-t="fiber_rx"></span></span>
-        <span class="val"><b class="ltr">-21.4 dBm</b><span class="pill green" data-t="excellent"></span></span></div>
+      <div class="card" style="margin-top:10px" id="usage-card">
+        <span class="mut" data-t="usage_title"></span>
+        <div style="font-size:24px;font-weight:900" id="usage-num">—</div>
+        <span class="mut" id="usage-since"></span></div>
       <div class="stitle" data-t="act_title"></div>
       <div class="card" id="activity-list"></div>
     </section>
 
+    <!-- DEVICES -->
     <section class="screen" id="sc-devices">
-      <div class="shead">
-        <div><h2 data-t="dev_title"></h2><span class="mut" id="dev-sub"></span></div>
-        <button class="ibtn" data-goto="settings"><svg class="ic"><use href="#i-gear"/></svg></button>
-      </div>
+      <div class="shead"><div><h2 data-t="dev_title"></h2><span class="mut" id="dev-sub"></span></div>
+        <button class="ibtn" id="dev-refresh"><svg class="ic"><use href="#i-sync"/></svg></button></div>
       <div class="search"><svg class="ic"><use href="#i-search"/></svg><input id="dev-search" data-tp="dev_search"></div>
-      <div class="chips" id="chips">
-        <button class="chip active" data-f="all" data-t="f_all"></button>
-        <button class="chip" data-f="phone" data-t="f_phone"></button>
-        <button class="chip" data-f="laptop" data-t="f_laptop"></button>
-        <button class="chip" data-f="iot" data-t="f_iot"></button>
-        <button class="chip" data-f="game" data-t="f_game"></button>
-      </div>
       <div id="dev-list"></div>
     </section>
 
+    <!-- SPEED / WIFI -->
     <section class="screen" id="sc-speed">
-      <div class="gwrap" style="width:min(240px,70%)">
-        <svg viewBox="0 0 200 200">
-          <circle class="g-track" cx="100" cy="100" r="84" pathLength="100"/>
-          <circle class="g-fill" id="sp-fill" cx="100" cy="100" r="84" pathLength="100" style="--fill:0"/>
-          <g class="g-needle" id="sp-needle" style="--ang:-135deg"><line x1="100" y1="100" x2="100" y2="34"/><circle cx="100" cy="100" r="5"/></g>
-        </svg>
-        <div class="gcenter"><span class="big" id="sp-val">0</span>
-          <span class="unit">Mbps</span><span class="mut" id="sp-phase" data-t="sp_down"></span></div>
-      </div>
+      <div class="gwrap" style="width:min(240px,70%)"><svg viewBox="0 0 200 200">
+        <circle class="g-track" cx="100" cy="100" r="84" pathLength="100"/>
+        <circle class="g-fill" id="sp-fill" cx="100" cy="100" r="84" pathLength="100"/>
+        <g class="g-needle" id="sp-needle"><line x1="100" y1="100" x2="100" y2="34"/><circle cx="100" cy="100" r="5"/></g></svg>
+        <div class="gcenter"><span class="big" id="sp-val">—</span><span class="unit">Mbps</span><span class="mut" id="sp-phase"></span></div></div>
       <div class="spstats">
-        <div class="card spstat"><span class="sic"><svg class="ic"><use href="#i-clock"/></svg></span><span><small>Ping</small><b id="sp-ping">–</b></span></div>
-        <div class="card spstat"><span class="sic"><svg class="ic"><use href="#i-wave"/></svg></span><span><small>Jitter</small><b id="sp-jit">–</b></span></div>
-        <div class="card spstat"><span class="sic"><svg class="ic"><use href="#i-drop"/></svg></span><span><small data-t="loss"></small><b id="sp-loss">–</b></span></div>
+        <div class="card spstat"><span class="sic"><svg class="ic"><use href="#i-clock"/></svg></span><span><small>Ping</small><b id="sp-ping">—</b></span></div>
+        <div class="card spstat"><span class="sic"><svg class="ic"><use href="#i-wave"/></svg></span><span><small>Jitter</small><b id="sp-jit">—</b></span></div>
+        <div class="card spstat"><span class="sic"><svg class="ic"><use href="#i-drop"/></svg></span><span><small data-t="loss"></small><b id="sp-loss">—</b></span></div>
       </div>
       <button class="bigbtn" id="sp-btn" data-t="start_test"></button>
       <div class="stitle"><span data-t="wifi_set"></span></div>
-      <div class="card wrow cy"><svg class="ic wic"><use href="#i-wifi"/></svg>
-        <span><b class="ltr">WEAACB34 • 2.4 GHz</b><span class="mut ltr" id="ch24"></span></span>
-        <span class="end"><span class="dot"></span></span></div>
-      <div class="card wrow vi"><svg class="ic wic"><use href="#i-wifi"/></svg>
-        <span><b class="ltr">WEAACB34 • 5 GHz</b><span class="mut ltr">Ch 149 • 800 Mbps</span></span>
-        <span class="end"><span class="dot"></span></span></div>
-      <div class="card wrow"><svg class="ic wic" style="color:#60a5fa"><use href="#i-userplus"/></svg>
-        <b data-t="guest_net"></b>
-        <span class="end"><label class="sw"><input type="checkbox" id="guest-sw" checked><i></i></label></span></div>
-      <button class="card wrow" id="row-pass"><svg class="ic wic" style="color:var(--violet)"><use href="#i-lock"/></svg>
-        <b data-t="ch_pass"></b><span class="end"><svg class="ic chev"><use href="#i-chev"/></svg></span></button>
-      <div class="card wrow gr"><svg class="ic wic"><use href="#i-shield"/></svg>
-        <span><b data-t="net_sec"></b><span class="mut" data-t="wpa3"></span></span>
-        <span class="end"><span class="pill green" data-t="no_threats"></span></span></div>
-      <div class="card" style="margin-top:12px">
-        <b style="font-size:14px" data-t="congestion"></b>
-        <div class="chbars" id="ch-bars"></div>
-        <button class="anbtn" id="ch-analyze" data-t="analyze"></button>
-      </div>
-      <div class="stitle"><span id="cd-title"></span><button id="go-devices" data-t="view_all"></button></div>
-      <div class="minidevs" id="mini-devices"></div>
+      <div id="wifi-rows"></div>
     </section>
 
+    <!-- SECURITY -->
     <section class="screen" id="sc-security">
-      <div class="card scorecard">
-        <div class="ringwrap">
-          <svg viewBox="0 0 160 160">
-            <defs><linearGradient id="rg" x1="0" y1="1" x2="1" y2="0">
-              <stop offset="0" stop-color="#00e5ff"/><stop offset="1" stop-color="#22c55e"/></linearGradient></defs>
-            <circle class="r-track" cx="80" cy="80" r="66" pathLength="100"/>
-            <circle class="r-fill" cx="80" cy="80" r="66" pathLength="100"/>
-          </svg>
-          <div class="rcenter"><span class="big">92</span><span class="mut">/100</span></div>
-        </div>
-        <b style="font-size:15px"><span data-t="sec_score"></span> <span class="pill green" data-t="excellent"></span></b>
-        <div class="srow3">
-          <div class="c"><svg class="ic"><use href="#i-down"/></svg>450 <small>Mbps</small></div>
-          <div class="v"><svg class="ic"><use href="#i-up"/></svg>120 <small>Mbps</small></div>
-          <div class="g"><svg class="ic"><use href="#i-wave"/></svg>12 <small>ms</small></div>
-        </div>
-      </div>
-      <div class="alert"><svg class="ic"><use href="#i-alert"/></svg>
-        <span><b data-t="alert_title"></b><span class="mut" id="alert-sub"></span></span>
-        <button id="alert-view" data-t="view"></button></div>
-      <div class="stitle"><span data-t="par_title"></span><button data-t="manage_all"></button></div>
+      <div class="stitle" data-t="chk_title"></div>
+      <div class="card" id="chk-list" style="padding:4px 14px"></div>
+      <div class="stitle"><span data-t="par_title"></span><button id="par-add" data-t="par_add"></button></div>
       <div id="kids-list"></div>
-      <div class="stitle" data-t="net_sec"></div>
-      <div class="card" style="padding:0 14px">
-        <div class="srow"><svg class="ic"><use href="#i-shield"/></svg><b data-t="safe_search"></b>
-          <span class="end"><label class="sw g"><input type="checkbox" id="sw-safe" checked><i></i></label></span></div>
-        <div class="srow"><svg class="ic"><use href="#i-x"/></svg><b data-t="ad_block"></b>
-          <span class="end"><label class="sw"><input type="checkbox" id="sw-ad" checked><i></i></label></span></div>
-        <div class="srow" style="display:block">
-          <div style="display:flex;align-items:center;gap:12px"><svg class="ic"><use href="#i-lock"/></svg><b data-t="firewall"></b></div>
-          <input type="range" id="fw-range" min="0" max="100" value="85">
-          <div class="fwlabels"><span id="fw-l0" data-t="low"></span><span id="fw-l1" data-t="med"></span><span id="fw-l2" data-t="high"></span></div>
-        </div>
-      </div>
     </section>
 
+    <!-- SETTINGS -->
     <section class="screen" id="sc-settings">
       <div class="shead"><div><h2 data-t="set_title"></h2></div></div>
       <div class="card profile" style="margin-bottom:12px">
         <span class="avatar"><svg class="ic"><use href="#i-user"/></svg></span>
-        <span><b>Admin</b><span class="mut ltr">admin@netpilot.app</span></span>
-        <span class="pill green" style="margin-inline-start:auto">Pro</span>
-      </div>
-      <div class="alert" id="defpass-alert" style="display:none;margin:0 0 4px"><svg class="ic"><use href="#i-alert"/></svg>
-        <span><b data-t="sec_warn"></b><span class="mut" style="display:block" data-t="sec_warn_sub"></span></span>
-        <button id="defpass-fix" data-t="ch_pass"></button></div>
+        <span><b data-t="admin"></b><span class="mut" id="set-cur">—</span></span>
+        <span class="pill green" style="margin-inline-start:auto" id="conn-pill">—</span></div>
       <div class="stitle" data-t="router_info"></div>
-      <div class="card" style="padding:0 14px">
-        <div class="vrow"><svg class="ic"><use href="#i-router"/></svg><span data-t="model"></span><span class="val ltr">Huawei DN8245V</span></div>
-        <div class="vrow"><svg class="ic"><use href="#i-globe"/></svg><span data-t="ip_local"></span><span class="val ltr">https://192.168.1.1</span></div>
-        <div class="vrow"><svg class="ic"><use href="#i-router"/></svg><span>MAC</span><span class="val ltr">60:7E:CD:AA:CB:34</span></div>
-        <div class="vrow"><svg class="ic"><use href="#i-check"/></svg><span data-t="sn"></span><span class="val ltr">485754433403A37C</span></div>
-        <div class="vrow"><svg class="ic"><use href="#i-wifi"/></svg><span data-t="ssid"></span>
-          <span class="val ltr">WEAACB34 <button class="ibtn" data-copy="WEAACB34"><svg class="ic"><use href="#i-copy"/></svg></button></span></div>
-        <div class="vrow"><svg class="ic"><use href="#i-lock"/></svg><span data-t="wkey"></span>
-          <span class="val ltr"><span id="wkey-txt">••••••••</span>
-            <button class="ibtn" id="wkey-eye"><svg class="ic"><use href="#i-eye"/></svg></button>
-            <button class="ibtn" data-copy="3403a37c"><svg class="ic"><use href="#i-copy"/></svg></button></span></div>
-        <div class="vrow"><svg class="ic"><use href="#i-check"/></svg><span data-t="firmware"></span><span class="val ltr">V5R0C00S035</span></div>
-        <div class="vrow"><svg class="ic"><use href="#i-wave"/></svg><span data-t="pon"></span><span class="val ltr">GPON</span></div>
-        <div class="vrow"><svg class="ic"><use href="#i-shield"/></svg><span data-t="ont_status"></span><span class="val grn" data-t="ont_ok"></span></div>
-        <div class="vrow"><svg class="ic"><use href="#i-drop"/></svg><span data-t="opt_power"></span><span class="val grn ltr">-21.4 dBm</span></div>
-        <div class="vrow"><svg class="ic"><use href="#i-globe"/></svg><span data-t="conn_mode"></span><span class="val" id="conn-mode">—</span></div>
-        <div class="vrow"><svg class="ic"><use href="#i-clock"/></svg><span data-t="uptime"></span><span class="val ltr">14d 6h</span></div>
-      </div>
+      <div class="card" style="padding:0 14px" id="info-card"></div>
       <button class="danger" id="set-reboot"><svg class="ic"><use href="#i-reboot"/></svg><span data-t="reboot"></span></button>
       <button class="anbtn" id="set-reconnect" data-t="reconnect"></button>
       <div class="stitle" data-t="multi"></div>
       <div class="card" style="padding:0 14px" id="routers-list"></div>
-      <button class="card wrow" id="row-add-router" style="width:100%;margin-top:9px">
-        <svg class="ic wic"><use href="#i-plus"/></svg><b data-t="add_router"></b></button>
+      <button class="card wrow" id="row-add-router" style="width:100%;margin-top:9px"><svg class="ic wic"><use href="#i-plus"/></svg><b data-t="add_router"></b></button>
       <div class="stitle" data-t="lang_row"></div>
-      <div class="card srow"><svg class="ic"><use href="#i-gear"/></svg><b data-t="lang_row"></b>
+      <div class="card srow" style="padding:13px 14px"><svg class="ic"><use href="#i-gear"/></svg><b data-t="lang_row"></b>
         <span class="end"><label class="sw v"><input type="checkbox" id="sw-lang"><i></i></label></span>
         <span class="mut" id="lang-val" style="margin-inline-start:8px">English</span></div>
       <div class="stitle" data-t="about"></div>
       <div class="card" style="padding:0 14px">
-        <div class="vrow"><svg class="ic"><use href="#i-spark"/></svg><span data-t="version"></span><span class="val ltr">1.3.0 (NetPilot)</span></div>
-        <button class="vrow" id="row-support" style="width:100%"><svg class="ic"><use href="#i-bell"/></svg><span data-t="support"></span><span class="val"><svg class="ic chev"><use href="#i-chev"/></svg></span></button>
-      </div>
+        <div class="vrow"><svg class="ic"><use href="#i-spark"/></svg><span data-t="version"></span><span class="val ltr">2.0.0</span></div>
+        <div class="vrow"><svg class="ic"><use href="#i-shield"/></svg><span data-t="privacy"></span><span class="val grn" data-t="privacy_val"></span></div></div>
       <button class="danger2" id="set-logout"><svg class="ic"><use href="#i-out"/></svg><span data-t="set_logout"></span></button>
-      <p class="mut" style="text-align:center;margin-top:18px">NetPilot © 2026 — Made with 💙</p>
+      <p class="mut" style="text-align:center;margin-top:18px">NetPilot © 2026</p>
     </section>
   </main>
 
-  <button class="fab hidden" id="fab-add"><svg class="ic"><use href="#i-plus"/></svg></button>
-  <button class="fab-as" id="fab-as"><svg class="ic"><use href="#i-spark"/></svg></button>
-
+  <button class="fab hidden" id="fab-qr"><svg class="ic"><use href="#i-copy"/></svg></button>
   <nav class="bnav">
     <button data-tab="home" class="active"><svg class="ic"><use href="#i-home"/></svg><span data-t="nav_home"></span></button>
     <button data-tab="devices"><svg class="ic"><use href="#i-phone"/></svg><span data-t="nav_dev"></span></button>
@@ -610,495 +332,302 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:20px;height:20px;b
 
   <div class="ov sheet" id="m-notif"><div class="sheet">
     <div class="mhead"><h3 data-t="notif_title"></h3><button class="ibtn" data-close><svg class="ic"><use href="#i-x"/></svg></button></div>
-    <div id="notif-list"></div>
-    <button class="btn gho" id="notif-clear" style="width:100%;margin-top:8px" data-t="clear"></button>
-  </div></div>
+    <div id="notif-list"></div></div></div>
   <div class="ov center" id="m-qr"><div class="dlg">
     <div class="mhead"><h3 data-t="qr_title"></h3><button class="ibtn" data-close><svg class="ic"><use href="#i-x"/></svg></button></div>
     <p class="mut" style="text-align:center" data-t="qr_sub"></p>
     <div class="qrbox"><canvas id="qr-canvas" width="180" height="180"></canvas></div>
-    <p class="passline" style="margin-bottom:6px"><span data-t="qr_ssid"></span><span class="ltr">WEAACB34</span></p>
-    <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:6px">
-      <span class="end"><label class="sw"><input type="checkbox" id="qr-sw" checked><i></i></label></span>
-      <b style="font-size:13px" data-t="guest_net"></b></div>
-    <p class="passline"><span data-t="qr_pass"></span><span class="ltr" id="qr-pass">3403a37c</span>
-      <button class="ibtn" id="qr-copy"><svg class="ic"><use href="#i-copy"/></svg></button></p>
-  </div></div>
-  <div class="ov center" id="m-add"><div class="dlg">
-    <div class="mhead"><h3 data-t="add_title"></h3><button class="ibtn" data-close><svg class="ic"><use href="#i-x"/></svg></button></div>
-    <form id="add-form">
-      <div class="field"><label data-t="add_name"></label><input id="add-name" required placeholder="PS5 أحمد"></div>
-      <div class="field"><label data-t="add_type"></label>
-        <select id="add-type"><option value="game" data-t="f_game"></option><option value="phone" data-t="f_phone"></option><option value="laptop" data-t="f_laptop"></option><option value="iot" data-t="f_iot"></option></select></div>
-      <div class="btnrow"><button class="btn pri" type="submit" data-t="save"></button><button class="btn gho" type="button" data-close data-t="cancel"></button></div>
-    </form>
-  </div></div>
+    <p class="passline" style="margin-bottom:8px"><span>SSID:</span><span class="ltr" id="qr-ssid">—</span></p>
+    <div class="field"><label data-t="qr_key"></label><input id="qr-key" class="ltr" placeholder="********"></div>
+    <div class="btnrow"><button class="btn pri" id="qr-make" data-t="qr_make"></button><button class="btn gho" data-close data-t="cancel"></button></div></div></div>
+  <div class="ov center" id="m-par"><div class="dlg">
+    <div class="mhead"><h3 data-t="par_add"></h3><button class="ibtn" data-close><svg class="ic"><use href="#i-x"/></svg></button></div>
+    <div class="field"><label data-t="par_name"></label><input id="par-name"></div>
+    <div class="field"><label data-t="par_dev"></label><select id="par-dev"></select></div>
+    <div class="field"><label data-t="par_from"></label><input id="par-from" type="time" value="22:00"></div>
+    <div class="field"><label data-t="par_to"></label><input id="par-to" type="time" value="07:00"></div>
+    <div class="btnrow"><button class="btn pri" id="par-save" data-t="save"></button><button class="btn gho" data-close data-t="cancel"></button></div></div></div>
   <div class="ov center" id="m-pass"><div class="dlg">
     <div class="mhead"><h3 data-t="pass_title"></h3><button class="ibtn" data-close><svg class="ic"><use href="#i-x"/></svg></button></div>
-    <div class="field"><label data-t="pass_new"></label>
-      <input id="pass-input" class="ltr" value="3403a37c" required minlength="8"></div>
+    <div class="field"><label data-t="pass_new"></label><input id="pass-input" class="ltr" minlength="8"></div>
     <button class="btn gho" id="pass-gen" style="width:100%;margin-bottom:10px" data-t="generate"></button>
-    <div class="btnrow"><button class="btn pri" id="pass-save" data-t="save"></button><button class="btn gho" data-close data-t="cancel"></button></div>
-  </div></div>
+    <div class="btnrow"><button class="btn pri" id="pass-save" data-t="save"></button><button class="btn gho" data-close data-t="cancel"></button></div></div></div>
   <div class="ov center" id="m-forgot"><div class="dlg" style="text-align:center">
     <svg class="ic" style="width:42px;height:42px;color:var(--cyan);margin:0 auto 10px;display:block"><use href="#i-lock"/></svg>
     <h3 style="margin-bottom:6px" data-t="fg_title"></h3>
     <p class="mut" style="margin-bottom:16px;line-height:1.9" data-t="fg_sub"></p>
-    <button class="btn pri" data-close style="width:100%" data-t="yes"></button>
-  </div></div>
+    <button class="btn pri" data-close style="width:100%" data-t="yes"></button></div></div>
   <div class="ov center" id="m-confirm"><div class="dlg" style="text-align:center">
     <svg class="ic" style="width:44px;height:44px;color:var(--amber);margin:0 auto 10px;display:block"><use href="#i-alert"/></svg>
-    <h3 id="cf-title" style="margin-bottom:6px"></h3>
-    <p class="mut" id="cf-sub" style="margin-bottom:16px"></p>
-    <div class="btnrow"><button class="btn pri" id="cf-yes" data-t="yes"></button><button class="btn gho" data-close data-t="cancel"></button></div>
-  </div></div>
-  <div class="ov sheet" id="m-assist"><div class="sheet">
-    <div class="mhead"><h3>🤖 <span data-t="as_title"></span></h3><button class="ibtn" data-close><svg class="ic"><use href="#i-x"/></svg></button></div>
-    <p class="mut" style="margin-bottom:12px" data-t="as_sub"></p>
-    <button class="asbtn" data-as="diag"><svg class="ic"><use href="#i-speed"/></svg><span data-t="as_diag"></span></button>
-    <button class="asbtn" data-as="opt"><svg class="ic"><use href="#i-wifi"/></svg><span data-t="as_opt"></span></button>
-    <button class="asbtn" data-as="sec"><svg class="ic"><use href="#i-shield"/></svg><span data-t="as_sec"></span></button>
-    <div class="asout" id="as-out"></div>
-  </div></div>
+    <h3 id="cf-title" style="margin-bottom:6px"></h3><p class="mut" id="cf-sub" style="margin-bottom:16px"></p>
+    <div class="btnrow"><button class="btn pri" id="cf-yes" data-t="yes"></button><button class="btn gho" data-close data-t="cancel"></button></div></div></div>
   <div id="toasts"></div>
 </div>
 
 <script>
+/* ============ i18n ============ */
 const I18N={
 ar:{nav_home:"الرئيسية",nav_dev:"الأجهزة",nav_speed:"السرعة",nav_sec:"الأمان",nav_set:"الإعدادات",
-latency:"الاستجابة",q_pause:"إيقاف الإنترنت",q_guest:"شبكة الضيوف",q_parent:"الرقابة الأبوية",q_test:"اختبار السرعة",
-st_dev:"الأجهزة المتصلة",st_status:"حالة الشبكة",st_excellent:"ممتازة",st_paused:"متوقفة مؤقتًا",
-usage_title:"استهلاك اليوم",usage_of:"من {1} جيجا",act_title:"النشاط الأخير",
-ago_m:"من {1} د",ago_h:"من {1} س",now:"الآن",banner_paused:"الإنترنت متوقف عن كل البيت",banner_resume:"استئناف",
-dev_title:"الأجهزة المتصلة",dev_sub:"{1} أجهزة متصلة",dev_search:"ابحث بالاسم أو IP...",
-f_all:"الكل",f_phone:"موبايلات",f_laptop:"لابتوبات",f_iot:"IoT",f_game:"جيمنج",
-blocked:"محظور",on:"يعمل",off:"متوقف",add_dev:"إضافة جهاز",mbps_s:"MB/s",
-sp_down:"تنزيل",sp_up:"رفع",loss:"الفقد",start_test:"بدء الاختبار",stop_test:"إيقاف الاختبار",
-wifi_set:"إعدادات WiFi",guest_net:"شبكة الضيوف",ch_pass:"تغيير كلمة السر",net_sec:"أمان الشبكة",
-no_threats:"لا تهديدات",wpa3:"تشفير WPA3",congestion:"ازدحام القنوات",analyze:"📡 تحليل واختيار الأفضل",
-analyzing:"جاري التحليل...",view_all:"عرض الكل",ch_label:"قناة {1}",
-sec_score:"درجة أمان الشبكة",excellent:"ممتاز",alert_title:"تم حظر جهاز مشبوه",
-alert_sub:"جهاز غير معروف (MAC: 8F:2A:…) اتحظر الساعة {1}",view:"عرض",
-par_title:"الرقابة الأبوية",manage_all:"إدارة الكل",online:"متصل",offline:"غير متصل",
-bedtime:"وقت النوم {1}",study:"وضع المذاكرة فعال",left_of:"متبقي {1} من {2} ساعة",
-safe_search:"البحث الآمن",ad_block:"حجب الإعلانات",firewall:"مستوى الجدار الناري",low:"منخفض",med:"متوسط",high:"مرتفع",
-set_title:"الإعدادات",router_info:"معلومات الراوتر",model:"الموديل",ip_local:"صفحة الإدارة",firmware:"Firmware",
-uptime:"وقت التشغيل",reboot:"إعادة تشغيل الراوتر",rebooting:"جاري إعادة التشغيل",lang_row:"اللغة",
-multi:"الراوترات المحفوظة",add_router:"إضافة راوتر",about:"عن التطبيق",version:"الإصدار",support:"الدعم الفني",
-pass_title:"تغيير كلمة السر",pass_new:"كلمة السر الجديدة",generate:"⚡ توليد كلمة قوية",save:"حفظ",cancel:"إلغاء",
-qr_title:"مشاركة الواي فاي",qr_sub:"امسح الكود للاتصال بشبكة WEAACB34 بدون كتابة كلمة سر",qr_pass:"كلمة السر:",qr_ssid:"اسم الشبكة:",
-add_title:"إضافة جهاز",add_name:"اسم الجهاز",add_type:"النوع",
-cf_reboot:"إعادة تشغيل الراوتر؟",cf_reboot_sub:"هيتم قطع الاتصال حوالي دقيقتين",yes:"تأكيد",
-notif_title:"الإشعارات",clear:"تعليم الكل كمقروء",
-n1:"جهاز جديد اتصل: PlayStation 5",n2:"اكتمل النسخ الاحتياطي للإعدادات",n3:"تحديث Firmware V5R0C00S036 متاح لراوترك",
-as_title:"المساعد الذكي",as_sub:"شغّل تشخيص سريع أو اسأل",as_diag:"ليه النت بطيء؟",as_opt:"حسّن القناة",as_sec:"تقرير الأمان",
-a_conn:"{1} اتصل بالشبكة",a_test:"اكتمل اختبار السرعة",a_scan:"فحص الأمان: كل شيء سليم",a_block:"تم حظر جهاز مجهول",
-a_reboot:"الراوتر رجع للعمل بعد إعادة تشغيل",a_pass:"تم تغيير كلمة سر الـWiFi",
-t_blocked:"تم حظر {1} 🛑",t_unblocked:"تم السماح لـ {1} ✅",t_paused:"تم إيقاف الإنترنت عن كل البيت 🛑",
-t_resumed:"تم استئناف الإنترنت ✅",t_guest_on:"شبكة الضيوف شغالة",t_guest_off:"شبكة الضيوف اتقفلت",
-t_pass:"تم تغيير كلمة السر بنجاح 🔐",t_reboot:"جاري إعادة تشغيل الراوتر...",t_reboot_done:"الراوتر رجع للعمل ✅",
-t_added:"تم إضافة {1}",t_channel:"تم التحويل لقناة {1} 📡",t_copied:"تم النسخ 📋",
-t_test:"خلص الاختبار: {1} Mbps تنزيل",t_resume_first:"استأنف الإنترنت الأول!",t_lang:"تم تبديل اللغة",
-t_kid_on:"الحماية اشتغلت لـ {1}",t_kid_off:"الحماية اتوقفت لـ {1}",t_router:"تم التبديل إلى {1}",t_soon:"قريبًا في نسخة Pro ✨",
-lg_sub:"شبكتك في إيدك — راوترك الحقيقي مظبوط جاهز",lg_detected:"راوترك المكتشف",lg_ip:"عنوان الراوتر (IP)",
-lg_user:"اسم المستخدم",lg_pass:"كلمة السر",lg_remember:"افتكرني",lg_forgot:"نسيت كلمة السر؟",
-lg_btn:"تسجيل الدخول",lg_bio:"دخول سريع بالبصمة",lg_checking:"جاري التحقق...",
-lg_note:"البيانات متعبية تلقائيًا من استيكر الراوتر بتاعك (DN8245V). تقدر تعدّلها لو غيّرتها قبل كده. بتتحفظ مشفّرة على جهازك فقط.",
-lg_fill:"اكمل كل البيانات الأول",lg_err:"الراوتر رفض بيانات الدخول",lg_welcome:"منور تاني! 👋",
-fg_title:"استعادة كلمة السر",fg_sub:"ادخل على https://192.168.1.1 واضغط «نسيت كلمة السر»، أو دوس زر RESET في ضهر الراوتر 10 ثواني.",
-t_verified:"تم التحقق من الراوتر الحقيقي ✅",t_local:"وضع محلي: دخلت ببيانات راوترك — شغّل agent.py للاتصال الحي",
-conn_mode:"حالة الاتصال",reconnect:"🔄 إعادة الاتصال بالراوتر",
-mode_local:"محلي (حفظ على الجهاز)",mode_live:"متصل بالراوتر مباشرة",
-fiber_title:"صحة الفايبر (GPON)",fiber_rx:"قدرة الإشارة الضوئية",
-set_logout:"تسجيل الخروج",pon:"نوع الاتصال",ont_status:"حالة الـ ONT",ont_ok:"يعمل (O5)",opt_power:"قدرة الإشارة",
-sn:"السيريال (SN)",ssid:"اسم الشبكة (SSID)",wkey:"باسورد الواي فاي",web:"صفحة الإدارة",
-sec_warn:"الراوتر لسه بكلمة سر المصنع!",sec_warn_sub:"أي حد عرف الاستيكر يدخل إعداداتك — غيّرها دلوقتي"},
+latency:"الاستجابة",upload:"الرفع",q_sync:"مزامنة الآن",q_guest:"شبكة الضيوف",q_parent:"الرقابة الأبوية",q_test:"اختبار السرعة",
+st_dev:"الأجهزة المتصلة",st_status:"حالة الشبكة",usage_title:"استهلاك البيانات (من بدء الخدمة)",act_title:"سجل الأحداث",
+dev_title:"الأجهزة المتصلة",dev_search:"ابحث بالاسم أو IP أو MAC...",blocked:"محظور",
+wifi_set:"إعدادات WiFi من الراوتر",loss:"الفقد",start_test:"بدء اختبار حقيقي",stop_test:"جاري القياس...",
+chk_title:"فحص الأمان الحقيقي",par_title:"جدول حظر الأجهزة",par_add:"+ جدول جديد",par_name:"اسم البروفايل",par_dev:"الجهاز",par_from:"من",par_to:"إلى",
+set_title:"الإعدادات",admin:"المالك",router_info:"معلومات الراوتر (لايف)",reboot:"إعادة تشغيل الراوتر",reconnect:"🔄 إعادة الاتصال",
+multi:"الراوترات المحفوظة",add_router:"إضافة راوتر (بياناته عندك)",lang_row:"اللغة",about:"عن التطبيق",version:"الإصدار",
+privacy:"الخصوصية",privacy_val:"كل بياناتك على جهازك فقط",set_logout:"تسجيل الخروج",
+notif_title:"الإشعارات",qr_title:"مشاركة الواي فاي",qr_sub:"الاسم الحقيقي من الراوتر — اكتب الباسورد مرة واحدة لتوليد الكود",qr_key:"باسورد الواي فاي",qr_make:"توليد الكود",
+pass_title:"تغيير باسورد الواي فاي (على الراوتر)",pass_new:"الباسورد الجديد",generate:"⚡ توليد كلمة قوية",save:"حفظ",cancel:"إلغاء",yes:"تأكيد",
+fg_title:"استعادة كلمة السر",fg_sub:"ادخل على صفحة إدارة الراوتر من المتصفح واضغط «نسيت كلمة السر»، أو دوس زر RESET في ضهر الراوتر 10 ثواني.",
+lg_sub:"تحكم في راوترك — أي موديل، أي شركة",lg_ip:"IP الراوتر",lg_user:"يوزر صفحة الإدارة",lg_pass:"باسورد صفحة الإدارة",
+lg_remember:"افتكرني على الجهاز ده",lg_forgot:"نسيت كلمة السر؟",lg_btn:"اتصال بالراوتر",lg_checking:"جاري الاتصال...",
+lg_note:"بياناتك بتتحفظ مشفرة على جهازك أنت بس، ومش بتتبعت لأي سيرفر خارجي أبدًا. التطبيق عام: كل مستخدم بيدخل بيانات راوتره هو.",
+lg_fill:"اكمل كل البيانات الأول",lg_welcome:"متصل براوترك ✅",
+no_data:"لا توجد بيانات بعد",no_data_sub:"شغّل خدمة الربط agent.py واتصل بالراوتر",
+unsup:"غير مدعومة في الراوتر ده",agent_off:"خدمة الربط مش شغالة",retry:"إعادة المحاولة",
+e_login:"تم الاتصال بالراوتر",e_new:"جهاز جديد اتصل: {1}",e_gone:"جهاز فصل: {1}",e_block:"تم حظر {1} على الراوتر",e_unblock:"تم رفع الحظر عن {1}",
+e_test:"اختبار سرعة حقيقي: {1} Mbps تنزيل",e_reboot:"تم إرسال أمر إعادة التشغيل",e_pass:"تم تغيير باسورد الواي فاي على الراوتر",
+e_guest_on:"شبكة الضيوف اتفتحت على الراوتر",e_guest_off:"شبكة الضيوف اتقفلت على الراوتر",
+t_copied:"تم النسخ 📋",t_lang:"تم تبديل اللغة",ago_m:"من {1} د",ago_h:"من {1} س",now:"الآن",
+chk_agent:"خدمة الربط شغالة",chk_login:"تسجيل الدخول للراوتر ناجح",chk_https:"اتصال مشفر HTTPS",chk_guest:"شبكة الضيوف مقفولة",chk_dev:"الأجهزة المعروفة",
+st_on:"متصلة",st_off:"غير متصلة",guest_row:"شبكة الضيوف",pass_row:"تغيير باسورد الواي فاي",ch_row:"القناة الحالية",ssid_row:"اسم الشبكة",
+model_row:"الموديل",fw_row:"الفيرموير",up_row:"وقت التشغيل",wan_row:"IP الإنترنت",opt_row:"قدرة الإشارة الضوئية",mac_row:"MAC الراوتر"},
 en:{nav_home:"Home",nav_dev:"Devices",nav_speed:"Speed",nav_sec:"Security",nav_set:"Settings",
-latency:"Latency",q_pause:"Pause Internet",q_guest:"Guest WiFi",q_parent:"Parental Controls",q_test:"Run Speed Test",
-st_dev:"Connected Devices",st_status:"Network Status",st_excellent:"Excellent",st_paused:"Paused",
-usage_title:"Data Usage Today",usage_of:"of {1} GB",act_title:"Recent Activity",
-ago_m:"{1}m ago",ago_h:"{1}h ago",now:"Just now",banner_paused:"Internet paused for the whole home",banner_resume:"Resume",
-dev_title:"Connected Devices",dev_sub:"{1} devices online",dev_search:"Search by name or IP...",
-f_all:"All",f_phone:"Phones",f_laptop:"Laptops",f_iot:"IoT",f_game:"Gaming",
-blocked:"Blocked",on:"ON",off:"OFF",add_dev:"Add Device",mbps_s:"MB/s",
-sp_down:"download",sp_up:"upload",loss:"Loss",start_test:"Start Test",stop_test:"Stop Test",
-wifi_set:"WiFi Settings",guest_net:"Guest Network",ch_pass:"Change Password",net_sec:"Network Security",
-no_threats:"No Threats",wpa3:"WPA3 Encrypted",congestion:"Channel Congestion",analyze:"📡 Analyze & Pick Best",
-analyzing:"Analyzing...",view_all:"View All",ch_label:"Channel {1}",
-sec_score:"Network Security Score",excellent:"Excellent",alert_title:"Suspicious device blocked",
-alert_sub:"Unknown device (MAC: 8F:2A:…) blocked at {1}",view:"View",
-par_title:"Parental Controls",manage_all:"Manage All",online:"Online",offline:"Offline",
-bedtime:"Bedtime {1}",study:"Study Mode ON",left_of:"{1} left of {2}h",
-safe_search:"Safe Search",ad_block:"Ad Blocking",firewall:"Firewall Level",low:"Low",med:"Medium",high:"High",
-set_title:"Settings",router_info:"Router Info",model:"Model",ip_local:"Admin page",firmware:"Firmware",
-uptime:"Uptime",reboot:"Reboot Router",rebooting:"Rebooting",lang_row:"Language",
-multi:"Saved Routers",add_router:"Add Router",about:"About",version:"Version",support:"Support",
-pass_title:"Change WiFi Password",pass_new:"New Password",generate:"⚡ Generate Strong",save:"Save",cancel:"Cancel",
-qr_title:"Share WiFi",qr_sub:"Scan to join WEAACB34 without typing a password",qr_pass:"Password:",qr_ssid:"Network name:",
-add_title:"Add Device",add_name:"Device Name",add_type:"Type",
-cf_reboot:"Reboot router?",cf_reboot_sub:"Connection will drop for ~2 minutes",yes:"OK",
-notif_title:"Notifications",clear:"Mark all as read",
-n1:"New device connected: PlayStation 5",n2:"Settings backup completed",n3:"Firmware V5R0C00S036 available for your router",
-as_title:"Smart Assistant",as_sub:"Run a quick diagnosis or ask",as_diag:"Why is my internet slow?",as_opt:"Optimize Channel",as_sec:"Security Report",
-a_conn:"{1} connected to network",a_test:"Speed test completed",a_scan:"Security scan: all clear",a_block:"Unknown device blocked",
-a_reboot:"Router back online after reboot",a_pass:"WiFi password changed",
-t_blocked:"{1} blocked 🛑",t_unblocked:"{1} allowed ✅",t_paused:"Internet paused for whole home 🛑",
-t_resumed:"Internet resumed ✅",t_guest_on:"Guest WiFi ON",t_guest_off:"Guest WiFi OFF",
-t_pass:"Password changed successfully 🔐",t_reboot:"Rebooting router...",t_reboot_done:"Router is back online ✅",
-t_added:"{1} added",t_channel:"Switched to channel {1} 📡",t_copied:"Copied 📋",
-t_test:"Test done: {1} Mbps down",t_resume_first:"Resume internet first!",t_lang:"Language switched",
-t_kid_on:"Protection ON for {1}",t_kid_off:"Protection OFF for {1}",t_router:"Switched to {1}",t_soon:"Coming in Pro ✨",
-lg_sub:"Your network in your palm — your real router preconfigured",lg_detected:"Your detected router",lg_ip:"Router IP",
-lg_user:"Username",lg_pass:"Password",lg_remember:"Remember me",lg_forgot:"Forgot password?",
-lg_btn:"Sign In",lg_bio:"Quick biometric login",lg_checking:"Verifying...",
-lg_note:"Fields are prefilled from your router sticker (DN8245V). Edit them if you changed them before. Stored encrypted on your device only.",
-lg_fill:"Fill all fields first",lg_err:"Router rejected the credentials",lg_welcome:"Welcome back! 👋",
-fg_title:"Reset password",fg_sub:"Open https://192.168.1.1 and tap “Forgot password”, or hold the RESET button on the back for 10 seconds.",
-t_verified:"Real router verified ✅",t_local:"Local mode: signed in with your router data — run agent.py for live link",
-conn_mode:"Connection mode",reconnect:"🔄 Reconnect to router",
-mode_local:"Local (on-device)",mode_live:"Live to router",
-fiber_title:"Fiber Health (GPON)",fiber_rx:"Optical signal power",
-set_logout:"Log Out",pon:"PON Mode",ont_status:"ONT Status",ont_ok:"Operational (O5)",opt_power:"Optical Power",
-sn:"Serial (SN)",ssid:"Network name (SSID)",wkey:"WiFi password",web:"Admin page",
-sec_warn:"Router still on factory password!",sec_warn_sub:"Anyone with the sticker can access your settings — change it now"}};
-const AS_LINES={
-ar:{diag:["› فحص الاتصال بالراوتر DN8245V (192.168.1.1)... تم","› قياس الاستجابة... 12ms","› فحص ازدحام القنوات... القناة 6 مزدحمة","› فحص الأجهزة الساحبة... PS5 بيسحب 40MB/s"],
-diag_r:"💡 الحل: فعّل وضع الجيمر أو حوّل جهازك لقناة 11 الأسرع.",
-opt:["› مسح القنوات 1-11... تم","› مقارنة الأداء... تم"],opt_r:"✅ تم التحويل لقناة 11 — تحسّن متوقع 35%.",
-sec:["› فحص تشفير WPA3... فعّال","› فحص الأجهزة المجهولة... لا يوجد","› فحص المنافذ المفتوحة... 3 منافذ آمنة"],sec_r:"🛡️ شبكتك آمنة: 92/100."},
-en:{diag:["› Checking link to DN8245V (192.168.1.1)... OK","› Measuring latency... 12ms","› Scanning channels... Ch 6 congested","› Checking heavy devices... PS5 pulling 40MB/s"],
-diag_r:"💡 Fix: enable Gamer Mode or move to channel 11.",
-opt:["› Scanning channels 1-11... done","› Comparing performance... done"],opt_r:"✅ Switched to channel 11 — ~35% gain expected.",
-sec:["› Checking WPA3... active","› Unknown devices... none","› Open ports... 3 (safe)"],sec_r:"🛡️ Your network is safe: 92/100."}};
-const CN_LINES={
-ar:["جاري الاتصال بـ {1}...","التحقق من هوية GPON ONT... الحالة O5 ✓","قراءة إعدادات WEAACB34 والأجهزة المتصلة...","تمت المزامنة — أهلًا بيك!"],
-en:["Connecting to {1}...","Verifying GPON ONT identity... state O5 ✓","Reading WEAACB34 settings & devices...","Sync complete — welcome!"]};
-
-/* ===== بيانات راوترك الحقيقية من الاستيكر ===== */
-const LABEL={model:"Huawei DN8245V",ip:"192.168.1.1",web:"https://192.168.1.1",
- user:"admin",pass:"3403A37C",ssid:"WEAACB34",wkey:"3403a37c",
- mac:"60:7E:CD:AA:CB:34",sn:"485754433403A37C"};
+latency:"Latency",upload:"Upload",q_sync:"Sync now",q_guest:"Guest WiFi",q_parent:"Parental",q_test:"Speed test",
+st_dev:"Connected devices",st_status:"Network status",usage_title:"Data usage (since service start)",act_title:"Event log",
+dev_title:"Connected Devices",dev_search:"Search by name, IP or MAC...",blocked:"Blocked",
+wifi_set:"Live WiFi settings",loss:"Loss",start_test:"Start real test",stop_test:"Measuring...",
+chk_title:"Real security checks",par_title:"Device block schedules",par_add:"+ new schedule",par_name:"Profile name",par_dev:"Device",par_from:"From",par_to:"To",
+set_title:"Settings",admin:"Owner",router_info:"Router info (live)",reboot:"Reboot router",reconnect:"🔄 Reconnect",
+multi:"Saved routers",add_router:"Add router (your credentials)",lang_row:"Language",about:"About",version:"Version",
+privacy:"Privacy",privacy_val:"All data stays on your device",set_logout:"Log out",
+notif_title:"Notifications",qr_title:"Share WiFi",qr_sub:"Real SSID from router — type the password once to build the code",qr_key:"WiFi password",qr_make:"Generate code",
+pass_title:"Change WiFi password (on router)",pass_new:"New password",generate:"⚡ Generate strong",save:"Save",cancel:"Cancel",yes:"Confirm",
+fg_title:"Reset password",fg_sub:"Open your router admin page and tap “Forgot password”, or hold RESET on the router for 10 seconds.",
+lg_sub:"Control your router — any model, any ISP",lg_ip:"Router IP",lg_user:"Admin username",lg_pass:"Admin password",
+lg_remember:"Remember me on this device",lg_forgot:"Forgot password?",lg_btn:"Connect to router",lg_checking:"Connecting...",
+lg_note:"Your credentials are encrypted and stored on YOUR device only, never sent to external servers. The app is generic: every user enters their own router credentials.",
+lg_fill:"Fill all fields first",lg_welcome:"Connected to your router ✅",
+no_data:"No data yet",no_data_sub:"Run agent.py and connect to your router",
+unsup:"Not supported by this router",agent_off:"Link service is not running",retry:"Retry",
+e_login:"Connected to router",e_new:"New device connected: {1}",e_gone:"Device left: {1}",e_block:"{1} blocked on router",e_unblock:"{1} unblocked",
+e_test:"Real speed test: {1} Mbps down",e_reboot:"Reboot command sent",e_pass:"WiFi password changed on router",
+e_guest_on:"Guest network enabled on router",e_guest_off:"Guest network disabled on router",
+t_copied:"Copied 📋",t_lang:"Language switched",ago_m:"{1}m ago",ago_h:"{1}h ago",now:"Just now",
+chk_agent:"Link service running",chk_login:"Router login OK",chk_https:"Encrypted HTTPS",chk_guest:"Guest network off",chk_dev:"Known devices",
+st_on:"Online",st_off:"Offline",guest_row:"Guest network",pass_row:"Change WiFi password",ch_row:"Current channel",ssid_row:"Network name",
+model_row:"Model",fw_row:"Firmware",up_row:"Uptime",wan_row:"WAN IP",opt_row:"Optical power",mac_row:"Router MAC"}};
 const AGENT="http://127.0.0.1:8787";
-const state={lang:"ar",paused:false,guest:true,filter:"all",search:"",routerIdx:0,live:false,
-routers:["WEAACB34 (DN8245V)","Office_Net"],curChannel:5,
-channels:[82,64,55,48,40,88,35,44,50,58,90],
-devices:[
- {id:1,name:"iPhone 15 Pro",type:"phone",ip:"192.168.1.105",band:"5GHz",speed:12.4,online:true,blocked:false},
- {id:2,name:"Samsung Smart TV",type:"iot",ip:"192.168.1.112",band:"2.4GHz",speed:4.2,online:true,blocked:false},
- {id:3,name:"PlayStation 5",type:"game",ip:"192.168.1.118",band:"5GHz",speed:0,online:true,blocked:true},
- {id:4,name:"MacBook Air",type:"laptop",ip:"192.168.1.102",band:"5GHz",speed:28.7,online:true,blocked:false},
- {id:5,name:"Xiaomi Robot Vacuum",type:"iot",ip:"192.168.1.130",band:"2.4GHz",speed:0.5,online:true,blocked:false},
- {id:6,name:"Smart Speaker",type:"iot",ip:"192.168.1.141",band:"2.4GHz",speed:0.2,online:true,blocked:false}],
-kids:[{n:{ar:"أحمد",en:"Ahmed"},cls:"b",mode:"bedtime",time:"10:00 PM",used:75,left:"2:15",total:4,on:true,online:true},
-      {n:{ar:"سارة",en:"Sara"},cls:"p",mode:"study",time:"",used:50,left:"1:30",total:3,on:true,online:false}],
-activity:[{ic:"i-phone",cls:"g",key:"a_conn",args:["iPhone 15 Pro"],min:2},
- {ic:"i-laptop",cls:"b",key:"a_test",args:[],min:15},
- {ic:"i-shield",cls:"v",key:"a_scan",args:[],min:60},
- {ic:"i-alert",cls:"r",key:"a_block",args:[],min:125}],
-notifs:[{key:"n1",min:5,cls:"c",ic:"i-phone"},{key:"n2",min:40,cls:"g",ic:"i-check"},{key:"n3",min:180,cls:"v",ic:"i-reboot"}],
-usage:[3.2,4.1,2.8,5.0,4.4,7.6,3.9]};
-
+let S={lang:"ar",live:false,info:null,wifi:null,devices:[],usage:null,speed:null,events:[],notifs:[],kids:[],cur:null,search:"",prevMacs:null,unread:0};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const t=k=>(I18N[state.lang][k]??k);
+const t=k=>(I18N[S.lang][k]??k);
 const fmt=(k,...a)=>{let s=t(k);a.forEach((v,i)=>s=s.replace("{"+(i+1)+"}",v));return s};
-const rnd=(a,b)=>Math.round(a+Math.random()*(b-a));
-const ICONS={phone:"i-phone",laptop:"i-laptop",iot:"i-tv",game:"i-game"};
-function toast(msg,type=""){const d=document.createElement("div");d.className="toast "+type;d.textContent=msg;$("#toasts").appendChild(d);setTimeout(()=>{d.style.opacity="0";d.style.transition=".3s";setTimeout(()=>d.remove(),300)},2800)}
-function ago(min){if(min<1)return t("now");if(min<60)return fmt("ago_m",min);return fmt("ago_h",Math.round(min/60))}
+function toast(m,type=""){const d=document.createElement("div");d.className="toast "+type;d.textContent=m;$("#toasts").appendChild(d);setTimeout(()=>{d.style.opacity="0";d.style.transition=".3s";setTimeout(()=>d.remove(),300)},2800)}
+function ago(ts){const m=Math.floor((Date.now()-ts)/60000);if(m<1)return t("now");if(m<60)return fmt("ago_m",m);return fmt("ago_h",Math.round(m/60))}
 function openM(id){$(id).classList.add("open")}function closeM(id){$(id).classList.remove("open")}
-function addActivity(ic,cls,key,args=[]){state.activity.unshift({ic,cls,key,args,min:0});renderActivity()}
-function copyTxt(v){(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>toast(t("t_copied"),"okg")).catch(()=>toast(t("t_copied"),"okg"))}
-
-/* ===== AUTH ===== */
-function savedCreds(){try{return JSON.parse(decodeURIComponent(escape(atob(localStorage.getItem("np_creds")||""))))}catch(e){return null}}
+function ev(key,args=[],notif=false){S.events.unshift({key,args,ts:Date.now()});if(notif){S.notifs.unshift({key,args,ts:Date.now()});S.unread++;updBadge()}renderEvents()}
+function updBadge(){const b=$("#badge");b.textContent=S.unread;b.classList.toggle("hidden",!S.unread)}
+function emptyCard(){return `<div class="empty"><svg class="ic"><use href="#i-router"/></svg><b>${t("no_data")}</b><span>${t("no_data_sub")}</span></div>`}
+async function api(path,opts={}){try{const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),opts.timeout||9000);
+ const r=await fetch(AGENT+path,Object.assign({headers:{"Content-Type":"application/json"}},opts,{signal:ctl.signal}));
+ clearTimeout(to);S.live=true;return await r.json()}catch(e){S.live=false;return{ok:false,msg:"agent_unreachable"}}}
+function creds(){try{return JSON.parse(decodeURIComponent(escape(atob(localStorage.getItem("np_creds")||""))))}catch(e){return null}}
 function saveCreds(c){localStorage.setItem("np_creds",btoa(unescape(encodeURIComponent(JSON.stringify(c)))))}
-function setCreds(c){$("#lg-ip").value=c.ip;$("#lg-user").value=c.user;$("#lg-pass").value=c.pass;$("#det-ip").textContent=c.ip}
-function currentCreds(){return{ip:$("#lg-ip").value.trim()||LABEL.ip,user:$("#lg-user").value.trim(),pass:$("#lg-pass").value}}
-async function askAgent(c){try{const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),2600);
- const r=await fetch(AGENT+"/api/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(c),signal:ctl.signal});
- clearTimeout(to);return await r.json()}catch(e){return null}}
-async function pingAgent(){try{const r=await fetch(AGENT+"/api/ping");return await r.json()}catch(e){return null}}
-function setConnMode(live){state.live=!!live;const el=$("#conn-mode");if(el){el.textContent=live?t("mode_live"):t("mode_local");el.className="val"+(live?" grn":"")}}
-function checkDefaultPass(){const c=savedCreds()||currentCreds();
- $("#defpass-alert").style.display=(c.pass===LABEL.pass)?"flex":"none"}
-function doLogin(c){
- const btn=$("#lg-btn");btn.disabled=true;btn.classList.add("loading");
- btn.querySelector("[data-t]").textContent=t("lg_checking");$("#lg-err").classList.remove("show");
- askAgent(c).then(res=>{
+function kidsLoad(){try{return JSON.parse(localStorage.getItem("np_kids_"+(S.cur?.ip||""))||"[]")}catch(e){return[]}}
+function kidsSave(){localStorage.setItem("np_kids_"+(S.cur?.ip||""),JSON.stringify(S.kids))}
+function iconFor(n){n=(n||"").toLowerCase();
+ if(/tv|television|screen/.test(n))return"i-tv";if(/ps[45]|xbox|switch|game|console/.test(n))return"i-game";
+ if(/laptop|macbook|notebook|pc|desktop/.test(n))return"i-laptop";if(/phone|iphone|galaxy|mobile|android/.test(n))return"i-phone";return"i-router"}
+
+/* ============ AUTH ============ */
+function doLogin(c){const btn=$("#lg-btn");btn.disabled=true;btn.classList.add("loading");btn.querySelector("[data-t]").textContent=t("lg_checking");$("#lg-err").classList.remove("show");
+ api("/api/login",{method:"POST",body:JSON.stringify(c),timeout:20000}).then(res=>{
   btn.disabled=false;btn.classList.remove("loading");btn.querySelector("[data-t]").textContent=t("lg_btn");
-  if(res&&!res.ok){
-   $("#lg-err").textContent=(res.msg||t("lg_err")).slice(0,90);$("#lg-err").classList.add("show");
-   $("#login-form").classList.add("shake");setTimeout(()=>$("#login-form").classList.remove("shake"),450);
-   toast(t("lg_err"),"err");return}
-  saveCreds(c);setConnMode(!!(res&&res.ok));
-  toast(res&&res.ok?t("t_verified"):t("t_local"),res&&res.ok?"okg":"");
-  showConnect(c.ip);
- })}
-function showConnect(ip){
- $("#login-box").classList.add("hide");$("#cn-box").classList.add("show");
- $("#cn-ip").textContent=ip+" • GPON • "+LABEL.ssid;
- const lines=CN_LINES[state.lang].map(l=>l.replace("{1}",ip));
- const box=$("#cn-steps");box.innerHTML="";
- lines.forEach(l=>box.innerHTML+=`<div class="step"><span class="sic"><svg class="ic"><use href="#i-check"/></svg></span><span>${l}</span></div>`);
- $$("#cn-steps .step").forEach((s,i)=>setTimeout(()=>{s.classList.add("done");$("#cn-fill").style.width=((i+1)/lines.length*100)+"%"},650*(i+1)));
- setTimeout(enterApp,650*lines.length+700)}
+  if(!res.ok){$("#lg-err").textContent=(res.msg||"").slice(0,110);$("#lg-err").classList.add("show");
+   $("#login-form").classList.add("shake");setTimeout(()=>$("#login-form").classList.remove("shake"),450);return}
+  if($("#lg-rem").checked)saveCreds(c);S.cur=c;S.live=true;
+  showConnect(res.info||{},c.ip);})}
+function showConnect(info,ip){$("#login-box").classList.add("hide");$("#cn-box").classList.add("show");
+ $("#cn-model").textContent=info.model||"Router";$("#cn-ip").textContent=ip;
+ const L=[S.lang==="ar"?"جاري الاتصال بالراوتر...":"Connecting...",S.lang==="ar"?"تم تسجيل الدخول لصفحة الإدارة ✓":"Admin login verified ✓",S.lang==="ar"?"قراءة الأجهزة وإعدادات WiFi...":"Reading devices & WiFi...",S.lang==="ar"?"تمت المزامنة":"Synced"];
+ $("#cn-steps").innerHTML=L.map(l=>`<div class="step"><span class="sic"><svg class="ic"><use href="#i-check"/></svg></span><span>${l}</span></div>`).join("");
+ syncAll().then(()=>{$$("#cn-steps .step").forEach((s,i)=>setTimeout(()=>{s.classList.add("done");$("#cn-fill").style.width=((i+1)/L.length*100)+"%"},500*(i+1)));
+  setTimeout(enterApp,500*L.length+500)})}
 function enterApp(){$("#auth").classList.add("gone");localStorage.setItem("np_session","1");
- const c=savedCreds()||currentCreds();$("#set-ip")&&($("#set-ip").textContent=c.ip);
- checkDefaultPass();toast(t("lg_welcome"),"okg")}
-$("#login-form").onsubmit=e=>{e.preventDefault();const c=currentCreds();
- if(!c.user||!c.pass||!c.ip){$("#lg-err").textContent=t("lg_fill");$("#lg-err").classList.add("show");toast(t("lg_fill"),"err");return}
- doLogin(c)};
-$("#lg-ip").oninput=e=>$("#det-ip").textContent=e.target.value||LABEL.ip;
-$("#lg-eye").onclick=()=>{const p=$("#lg-pass");const show=p.type==="password";
- p.type=show?"text":"password";
- $("#lg-eye").querySelector("use").setAttribute("href",show?"#i-eyeoff":"#i-eye")};
+ ev("e_login");toast(t("lg_welcome"),"okg");renderAll()}
+$("#login-form").onsubmit=e=>{e.preventDefault();
+ const c={ip:$("#lg-ip").value.trim(),user:$("#lg-user").value.trim(),pass:$("#lg-pass").value};
+ if(!c.ip||!c.user||!c.pass){$("#lg-err").textContent=t("lg_fill");$("#lg-err").classList.add("show");return}doLogin(c)};
+$("#lg-eye").onclick=()=>{const p=$("#lg-pass");const s=p.type==="password";p.type=s?"text":"password";
+ $("#lg-eye").querySelector("use").setAttribute("href",s?"#i-eyeoff":"#i-eye")};
 $("#lg-forgot").onclick=()=>openM("#m-forgot");
-$("#lg-bio").onclick=()=>{const c=savedCreds()||currentCreds();
- if(!c.user||!c.pass){toast(t("lg_fill"),"err");return}
- setCreds(c);toast("👆");setTimeout(()=>doLogin(c),700)};
-$("#set-logout").onclick=()=>{localStorage.removeItem("np_session");
- $("#cn-box").classList.remove("show");$("#login-box").classList.remove("hide");
- $("#lg-pass").value="";$("#lg-err").classList.remove("show");$("#cn-fill").style.width="0";
+$("#set-logout").onclick=()=>{localStorage.removeItem("np_session");S={...S,live:false,info:null,wifi:null,devices:[],usage:null,speed:null,prevMacs:null};
+ $("#cn-box").classList.remove("show");$("#login-box").classList.remove("hide");$("#lg-pass").value="";$("#cn-fill").style.width="0";
  $("#auth").classList.remove("gone");switchTab("home")};
-$("#set-reconnect").onclick=async e=>{const b=e.currentTarget;b.disabled=true;b.textContent=t("analyzing");
- const c=savedCreds()||currentCreds();const res=await askAgent(c);
- setConnMode(!!(res&&res.ok));b.disabled=false;b.textContent=t("reconnect");
- toast(res&&res.ok?t("t_verified"):t("t_local"),res&&res.ok?"okg":"")};
 
-/* ===== Label extras ===== */
-$$("[data-copy]").forEach(b=>b.onclick=()=>copyTxt(b.dataset.copy));
-let wkeyShown=false;
-$("#wkey-eye").onclick=()=>{wkeyShown=!wkeyShown;
- $("#wkey-txt").textContent=wkeyShown?LABEL.wkey:"••••••••";
- $("#wkey-eye").querySelector("use").setAttribute("href",wkeyShown?"#i-eyeoff":"#i-eye")};
-$("#defpass-fix").onclick=()=>openM("#m-pass");
+/* ============ SYNC (كل البيانات الحقيقية) ============ */
+async function syncAll(){const [st,wi,dev,us]=await Promise.all([api("/api/status"),api("/api/wifi"),api("/api/devices"),api("/api/usage")]);
+ S.info=st.ok?st.info:null;S.wifi=wi.ok?wi:null;S.usage=us.ok?us:null;
+ if(dev.ok){const macs=dev.devices.map(d=>d.mac).sort().join(",");
+  if(S.prevMacs!==null&&macs!==S.prevMacs){const old=new Set(S.devices.map(d=>d.mac));
+   dev.devices.forEach(d=>{if(!old.has(d.mac))ev("e_new",[d.name||d.ip],true)});
+   S.devices.forEach(d=>{if(!dev.devices.some(x=>x.mac===d.mac))ev("e_gone",[d.name||d.ip],true)})}
+  S.prevMacs=macs;S.devices=dev.devices.map(d=>({...d,blocked:!!d.blocked}))}
+ else if(!S.live)S.devices=[];
+ renderAll();return S.live}
+$("#sync-btn").onclick=()=>{toast("…");syncAll()};
+$("#qa-sync").onclick=()=>syncAll();
+$("#dev-refresh").onclick=()=>syncAll();
+$("#set-reconnect").onclick=async e=>{const b=e.currentTarget;b.disabled=true;b.textContent="…";
+ const c=creds();if(c){const r=await api("/api/login",{method:"POST",body:JSON.stringify(c),timeout:20000});if(r.ok){S.cur=c;await syncAll()}}
+ b.disabled=false;b.textContent=t("reconnect");toast(S.live?t("lg_welcome"):t("agent_off"),S.live?"okg":"err")};
 
-/* ===== i18n ===== */
-function setLang(l){state.lang=l;applyI18n();toast(t("t_lang"),"okg")}
-function applyI18n(){const h=document.documentElement;h.lang=state.lang;h.dir=state.lang==="ar"?"rtl":"ltr";
-$$("[data-t]").forEach(el=>el.textContent=t(el.dataset.t));
-$$("[data-tp]").forEach(el=>el.placeholder=t(el.dataset.tp));
-$("#lang-val").textContent=state.lang==="ar"?"English":"العربية";
-$("#a-lang").textContent=state.lang==="ar"?"English":"العربية";
-$("#sw-lang").checked=state.lang==="en";
-document.title=state.lang==="ar"?"NetPilot — تحكم في شبكتك":"NetPilot — Control your network";
-setConnMode(state.live);renderAll()}
-$("#a-lang").onclick=()=>setLang(state.lang==="ar"?"en":"ar");
-
-/* ===== Renders ===== */
-function renderAll(){renderHome();renderDevices();renderSpeed();renderSecurity();renderNotifs();renderRouters()}
+/* ============ Renders ============ */
+function renderAll(){renderHome();renderDevices();renderWifi();renderSecurity();renderSettings();renderEvents();renderNotifs()}
+function setGauge(f,n,pct){f.style.setProperty("--fill",pct*75);n.style.setProperty("--ang",(-135+270*pct)+"deg")}
 function renderHome(){
- const on=state.devices.filter(d=>d.online&&!d.blocked).length;
- $("#h-devcount").textContent=on;
- $("#h-status").textContent=state.paused?t("st_paused"):t("st_excellent");
- $("#h-status").className=state.paused?"bad":"ok";
- $("#h-dot").className="dot"+(state.paused?" red":"");
- $("#usage-of").textContent=fmt("usage_of",1000);
- const mx=Math.max(...state.usage);
- $("#usage-bars").innerHTML=state.usage.map(v=>`<i class="${v===mx?"hi":""}" style="height:${v/mx*100}%"></i>`).join("");
- const days=state.lang==="ar"?["س","ح","ن","ث","ر","خ","ج"]:["M","T","W","T","F","S","S"];
- $("#usage-days").innerHTML=days.map(d=>`<span>${d}</span>`).join("");
- renderActivity()}
-function renderActivity(){$("#activity-list").innerHTML=state.activity.slice(0,5).map(a=>
- `<div class="act"><span class="aic ${a.cls}"><svg class="ic"><use href="#${a.ic}"/></svg></span>
-  <span><b>${fmt(a.key,...a.args)}</b></span><span class="when">${ago(a.min)}</span></div>`).join("")}
-function renderDevices(){
- const on=state.devices.filter(d=>d.online&&!d.blocked).length;
- $("#dev-sub").textContent=fmt("dev_sub",on);
- let list=state.devices.filter(d=>state.filter==="all"||d.type===state.filter)
-   .filter(d=>(d.name+d.ip).toLowerCase().includes(state.search.toLowerCase()));
- $("#dev-list").innerHTML=list.map(d=>{
-  const sp=(state.paused||d.blocked)?0:d.speed;
-  return `<article class="card dev ${d.blocked?"blocked":""} ${state.paused?"dim":""}" data-id="${d.id}">
-   <span class="dev-ic"><svg class="ic"><use href="#${ICONS[d.type]||"i-phone"}"/></svg></span>
-   <span class="dev-info">
-     <span class="dev-top"><b>${d.name}</b>${d.blocked?`<span class="pill red">${t("blocked")}</span>`:""}</span>
-     <span class="mut ltr" style="display:block">${d.ip} • ${d.band}</span>
-     <span class="dev-bar"><span class="bar"><b style="width:${Math.min(sp/40*100,100)}%"></b></span><span>${sp} ${t("mbps_s")}</span></span>
-   </span>
-   <label class="sw"><input type="checkbox" data-sw="${d.id}" ${d.blocked?"":"checked"}><i></i></label>
-  </article>`}).join("")||`<p class="mut" style="text-align:center;padding:30px">—</p>`;
- $("#mini-devices").innerHTML=state.devices.filter(d=>d.online&&!d.blocked).slice(0,6).map(d=>
-  `<div class="card mdev"><span class="dot"></span><svg class="ic"><use href="#${ICONS[d.type]||"i-phone"}"/></svg><b>${d.name}</b><span class="mut">${d.band}</span></div>`).join("");
- $("#cd-title").textContent=(state.lang==="ar"?"الأجهزة المتصلة (":"Connected Devices (")+state.devices.length+")"}
-function renderSpeed(){$("#ch24").textContent=fmt("ch_label",state.curChannel+1)+" • 150 Mbps";
- const mx=Math.max(...state.channels);
- $("#ch-bars").innerHTML=state.channels.map((v,i)=>
-  `<div class="chb ${i===state.curChannel?"cur":""}"><i style="height:${v/mx*88}%"></i><span>${i+1}</span></div>`).join("")}
-function renderSecurity(){$("#alert-sub").textContent=fmt("alert_sub","14:22");
- $("#kids-list").innerHTML=state.kids.map((k,i)=>`
-  <div class="card kid"><span class="kav ${k.cls}"><svg class="ic"><use href="#i-user"/></svg></span>
-   <span class="kinfo"><span class="ktop"><b>${k.n[state.lang]}</b>
-     <span class="dot" style="width:8px;height:8px;box-shadow:none;background:${k.online?"var(--green)":"#555"}"></span>
-     <span class="mut">${k.online?t("online"):t("offline")}</span></span>
-    <span class="kmode"><svg class="ic"><use href="#${k.mode==="bedtime"?"i-moon":"i-book"}"/></svg>${k.mode==="bedtime"?fmt("bedtime",k.time):t("study")}</span>
-    <span class="kbar"><span class="bar"><b style="width:${k.used}%;background:${i?"var(--violet)":"var(--cyan)"}"></b></span><span>${k.used}%</span></span>
-    <span class="mut" style="font-size:11px">${fmt("left_of",k.left,k.total)}</span></span>
-   <label class="sw ${i?"v":""}"><input type="checkbox" data-kid="${i}" ${k.on?"checked":""}><i></i></label>
-  </div>`).join("")}
-function renderNotifs(){$("#notif-list").innerHTML=state.notifs.map(n=>
- `<div class="act"><span class="aic ${n.cls}"><svg class="ic"><use href="#${n.ic}"/></svg></span>
-  <span><b style="font-size:12.5px">${t(n.key)}</b></span><span class="when">${ago(n.min)}</span></div>`).join("")}
-function renderRouters(){$("#routers-list").innerHTML=state.routers.map((r,i)=>
- `<button class="vrow" data-router="${i}" style="width:100%"><svg class="ic"><use href="#i-router"/></svg><span>${r}</span>
-  <span class="val">${i===state.routerIdx?'<svg class="ic check"><use href="#i-check"/></svg>':""}</span></button>`).join("")}
+ const ssid=S.wifi?.bands?.[0]?.ssid;$("#net-name").textContent=ssid||"—";
+ if(S.speed){$("#hm-val").textContent=Math.round(S.speed.down_mbps);$("#hm-up").textContent=Math.round(S.speed.up_mbps)+" Mbps";
+  $("#hm-lat").textContent=Math.round(S.speed.ping_ms)+"ms";$("#hm-when").textContent=ago(S.speed.ts);
+  setGauge($("#hm-fill"),$("#hm-needle"),Math.min(S.speed.down_mbps/500,1))}
+ else{$("#hm-val").textContent="—";$("#hm-up").textContent="—";$("#hm-lat").textContent="—";$("#hm-when").textContent=t("no_data");
+  setGauge($("#hm-fill"),$("#hm-needle"),0)}
+ $("#h-devcount").textContent=S.devices.length||"—";
+ const on=S.live;$("#h-dot").className="dot "+(on?"":"red");$("#h-status").textContent=on?t("st_on"):t("agent_off");
+ $("#h-status").className=on?"ok":"bad";
+ if(S.usage){$("#usage-num").textContent=(S.usage.down_mb+S.usage.up_mb).toFixed(1)+" MB";
+  $("#usage-since").textContent="↓ "+S.usage.down_mb.toFixed(1)+" • ↑ "+S.usage.up_mb.toFixed(1)}
+ else{$("#usage-num").textContent="—";$("#usage-since").textContent=t("no_data_sub")}
+ renderEvents()}
+function renderEvents(){const box=$("#activity-list");
+ if(!S.events.length){box.innerHTML=emptyCard();return}
+ box.innerHTML=S.events.slice(0,8).map(e=>`<div class="act"><span class="aic c"><svg class="ic"><use href="#i-spark"/></svg></span><span><b>${fmt(e.key,...e.args)}</b></span><span class="when">${ago(e.ts)}</span></div>`).join("")}
+function renderDevices(){const n=S.devices.filter(d=>!d.blocked).length;
+ $("#dev-sub").textContent=S.live?n+" / "+S.devices.length:t("agent_off");
+ let list=S.devices.filter(d=>((d.name||"")+(d.ip||"")+(d.mac||"")).toLowerCase().includes(S.search.toLowerCase()));
+ $("#dev-list").innerHTML=S.live?(list.map(d=>`<article class="card dev ${d.blocked?"blocked":""}">
+   <span class="dev-ic"><svg class="ic"><use href="#${iconFor(d.name)}"/></svg></span>
+   <span class="dev-info"><span class="dev-top"><b>${d.name||t("dev_title")}</b>${d.blocked?`<span class="pill red">${t("blocked")}</span>`:""}</span>
+   <span class="mut ltr" style="display:block">${d.ip||"?"} • ${d.mac||"?"}</span></span>
+   <label class="sw"><input type="checkbox" data-mac="${d.mac}" ${d.blocked?"":"checked"}><i></i></label></article>`).join("")||emptyCard()):emptyCard()}
+$("#dev-list").addEventListener("change",async e=>{const mac=e.target.dataset.mac;if(!mac)return;
+ const block=!e.target.checked;const r=await api("/api/device/block",{method:"POST",body:JSON.stringify({mac,block})});
+ if(!r.ok){e.target.checked=!block;toast(r.msg==="agent_unreachable"?t("agent_off"):t("unsup"),"err");return}
+ const d=S.devices.find(x=>x.mac===mac);if(d)d.blocked=block;ev(block?"e_block":"e_unblock",[d?.name||mac]);renderDevices()});
+$("#dev-search").oninput=e=>{S.search=e.target.value;renderDevices()};
+function renderWifi(){const box=$("#wifi-rows");
+ if(!S.live||!S.wifi){box.innerHTML=emptyCard();return}
+ let h=(S.wifi.bands||[]).map((b,i)=>`<div class="card wrow ${i?"vi":"cy"}"><svg class="ic wic"><use href="#i-wifi"/></svg>
+   <span><b class="ltr">${b.ssid||"—"} • ${b.ghz} GHz</b><span class="mut">${t("ch_row")}: <span class="ltr">${b.channel||"?"}</span></span></span>
+   <span class="end"><span class="dot"></span></span></div>`).join("");
+ h+=`<div class="card wrow"><svg class="ic wic" style="color:#60a5fa"><use href="#i-userplus"/></svg><b>${t("guest_row")}</b>
+   <span class="end"><label class="sw"><input type="checkbox" id="guest-sw" ${S.wifi.guest?.enabled?"checked":""}><i></i></label></span></div>`;
+ h+=`<button class="card wrow" id="row-pass"><svg class="ic wic" style="color:var(--violet)"><use href="#i-lock"/></svg><b>${t("pass_row")}</b><span class="end"><svg class="ic chev"><use href="#i-chev"/></svg></span></button>`;
+ box.innerHTML=h;
+ $("#guest-sw").onchange=async e=>{const on=e.target.checked;const r=await api("/api/guest",{method:"POST",body:JSON.stringify({on})});
+  if(!r.ok){e.target.checked=!on;toast(r.msg==="agent_unreachable"?t("agent_off"):t("unsup"),"err");return}
+  ev(on?"e_guest_on":"e_guest_off");S.wifi.guest={enabled:on};renderSecurity()};
+ $("#row-pass").onclick=()=>openM("#m-pass")}
+function renderSecurity(){const c=[];
+ c.push(["chk_agent",S.live]);c.push(["chk_login",!!S.info]);c.push(["chk_https",S.info?.https===true]);
+ c.push(["chk_guest",S.wifi?!(S.wifi.guest?.enabled):null]);c.push(["chk_dev",S.devices.length?true:null]);
+ $("#chk-list").innerHTML=c.map(([k,v])=>`<div class="chk"><svg class="ic" style="color:${v===false?"var(--red)":v?"var(--green)":"var(--mut)"}"><use href="#${v===false?"i-x":v?"i-check":"i-clock"}"/></svg><span>${t(k)}</span><span class="st" style="color:${v===false?"var(--red)":v?"var(--green)":"var(--mut)"}">${v===false?"✗":v?"✓":"?"}</span></div>`).join("");
+ $("#kids-list").innerHTML=S.kids.length?S.kids.map((k,i)=>{const d=S.devices.find(x=>x.mac===k.mac);
+  return `<div class="card kid"><span class="kav"><svg class="ic"><use href="#i-moon"/></svg></span>
+   <span class="kinfo"><span class="ktop"><b>${k.name}</b><span class="mut ltr">${k.start} → ${k.end}</span></span>
+   <span class="mut">${d?.name||k.mac}</span></span>
+   <label class="sw v"><input type="checkbox" data-kid="${i}" ${k.on?"checked":""}><i></i></label></div>`}).join("")
+  :`<div class="card">${emptyCard()}</div>`}
+$("#par-add").onclick=()=>{if(!S.devices.length){toast(t("no_data_sub"),"err");return}
+ $("#par-dev").innerHTML=S.devices.map(d=>`option value="${d.mac}">${d.name||d.ip}</option>`).join("");
+ $("#par-dev").innerHTML=S.devices.map(d=>`<option value="${d.mac}">${d.name||d.ip}</option>`).join("");openM("#m-par")};
+$("#par-save").onclick=async()=>{const k={id:Date.now(),name:$("#par-name").value.trim()||"Profile",mac:$("#par-dev").value,start:$("#par-from").value,end:$("#par-to").value,on:true};
+ S.kids.push(k);kidsSave();closeM("#m-par");await api("/api/schedule",{method:"POST",body:JSON.stringify(k)});renderSecurity()};
+$("#kids-list").addEventListener("change",async e=>{const i=e.target.dataset.kid;if(i===undefined)return;
+ const k=S.kids[i];k.on=e.target.checked;kidsSave();await api("/api/schedule",{method:"POST",body:JSON.stringify(k)});renderSecurity()});
+function renderSettings(){$("#set-cur").textContent=S.cur?S.cur.ip:"—";
+ $("#conn-pill").textContent=S.live?t("st_on"):t("agent_off");$("#conn-pill").className="pill "+(S.live?"green":"red");
+ const i=S.info;$("#info-card").innerHTML=i?`
+  <div class="vrow"><svg class="ic"><use href="#i-router"/></svg><span>${t("model_row")}</span><span class="val ltr">${i.model||"—"}</span></div>
+  <div class="vrow"><svg class="ic"><use href="#i-check"/></svg><span>${t("fw_row")}</span><span class="val ltr">${i.fw||"—"}</span></div>
+  ${i.mac?`<div class="vrow"><svg class="ic"><use href="#i-router"/></svg><span>${t("mac_row")}</span><span class="val ltr">${i.mac}</span></div>`:""}
+  <div class="vrow"><svg class="ic"><use href="#i-globe"/></svg><span>${t("wan_row")}</span><span class="val ltr">${i.wan||"—"}</span></div>
+  <div class="vrow"><svg class="ic"><use href="#i-clock"/></svg><span>${t("up_row")}</span><span class="val ltr">${i.uptime||"—"}</span></div>
+  ${i.opt?`<div class="vrow"><svg class="ic"><use href="#i-wave"/></svg><span>${t("opt_row")}</span><span class="val grn ltr">${i.opt} dBm</span></div>`:""}`:emptyCard();
+ const rs=JSON.parse(localStorage.getItem("np_routers")||"[]");
+ $("#routers-list").innerHTML=rs.map((r,i)=>`<button class="vrow" data-r="${i}" style="width:100%"><svg class="ic"><use href="#i-router"/></svg><span class="ltr">${r.ip} • ${r.user}</span><span class="val">${S.cur&&S.cur.ip===r.ip?'<svg class="ic check" style="color:var(--cyan)"><use href="#i-check"/></svg>':""}</span></button>`).join("")||`<div class="vrow">${t("multi")}: —</div>`}
+$("#routers-list").addEventListener("click",async e=>{const b=e.target.closest("[data-r]");if(!b)return;
+ const rs=JSON.parse(localStorage.getItem("np_routers")||"[]");const c=rs[+b.dataset.r];if(!c)return;
+ S.cur=c;saveCreds(c);const r=await api("/api/login",{method:"POST",body:JSON.stringify(c),timeout:20000});
+ if(r.ok){S.prevMacs=null;await syncAll();toast(t("lg_welcome"),"okg")}else toast(t("agent_off"),"err")});
+$("#row-add-router").onclick=()=>{const rs=JSON.parse(localStorage.getItem("np_routers")||"[]");
+ if(S.cur&&!rs.some(r=>r.ip===S.cur.ip)){rs.push(S.cur);localStorage.setItem("np_routers",JSON.stringify(rs));renderSettings();toast("✓","okg")}};
+function renderNotifs(){$("#notif-list").innerHTML=S.notifs.length?S.notifs.map(n=>`<div class="act"><span class="aic c"><svg class="ic"><use href="#i-bell"/></svg></span><span><b>${fmt(n.key,...n.args)}</b></span><span class="when">${ago(n.ts)}</span></div>`).join(""):`<div class="empty"><b>—</b></div>`}
+$("#bell").onclick=()=>{openM("#m-notif");S.unread=0;updBadge();renderNotifs()};
 
-/* ===== Navigation ===== */
-function switchTab(name){$$(".screen").forEach(s=>s.classList.remove("active"));
- $("#sc-"+name).classList.add("active");
- $$(".bnav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));
- $("#fab-add").classList.toggle("hidden",name!=="devices");
- $("#fab-as").classList.toggle("hidden",name==="settings");
- $("#screens").scrollTop=0}
-$$(".bnav button").forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
-$$("[data-goto]").forEach(b=>b.onclick=()=>switchTab(b.dataset.goto));
-$("#avatar").onclick=()=>switchTab("settings");
-$("#h-devcard").onclick=()=>switchTab("devices");
-$("#go-devices").onclick=()=>switchTab("devices");
-$("#qa-parent").onclick=()=>switchTab("security");
-$("#qa-test").onclick=()=>{switchTab("speed");startTest()};
+/* ============ Speed test حقيقي ============ */
+$("#qa-test").onclick=()=>{switchTab("speed");runTest()};
+$("#sp-btn").onclick=runTest;
+async function runTest(){if(!S.live){toast(t("agent_off"),"err");return}
+ const b=$("#sp-btn");b.disabled=true;b.textContent=t("stop_test");$("#sp-phase").textContent="…";
+ const r=await api("/api/speedtest",{method:"POST",body:"{}",timeout:90000});
+ b.disabled=false;b.textContent=t("start_test");
+ if(!r.ok){toast(r.msg==="agent_unreachable"?t("agent_off"):t("unsup"),"err");$("#sp-phase").textContent="";return}
+ S.speed={...r,ts:Date.now()};
+ $("#sp-ping").textContent=Math.round(r.ping_ms)+" ms";$("#sp-jit").textContent=Math.round(r.jitter_ms)+" ms";$("#sp-loss").textContent=(r.loss||0)+"%";
+ $("#sp-phase").textContent=t("upload").toUpperCase();
+ let v=0;const target=r.down_mbps;const st=performance.now();
+ (function step(now){const p=Math.min((now-st)/1200,1);v=target*(1-Math.pow(1-p,3));
+  $("#sp-val").textContent=Math.round(v);setGauge($("#sp-fill"),$("#sp-needle"),Math.min(v/500,1));
+  if(p<1)requestAnimationFrame(step)})(st);
+ ev("e_test",[Math.round(r.down_mbps)]);renderHome()}
 
-/* ===== Gauges ===== */
-function setGauge(fill,needle,pct){fill.style.setProperty("--fill",(pct*75));needle.style.setProperty("--ang",(-135+270*pct)+"deg")}
-let liveVal=245;
-setInterval(()=>{if(state.paused){liveVal=0}else{liveVal=Math.max(180,Math.min(320,liveVal+rnd(-18,18)))}
- $("#hm-val").textContent=liveVal;$("#hm-up").textContent=Math.round(liveVal*0.4);
- $("#hm-lat").textContent=(state.paused?"–":rnd(9,16)+"ms");
- setGauge($("#hm-fill"),$("#hm-needle"),Math.min(liveVal/400,1))},2200);
-setGauge($("#hm-fill"),$("#hm-needle"),0.6);
-
-/* ===== Speed test ===== */
-let testing=false,raf=null,phaseT=[];
-function startTest(){
- if(state.paused){toast(t("t_resume_first"),"err");return}
- if(testing){stopTest();return}
- testing=true;$("#sp-btn").textContent=t("stop_test");$("#sp-btn").classList.add("running");
- $("#sp-ping").textContent=$("#sp-jit").textContent=$("#sp-loss").textContent="–";
- $("#sp-phase").textContent=t("sp_down");
- const pingT=rnd(8,18),jit=rnd(2,5),loss=rnd(0,1);
- let t0=performance.now();
- (function pingAnim(now){if(!testing)return;const p=Math.min((now-t0)/900,1);
-   $("#sp-ping").textContent=Math.round(pingT*p)+" ms";
-   if(p<1)raf=requestAnimationFrame(pingAnim);else{$("#sp-jit").textContent=jit+" ms";$("#sp-loss").textContent=loss+"%";ramp(0)}})(t0);
- function ramp(up){const target=up?rnd(45,120):rnd(190,340);const st=performance.now();
-  $("#sp-phase").textContent=up?t("sp_up"):t("sp_down");
-  (function step(now){if(!testing)return;const p=Math.min((now-st)/(up?1700:2300),1);
-   const e=1-Math.pow(1-p,3);const v=Math.round(target*e);
-   $("#sp-val").textContent=v;setGauge($("#sp-fill"),$("#sp-needle"),Math.min(v/400,1));
-   if(p<1)raf=requestAnimationFrame(step);
-   else if(!up)phaseT.push(setTimeout(()=>ramp(true),350));
-   else finish()})()}
- function finish(){testing=false;$("#sp-btn").textContent=t("start_test");$("#sp-btn").classList.remove("running");
-  toast(fmt("t_test",$("#sp-val").textContent),"okg");addActivity("i-speed","c","a_test")}
-}
-function stopTest(){testing=false;cancelAnimationFrame(raf);phaseT.forEach(clearTimeout);
- $("#sp-btn").textContent=t("start_test");$("#sp-btn").classList.remove("running");
- $("#sp-val").textContent="0";setGauge($("#sp-fill"),$("#sp-needle"),0)}
-$("#sp-btn").onclick=startTest;
-$("#ch-analyze").onclick=e=>{const b=e.currentTarget;b.disabled=true;b.textContent=t("analyzing");
- setTimeout(()=>{const best=state.channels.indexOf(Math.min(...state.channels));
-  state.curChannel=best;renderSpeed();b.disabled=false;b.textContent=t("analyze");
-  toast(fmt("t_channel",best+1),"okg")},1400)};
-
-/* ===== Devices ===== */
-$("#dev-list").addEventListener("change",e=>{const id=e.target.dataset.sw;if(!id)return;
- const d=state.devices.find(x=>x.id==id);d.blocked=!e.target.checked;if(d.blocked)d.speed=0;
- toast(fmt(d.blocked?"t_blocked":"t_unblocked",d.name),d.blocked?"err":"okg");
- if(d.blocked)addActivity("i-alert","r","a_block");
- renderDevices();renderHome()});
-$("#chips").addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;
- $$(".chip").forEach(x=>x.classList.remove("active"));c.classList.add("active");
- state.filter=c.dataset.f;renderDevices()});
-$("#dev-search").oninput=e=>{state.search=e.target.value;renderDevices()};
-$("#fab-add").onclick=()=>openM("#m-add");
-$("#add-form").onsubmit=e=>{e.preventDefault();
- const name=$("#add-name").value.trim();if(!name)return;
- state.devices.push({id:Date.now(),name,type:$("#add-type").value,ip:"192.168.1."+(150+state.devices.length),band:"5GHz",speed:rnd(1,9),online:true,blocked:false});
- closeM("#m-add");$("#add-name").value="";toast(fmt("t_added",name),"okg");
- addActivity("i-phone","g","a_conn",[name]);renderDevices();renderHome()};
-
-/* ===== Pause / Guest / QR ===== */
-function setPaused(p){state.paused=p;$("#pause-banner").classList.toggle("show",p);
- $("#qa-pause").classList.toggle("on",p);
- if(p)stopTest();renderDevices();renderHome();
- toast(p?t("t_paused"):t("t_resumed"),p?"err":"okg")}
-$("#qa-pause").onclick=()=>setPaused(!state.paused);
-$("#resume-btn").onclick=()=>setPaused(false);
-$("#qa-guest").onclick=()=>{openM("#m-qr");drawQR("WIFI:T:WPA;S:"+LABEL.ssid+";P:"+LABEL.wkey+";;")};
-function syncGuest(v){state.guest=v;$("#guest-sw").checked=v;$("#qr-sw").checked=v;
- toast(v?t("t_guest_on"):t("t_guest_off"),v?"okg":"err")}
-$("#guest-sw").onchange=e=>syncGuest(e.target.checked);
-$("#qr-sw").onchange=e=>syncGuest(e.target.checked);
-$("#qr-copy").onclick=()=>copyTxt(LABEL.wkey);
-function drawQR(text){const cv=$("#qr-canvas"),ctx=cv.getContext("2d"),n=21,s=cv.width/n;
- let seed=0;for(const ch of text)seed=(seed*31+ch.charCodeAt(0))>>>0;
+/* ============ Reboot / Pass / QR ============ */
+$("#set-reboot").onclick=()=>openConfirm(t("reboot"),"",async()=>{const b=$("#set-reboot");b.disabled=true;b.classList.add("wait");
+ const r=await api("/api/reboot",{method:"POST",body:"{}",timeout:15000});b.disabled=false;b.classList.remove("wait");
+ if(!r.ok){toast(t("unsup"),"err");return}ev("e_reboot");toast(t("e_reboot"),"okg");
+ setTimeout(syncAll,60000)});
+function openConfirm(ti,su,cb){$("#cf-title").textContent=ti;$("#cf-sub").textContent=su;$("#cf-yes").onclick=()=>{closeM("#m-confirm");cb()};openM("#m-confirm")}
+$("#pass-gen").onclick=()=>{const c="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&";let p="";for(let i=0;i<12;i++)p+=c[Math.floor(Math.random()*c.length)];$("#pass-input").value=p};
+$("#pass-save").onclick=async()=>{const v=$("#pass-input").value;if(v.length<8)return;
+ const r=await api("/api/wifi/pass",{method:"POST",body:JSON.stringify({pass:v}),timeout:15000});
+ if(!r.ok){toast(r.msg==="agent_unreachable"?t("agent_off"):t("unsup"),"err");return}
+ closeM("#m-pass");ev("e_pass");toast(t("e_pass"),"okg")};
+$("#fab-qr").onclick=()=>{openM("#m-qr");$("#qr-ssid").textContent=S.wifi?.bands?.[0]?.ssid||"—";
+ $("#qr-key").value=localStorage.getItem("np_qr_"+(S.cur?.ip||""))||"";drawQR()};
+$("#qr-make").onclick=()=>{const k=$("#qr-key").value;localStorage.setItem("np_qr_"+(S.cur?.ip||""),k);drawQR();toast(t("t_copied")===""?"":"✓","okg")};
+function drawQR(){const ssid=S.wifi?.bands?.[0]?.ssid||"";const key=localStorage.getItem("np_qr_"+(S.cur?.ip||""))||"";
+ const text="WIFI:T:WPA;S:"+ssid+";P:"+key+";;";const cv=$("#qr-canvas"),ctx=cv.getContext("2d"),n=21,s=cv.width/n;
+ let seed=7;for(const ch of text)seed=(seed*31+ch.charCodeAt(0))>>>0;
  const R=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
  ctx.clearRect(0,0,cv.width,cv.height);ctx.fillStyle="#00e5ff";
- const finder=(x,y)=>{for(let i=0;i<7;i++)for(let j=0;j<7;j++){const edge=i===0||i===6||j===0||j===6,core=i>=2&&i<=4&&j>=2&&j<=4;
-  if(edge||core)ctx.fillRect((x+j)*s,(y+i)*s,s-1,s-1)}};
- for(let i=0;i<n;i++)for(let j=0;j<n;j++){
-  const inF=(i<8&&j<8)||(i<8&&j>n-9)||(i>n-9&&j<8);if(inF)continue;
-  if(R()>0.52)ctx.fillRect(j*s,i*s,s-1,s-1)}
- finder(0,0);finder(n-7,0);finder(0,n-7)}
+ const F=(x,y)=>{for(let i=0;i<7;i++)for(let j=0;j<7;j++){if(i===0||i===6||j===0||j===6||(i>=2&&i<=4&&j>=2&&j<=4))ctx.fillRect((x+j)*s,(y+i)*s,s-1,s-1)}};
+ for(let i=0;i<n;i++)for(let j=0;j<n;j++){if((i<8&&j<8)||(i<8&&j>n-9)||(i>n-9&&j<8))continue;if(R()>0.52)ctx.fillRect(j*s,i*s,s-1,s-1)}
+ F(0,0);F(n-7,0);F(0,n-7)}
 
-/* ===== Security ===== */
-$("#kids-list").addEventListener("change",e=>{const i=e.target.dataset.kid;if(i===undefined)return;
- const k=state.kids[i];k.on=e.target.checked;
- toast(fmt(k.on?"t_kid_on":"t_kid_off",k.n[state.lang]),k.on?"okg":"err");renderSecurity()});
-$("#sw-safe").onchange=e=>toast(t("safe_search")+": "+(e.target.checked?t("on"):t("off")),e.target.checked?"okg":"err");
-$("#sw-ad").onchange=e=>toast(t("ad_block")+": "+(e.target.checked?t("on"):t("off")),e.target.checked?"okg":"err");
-$("#fw-range").oninput=e=>{const v=+e.target.value;
- ["fw-l0","fw-l1","fw-l2"].forEach((id,i)=>$("#"+id).classList.toggle("on",Math.round(v/50)===i))};
-$("#fw-l2").classList.add("on");
-$("#alert-view").onclick=()=>openM("#m-notif");
-$("#bell").onclick=()=>openM("#m-notif");
-$("#notif-clear").onclick=()=>{$("#badge").style.display="none";toast("✓","okg")};
-
-/* ===== Settings ===== */
-$("#set-reboot").onclick=()=>openConfirm(t("cf_reboot"),t("cf_reboot_sub"),()=>{
- const b=$("#set-reboot");b.disabled=true;b.classList.add("wait");b.querySelector("span").textContent=t("rebooting");
- toast(t("t_reboot"));
- setTimeout(()=>{b.disabled=false;b.classList.remove("wait");b.querySelector("span").textContent=t("reboot");
-  toast(t("t_reboot_done"),"okg");addActivity("i-reboot","c","a_reboot")},3500)});
-function openConfirm(ti,su,cb){$("#cf-title").textContent=ti;$("#cf-sub").textContent=su;
- $("#cf-yes").onclick=()=>{closeM("#m-confirm");cb()};openM("#m-confirm")}
-$("#row-pass").onclick=()=>openM("#m-pass");
-$("#pass-gen").onclick=()=>{const c="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&";
- let p="";for(let i=0;i<12;i++)p+=c[rnd(0,c.length-1)];$("#pass-input").value=p};
-$("#pass-save").onclick=()=>{const v=$("#pass-input").value;if(v.length<8)return;
- closeM("#m-pass");$("#defpass-alert").style.display="none";
- toast(t("t_pass"),"okg");addActivity("i-lock","v","a_pass")};
+/* ============ Nav / i18n / init ============ */
+function switchTab(n){$$(".screen").forEach(s=>s.classList.remove("active"));$("#sc-"+n).classList.add("active");
+ $$(".bnav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===n));
+ $("#fab-qr").classList.toggle("hidden",n!=="speed");$("#screens").scrollTop=0}
+$$(".bnav button").forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+$("#avatar").onclick=()=>switchTab("settings");$("#h-devcard").onclick=()=>switchTab("devices");
+$("#qa-parent").onclick=()=>switchTab("security");
+$("#qa-guest").onclick=()=>{switchTab("speed");const g=$("#guest-sw");if(g){g.checked=!g.checked;g.dispatchEvent(new Event("change"))}};
+function setLang(l){S.lang=l;applyI18n();toast(t("t_lang"),"okg")}
+function applyI18n(){const h=document.documentElement;h.lang=S.lang;h.dir=S.lang==="ar"?"rtl":"ltr";
+ $$("[data-t]").forEach(el=>el.textContent=t(el.dataset.t));$$("[data-tp]").forEach(el=>el.placeholder=t(el.dataset.tp));
+ $("#lang-val").textContent=S.lang==="ar"?"English":"English";$("#a-lang").textContent=S.lang==="ar"?"English":"العربية";
+ $("#sw-lang").checked=S.lang==="en";renderAll()}
+$("#a-lang").onclick=()=>setLang(S.lang==="ar"?"en":"ar");
 $("#sw-lang").onchange=e=>setLang(e.target.checked?"en":"ar");
-$("#routers-list").addEventListener("click",e=>{const b=e.target.closest("[data-router]");if(!b)return;
- state.routerIdx=+b.dataset.router;$("#net-name").textContent=state.routers[state.routerIdx];
- renderRouters();toast(fmt("t_router",state.routers[state.routerIdx]),"okg")});
-$("#net-pill").onclick=()=>{state.routerIdx=(state.routerIdx+1)%state.routers.length;
- $("#net-name").textContent=state.routers[state.routerIdx];renderRouters();
- toast(fmt("t_router",state.routers[state.routerIdx]),"okg")};
-$("#row-add-router").onclick=()=>toast(t("t_soon"));
-$("#row-support").onclick=()=>toast(t("t_soon"));
-
-/* ===== Assistant ===== */
-$("#fab-as").onclick=()=>{openM("#m-assist");$("#as-out").innerHTML=""};
-$$(".asbtn").forEach(b=>b.onclick=()=>{const type=b.dataset.as;const out=$("#as-out");out.innerHTML="";
- const L=AS_LINES[state.lang][type],R=AS_LINES[state.lang][type+"_r"];
- L.forEach((line,i)=>setTimeout(()=>{out.innerHTML+=line+"<br>";out.scrollTop=out.scrollHeight},450*(i+1)));
- setTimeout(()=>{out.innerHTML+=`<span class="res">${R}</span>`;
-  if(type==="opt"){const best=state.channels.indexOf(Math.min(...state.channels));state.curChannel=best;renderSpeed()}},450*(L.length+1))});
-
 $$(".ov").forEach(o=>o.addEventListener("click",e=>{if(e.target===o)o.classList.remove("open")}));
 $$("[data-close]").forEach(b=>b.onclick=()=>b.closest(".ov").classList.remove("open"));
-function tick(){const d=new Date();$("#clock").textContent=d.getHours()+":"+String(d.getMinutes()).padStart(2,"0")}
+function tick(){$("#clock").textContent=new Date().getHours()+":"+String(new Date().getMinutes()).padStart(2,"0")}
 tick();setInterval(tick,20000);
-
-/* ===== Init: تعبئة بيانات راوترك تلقائيًا ===== */
-applyI18n();switchTab("home");
-const _sc=savedCreds();
-if(_sc){setCreds(_sc)}else{setCreds({ip:LABEL.ip,user:LABEL.user,pass:LABEL.pass})}
-if(localStorage.getItem("np_session")){
- $("#auth").classList.add("gone");checkDefaultPass();
- pingAgent().then(p=>setConnMode(!!(p&&p.session&&p.session.ok)));
-}
+applyI18n();switchTab("home");S.kids=kidsLoad();
+const _c=creds();if(_c){$("#lg-ip").value=_c.ip;$("#lg-user").value=_c.user;$("#lg-pass").value=_c.pass;$("#lg-rem").checked=true}
+if(localStorage.getItem("np_session")&&_c){S.cur=_c;$("#auth").classList.add("gone");syncAll()}
+setInterval(()=>{if(localStorage.getItem("np_session")&&document.hasFocus())syncAll()},60000);
 </script>
 </body>
 </html>

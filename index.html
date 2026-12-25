@@ -7,7 +7,6 @@
 <title>NetPilot — تحكم في شبكتك</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* ========== Design System ========== */
 :root{
   --bg:#0d1221; --card:#141a2e; --card2:#10162a; --line:rgba(255,255,255,.07);
   --txt:#eef2ff; --mut:#8b93a7;
@@ -28,18 +27,12 @@ input,select{font:inherit;color:var(--txt)}
 .pill{font-size:10.5px;font-weight:700;padding:3px 10px;border-radius:99px}
 .pill.red{background:var(--red);color:#fff}
 .pill.green{background:rgba(34,197,94,.15);color:var(--green)}
-
-/* ========== Phone frame ========== */
 .phone{position:relative;width:min(430px,100%);height:min(920px,100dvh);background:var(--bg);overflow:hidden;display:flex;flex-direction:column;border-radius:30px;box-shadow:0 30px 80px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.06)}
 .phone::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(300px 200px at 90% 10%,rgba(0,229,255,.07),transparent),radial-gradient(300px 220px at 10% 90%,rgba(139,92,246,.09),transparent)}
 @media(max-width:480px){.phone{height:100dvh;border-radius:0}}
-
-/* Status bar */
 .sbar{display:flex;justify-content:space-between;align-items:center;padding:12px 20px 4px;font-size:13px;font-weight:700}
 .sbar .sics{display:flex;gap:6px;align-items:center}
 .sbar .ic{width:16px;height:16px}
-
-/* Header */
 .hdr{display:flex;align-items:center;gap:10px;padding:10px 16px 8px}
 .logo{width:36px;height:36px;border-radius:11px;background:var(--grad);display:grid;place-items:center;color:#06101c;box-shadow:0 0 18px rgba(0,229,255,.35)}
 .logo .ic{width:20px;height:20px;stroke-width:2.4}
@@ -49,26 +42,18 @@ input,select{font:inherit;color:var(--txt)}
 .ibtn:active{background:rgba(255,255,255,.06)}
 .badge{position:absolute;top:5px;inset-inline-end:5px;min-width:16px;height:16px;border-radius:99px;background:var(--red);color:#fff;font-size:10px;font-weight:800;display:grid;place-items:center;padding:0 4px}
 .avatar{width:36px;height:36px;border-radius:50%;background:var(--grad);display:grid;place-items:center;color:#06101c;border:2px solid rgba(255,255,255,.15)}
-
-/* Screens */
 main{flex:1;overflow-y:auto;scrollbar-width:none;position:relative;z-index:1}
 main::-webkit-scrollbar{display:none}
 .screen{display:none;padding:6px 16px 96px;animation:fadeUp .3s ease}
 .screen.active{display:block}
 @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-
-/* Network pill */
 .netpill{display:flex;align-items:center;gap:10px;width:100%;padding:13px 14px;font-weight:800;font-size:15px}
 .netpill .ic{color:var(--cyan)}
 .netpill .chev{margin-inline-start:auto;color:var(--mut);width:18px;height:18px}
-
-/* Pause banner */
 .banner{display:none;align-items:center;gap:10px;background:linear-gradient(135deg,rgba(239,68,68,.18),rgba(239,68,68,.06));border:1px solid rgba(239,68,68,.4);border-radius:14px;padding:12px 14px;margin:10px 0 2px;font-weight:700;font-size:13px}
 .banner.show{display:flex}
 .banner .ic{color:var(--red)}
 .banner button{margin-inline-start:auto;background:var(--red);color:#fff;font-weight:800;font-size:12px;padding:7px 14px;border-radius:10px}
-
-/* Gauge */
 .gwrap{position:relative;width:min(250px,72%);margin:14px auto 6px}
 .gwrap svg{display:block;width:100%}
 .g-track{fill:none;stroke:#1b2340;stroke-width:10;stroke-linecap:round;stroke-dasharray:75 100;transform:rotate(135deg);transform-origin:center}
@@ -82,8 +67,6 @@ main::-webkit-scrollbar{display:none}
 .gcenter .up{font-size:15px;font-weight:800;color:var(--violet)}
 .latpill{display:flex;justify-content:center;margin:2px 0 12px}
 .latpill span{background:var(--card2);border:1px solid var(--line);border-radius:99px;padding:6px 16px;font-size:12.5px;color:#cdd4e6}
-
-/* Quick actions */
 .qgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .qa{display:flex;align-items:center;gap:11px;padding:14px;text-align:start;font-weight:800;font-size:13.5px;line-height:1.3}
 .qa .qic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none;border:1px solid}
@@ -91,8 +74,6 @@ main::-webkit-scrollbar{display:none}
 .qa.v .qic{color:var(--violet);border-color:rgba(139,92,246,.45);background:rgba(139,92,246,.08)}
 .qa.on{border-color:rgba(239,68,68,.5);background:linear-gradient(180deg,rgba(239,68,68,.12),var(--card))}
 .qa.on .qic{color:var(--red);border-color:rgba(239,68,68,.5);background:rgba(239,68,68,.1)}
-
-/* Stats duo */
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
 .stat{display:flex;align-items:center;gap:10px}
 .stat .ic{width:26px;height:26px;color:#cdd4e6}
@@ -101,8 +82,6 @@ main::-webkit-scrollbar{display:none}
 .dot.red{background:var(--red);box-shadow:0 0 10px var(--red)}
 .stat .ok{color:var(--green);font-weight:900;font-size:18px}
 .stat .bad{color:var(--red);font-weight:900;font-size:18px}
-
-/* Usage + Fiber */
 .usage{display:flex;align-items:center;gap:12px;margin-top:10px}
 .usage .num{font-size:26px;font-weight:900}
 .ubars{flex:1;display:flex;gap:6px;align-items:flex-end;height:56px}
@@ -116,12 +95,8 @@ main::-webkit-scrollbar{display:none}
 .fiber b{font-size:13.5px}
 .fiber .val{margin-inline-start:auto;text-align:end;display:flex;flex-direction:column;gap:4px;align-items:flex-end}
 .fiber .val b{color:var(--green);font-size:15px;font-weight:900}
-
-/* Section title */
 .stitle{font-size:15px;font-weight:800;margin:16px 2px 8px;display:flex;align-items:center}
 .stitle button{margin-inline-start:auto;color:var(--cyan);font-size:12.5px;font-weight:700}
-
-/* Activity */
 .act{display:flex;gap:11px;align-items:center;padding:10px 2px;border-top:1px solid var(--line)}
 .act:first-child{border-top:none}
 .aic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;flex:none}
@@ -132,8 +107,6 @@ main::-webkit-scrollbar{display:none}
 .aic.c{background:rgba(0,229,255,.12);color:var(--cyan)}
 .act b{font-size:13px;display:block}
 .act .when{margin-inline-start:auto;font-size:11px;color:var(--mut)}
-
-/* Devices screen */
 .shead{display:flex;align-items:center;padding:8px 2px 12px}
 .shead h2{font-size:22px;font-weight:900}
 .shead .mut{display:block}
@@ -157,8 +130,6 @@ main::-webkit-scrollbar{display:none}
 .bar{flex:1;height:6px;border-radius:99px;background:#232b45;overflow:hidden}
 .bar b{display:block;height:100%;border-radius:inherit;background:var(--grad)}
 .dev-bar span{font-size:11.5px;font-weight:700;color:#cdd4e6;min-width:64px;text-align:end}
-
-/* Switch */
 .sw{position:relative;width:46px;height:26px;flex:none}
 .sw input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;z-index:1}
 .sw i{position:absolute;inset:0;border-radius:99px;background:#2a3350;transition:.25s}
@@ -167,14 +138,10 @@ main::-webkit-scrollbar{display:none}
 .sw input:checked+i::after{inset-inline-start:23px}
 .sw.v input:checked+i{background:var(--violet);box-shadow:0 0 12px rgba(139,92,246,.5)}
 .sw.g input:checked+i{background:var(--green);box-shadow:0 0 12px rgba(34,197,94,.5)}
-
-/* FAB */
 .fab{position:absolute;bottom:88px;inset-inline-end:16px;width:56px;height:56px;border-radius:50%;background:var(--grad);display:grid;place-items:center;color:#fff;z-index:5;box-shadow:0 8px 26px rgba(0,229,255,.4);transition:.2s}
 .fab .ic{width:26px;height:26px;stroke-width:2.6}
 .fab-as{position:absolute;bottom:92px;inset-inline-start:16px;width:46px;height:46px;border-radius:50%;background:#182036;border:1px solid rgba(0,229,255,.35);display:grid;place-items:center;color:var(--cyan);z-index:5;box-shadow:0 0 16px rgba(0,229,255,.25)}
 .hidden{display:none!important}
-
-/* Speed screen */
 .spstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 14px}
 .spstat{display:flex;align-items:center;gap:8px;padding:10px}
 .spstat .sic{width:32px;height:32px;border-radius:50%;background:#1b2340;display:grid;place-items:center;color:var(--cyan)}
@@ -209,8 +176,6 @@ main::-webkit-scrollbar{display:none}
 .mdev b{display:block;font-size:11px;margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:80px}
 .mdev .mut{font-size:9.5px}
 .mdev .dot{position:absolute;top:9px;inset-inline-end:9px;width:8px;height:8px}
-
-/* Security screen */
 .scorecard{padding:20px 16px;text-align:center}
 .ringwrap{position:relative;width:150px;margin:4px auto 10px}
 .ringwrap svg{display:block;width:100%}
@@ -245,8 +210,6 @@ main::-webkit-scrollbar{display:none}
 .fwlabels .on{color:var(--txt)}
 input[type=range]{width:100%;appearance:none;height:6px;border-radius:99px;background:var(--grad);outline:none;margin-top:12px}
 input[type=range]::-webkit-slider-thumb{appearance:none;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 0 12px rgba(255,255,255,.6);cursor:pointer}
-
-/* Settings */
 .profile{display:flex;align-items:center;gap:12px}
 .profile .avatar{width:46px;height:46px}
 .profile b{font-size:15px;display:block}
@@ -261,33 +224,30 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:20px;height:20px;b
 .danger2{width:100%;margin-top:12px;padding:12px;border-radius:12px;border:1px solid var(--line);color:var(--mut);font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px}
 .danger2:active{color:var(--red);border-color:rgba(239,68,68,.4)}
 .check{color:var(--cyan)}
-
-/* Bottom nav */
 .bnav{display:flex;background:rgba(16,22,42,.92);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:8px 6px calc(10px + env(safe-area-inset-bottom));position:relative;z-index:6}
 .bnav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 0 8px;color:var(--mut);font-size:10.5px;font-weight:700;position:relative}
 .bnav button.active{color:var(--cyan)}
 .bnav button.active .ic{filter:drop-shadow(0 0 7px rgba(0,229,255,.7))}
 .bnav button.active::after{content:"";position:absolute;bottom:2px;width:4px;height:4px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
-
-/* ========== AUTH (Login + Pairing) ========== */
+/* AUTH */
 .auth{position:absolute;inset:0;z-index:40;background:var(--bg);overflow-y:auto;transition:opacity .5s,visibility .5s}
 .auth.gone{opacity:0;visibility:hidden;pointer-events:none}
 .auth::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(320px 240px at 85% 8%,rgba(0,229,255,.10),transparent),radial-gradient(320px 260px at 15% 95%,rgba(139,92,246,.12),transparent)}
 .a-lang{position:absolute;top:14px;inset-inline-start:16px;z-index:2;font-size:12px;font-weight:800;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:6px 13px;background:var(--card)}
-.a-wrap{position:relative;margin:auto;padding:44px 26px 34px;width:100%;max-width:390px}
+.a-wrap{position:relative;margin:auto;padding:40px 26px 34px;width:100%;max-width:390px}
 .a-logo{width:76px;height:76px;border-radius:22px;background:var(--grad);display:grid;place-items:center;margin:0 auto 14px;color:#06101c;box-shadow:0 0 44px rgba(0,229,255,.45);animation:float 3s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-7px)}}
 .a-logo .ic{width:38px;height:38px;stroke-width:2.2}
 .a-title{text-align:center;font-size:30px;font-weight:900}
-.a-sub{text-align:center;color:var(--mut);margin:4px 0 20px;font-size:13px}
-.detect{display:flex;align-items:center;gap:9px;background:var(--card);border:1px solid rgba(34,197,94,.35);border-radius:13px;padding:11px 13px;margin-bottom:16px;font-size:12px;font-weight:800}
+.a-sub{text-align:center;color:var(--mut);margin:4px 0 18px;font-size:13px}
+.detect{display:flex;align-items:center;gap:9px;background:var(--card);border:1px solid rgba(34,197,94,.35);border-radius:13px;padding:11px 13px;margin-bottom:14px;font-size:12px;font-weight:800}
 .detect .dot{animation:pulse 1.6s infinite}
-.a-field{position:relative;margin-bottom:12px}
+.a-field{position:relative;margin-bottom:11px}
 .a-field .lead{position:absolute;inset-inline-start:13px;top:50%;transform:translateY(-50%);color:var(--mut);width:18px;height:18px}
 .a-field input{width:100%;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:13px 42px;font-size:14px;outline:none;transition:.2s}
 .a-field input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,229,255,.12)}
 .a-field .eye{position:absolute;inset-inline-end:7px;top:50%;transform:translateY(-50%);color:var(--mut);width:34px;height:34px;display:grid;place-items:center}
-.a-row{display:flex;align-items:center;justify-content:space-between;margin:2px 2px 16px;font-size:12.5px}
+.a-row{display:flex;align-items:center;justify-content:space-between;margin:2px 2px 14px;font-size:12.5px}
 .a-row button{color:var(--cyan);font-weight:800}
 .remm{display:flex;gap:7px;align-items:center;color:var(--mut);font-weight:700}
 .remm input{accent-color:var(--cyan);width:16px;height:16px}
@@ -300,12 +260,10 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:20px;height:20px;b
 .a-err.show{display:block}
 .shake{animation:shake .4s}
 @keyframes shake{20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
-.a-demo{margin-top:16px;text-align:center;font-size:11.5px;color:var(--mut);background:var(--card2);border:1px dashed var(--line);border-radius:11px;padding:9px}
-.a-demo b{color:var(--cyan)}
-.a-bio{margin:16px auto 0;display:flex;flex-direction:column;align-items:center;gap:7px;color:var(--mut);font-size:11.5px;font-weight:800}
+.a-demo{margin-top:14px;text-align:center;font-size:11px;color:var(--mut);background:var(--card2);border:1px dashed var(--line);border-radius:11px;padding:9px;line-height:1.8}
+.a-bio{margin:14px auto 0;display:flex;flex-direction:column;align-items:center;gap:7px;color:var(--mut);font-size:11.5px;font-weight:800}
 .a-bio .fing{width:54px;height:54px;border-radius:50%;border:1px solid rgba(0,229,255,.4);color:var(--cyan);display:grid;place-items:center;background:rgba(0,229,255,.06)}
 .a-bio .fing .ic{width:26px;height:26px}
-/* Pairing */
 .cn{display:none;text-align:center}
 .cn.show{display:block}
 .login.hide{display:none}
@@ -324,8 +282,6 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:20px;height:20px;b
 .step .sic .ic{width:11px;height:11px;stroke-width:3}
 .cn-bar{height:6px;border-radius:99px;background:#232b45;max-width:300px;margin:0 auto;overflow:hidden}
 .cn-bar b{display:block;height:100%;width:0;background:var(--grad);transition:width .5s}
-
-/* Overlays / modals */
 .ov{position:absolute;inset:0;background:rgba(5,8,18,.65);backdrop-filter:blur(6px);z-index:45;display:none}
 .ov.open{display:flex}
 .ov.sheet{align-items:flex-end}
@@ -351,8 +307,6 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:20px;height:20px;b
 .asbtn .ic{color:var(--cyan)}
 .asout{font-size:12.5px;line-height:2;color:#cdd4e6;min-height:20px;padding:4px 2px}
 .asout .res{color:var(--green);font-weight:800;font-size:13.5px}
-
-/* Toasts */
 #toasts{position:absolute;bottom:92px;inset-inline:0;display:flex;flex-direction:column;align-items:center;gap:8px;z-index:50;pointer-events:none;padding:0 20px}
 .toast{background:#182036;border:1px solid var(--line);border-radius:12px;padding:11px 18px;font-size:13px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.5);animation:toastIn .25s ease;display:flex;gap:8px;align-items:center}
 .toast::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan);flex:none}
@@ -362,8 +316,6 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:20px;height:20px;b
 </style>
 </head>
 <body>
-
-<!-- ===== SVG Icons Library ===== -->
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
   <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></symbol>
@@ -395,7 +347,6 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:20px;height:20px;b
   <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l5 5 11-11"/></symbol>
   <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5h10"/></symbol>
-  <symbol id="i-qr" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><path d="M14 14h3v3h-3zM18 18h3v3h-3z"/></symbol>
   <symbol id="i-sig" viewBox="0 0 24 24"><path d="M4 20v-4M9 20v-8M14 20V8M19 20V4" stroke-width="2.6"/></symbol>
   <symbol id="i-bat" viewBox="0 0 24 24"><rect x="2" y="8" width="17" height="8" rx="2"/><path d="M22 11v2" stroke-width="3"/><rect x="4" y="10" width="10" height="4" rx="1" fill="currentColor" stroke="none"/></symbol>
   <symbol id="i-router" viewBox="0 0 24 24"><rect x="2" y="14" width="20" height="6" rx="2"/><path d="M7 14V9M17 14V9"/><path d="M6 17h.01M10 17h.01" stroke-width="3"/></symbol>
@@ -407,22 +358,20 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:20px;height:20px;b
 </svg>
 
 <div class="phone">
-
-  <!-- ================= AUTH OVERLAY ================= -->
+  <!-- ================= AUTH ================= -->
   <div class="auth" id="auth">
     <button class="a-lang" id="a-lang">English</button>
     <div class="a-wrap">
-      <!-- LOGIN -->
       <div class="login" id="login-box">
         <div class="a-logo"><svg class="ic"><use href="#i-router"/></svg></div>
         <h1 class="a-title">NetPilot</h1>
         <p class="a-sub" data-t="lg_sub"></p>
-
         <div class="detect"><span class="dot"></span>
           <span><span data-t="lg_detected"></span>: <span class="ltr">Huawei EchoLife DN8245V</span><br>
-          <span class="mut ltr" style="font-weight:600">192.168.1.1 • GPON ONT</span></span></div>
-
+          <span class="mut ltr" style="font-weight:600" id="det-ip">192.168.1.1</span> <span class="mut" style="font-weight:600">• GPON ONT</span></span></div>
         <form id="login-form" novalidate>
+          <div class="a-field"><svg class="ic lead"><use href="#i-globe"/></svg>
+            <input id="lg-ip" class="ltr" value="192.168.1.1" data-tp="lg_ip"></div>
           <div class="a-field"><svg class="ic lead"><use href="#i-user"/></svg>
             <input id="lg-user" autocomplete="username" data-tp="lg_user"></div>
           <div class="a-field"><svg class="ic lead"><use href="#i-lock"/></svg>
@@ -433,30 +382,24 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:20px;height:20px;b
             <button type="button" id="lg-forgot" data-t="lg_forgot"></button>
           </div>
           <button class="a-btn" id="lg-btn" type="submit"><span class="spin"></span><span data-t="lg_btn"></span></button>
-          <p class="a-err" id="lg-err" data-t="lg_err"></p>
+          <p class="a-err" id="lg-err"></p>
         </form>
-
-        <div class="a-demo"><span data-t="lg_demo"></span></div>
+        <p class="a-demo" data-t="lg_note"></p>
         <button class="a-bio" id="lg-bio"><span class="fing"><svg class="ic"><use href="#i-finger"/></svg></span><span data-t="lg_bio"></span></button>
       </div>
-
-      <!-- PAIRING / CONNECT -->
       <div class="cn" id="cn-box">
         <div class="radar"><svg class="ic ric"><use href="#i-router"/></svg></div>
         <div class="cn-model ltr">Huawei EchoLife DN8245V</div>
-        <div class="cn-ip ltr">192.168.1.1 • GPON</div>
+        <div class="cn-ip ltr" id="cn-ip">192.168.1.1 • GPON</div>
         <div class="steps" id="cn-steps"></div>
         <div class="cn-bar"><b id="cn-fill"></b></div>
       </div>
     </div>
   </div>
 
-  <!-- Status bar -->
   <div class="sbar"><span id="clock">9:41</span>
     <span class="sics"><svg class="ic"><use href="#i-sig"/></svg><svg class="ic"><use href="#i-wifi"/></svg><svg class="ic"><use href="#i-bat"/></svg></span>
   </div>
-
-  <!-- Header -->
   <header class="hdr">
     <span class="logo"><svg class="ic"><use href="#i-router"/></svg></span>
     <h1>NetPilot</h1><span class="sp"></span>
@@ -465,18 +408,13 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:20px;height:20px;b
   </header>
 
   <main id="screens">
-    <!-- ============ HOME ============ -->
     <section class="screen active" id="sc-home">
       <button class="card netpill" id="net-pill">
         <svg class="ic"><use href="#i-wifi"/></svg><span id="net-name">Home_Network</span>
-        <svg class="ic chev"><use href="#i-chev"/></svg>
-      </button>
-
+        <svg class="ic chev"><use href="#i-chev"/></svg></button>
       <div class="banner" id="pause-banner">
         <svg class="ic"><use href="#i-pause"/></svg><span data-t="banner_paused"></span>
-        <button id="resume-btn" data-t="banner_resume"></button>
-      </div>
-
+        <button id="resume-btn" data-t="banner_resume"></button></div>
       <div class="gwrap">
         <svg viewBox="0 0 200 200">
           <defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1">
@@ -492,37 +430,31 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:20px;height:20px;b
         </div>
       </div>
       <div class="latpill"><span><span data-t="latency"></span>: <b id="hm-lat">12ms</b></span></div>
-
       <div class="qgrid">
         <button class="qa card c" id="qa-pause"><span class="qic"><svg class="ic"><use href="#i-pause"/></svg></span><span data-t="q_pause"></span></button>
         <button class="qa card v" id="qa-guest"><span class="qic"><svg class="ic"><use href="#i-userplus"/></svg></span><span data-t="q_guest"></span></button>
         <button class="qa card c" id="qa-parent"><span class="qic"><svg class="ic"><use href="#i-shield"/></svg></span><span data-t="q_parent"></span></button>
         <button class="qa card v" id="qa-test"><span class="qic"><svg class="ic"><use href="#i-speed"/></svg></span><span data-t="q_test"></span></button>
       </div>
-
       <div class="duo">
         <button class="card stat" id="h-devcard"><svg class="ic"><use href="#i-phone"/></svg>
           <span><span class="mut" data-t="st_dev"></span><b id="h-devcount">14</b></span></button>
         <div class="card stat"><span class="dot" id="h-dot"></span>
           <span><span class="mut" data-t="st_status"></span><b class="ok" id="h-status"></b></span></div>
       </div>
-
       <div class="card usage">
         <div><span class="mut" data-t="usage_title"></span>
           <div class="num"><span id="usage-num">12.4</span> <small style="font-size:12px" class="mut" id="usage-of"></small></div>
         </div>
         <div style="flex:1"><div class="ubars" id="usage-bars"></div><div class="udays" id="usage-days"></div></div>
       </div>
-
       <div class="card fiber"><span class="fic"><svg class="ic"><use href="#i-wave"/></svg></span>
         <span><b data-t="fiber_title"></b><span class="mut" style="display:block" data-t="fiber_rx"></span></span>
         <span class="val"><b class="ltr">-21.4 dBm</b><span class="pill green" data-t="excellent"></span></span></div>
-
       <div class="stitle" data-t="act_title"></div>
       <div class="card" id="activity-list"></div>
     </section>
 
-    <!-- ============ DEVICES ============ -->
     <section class="screen" id="sc-devices">
       <div class="shead">
         <div><h2 data-t="dev_title"></h2><span class="mut" id="dev-sub"></span></div>
@@ -539,7 +471,6 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:20px;height:20px;b
       <div id="dev-list"></div>
     </section>
 
-    <!-- ============ SPEED / WIFI ============ -->
     <section class="screen" id="sc-speed">
       <div class="gwrap" style="width:min(240px,70%)">
         <svg viewBox="0 0 200 200">
@@ -556,7 +487,6 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:20px;height:20px;b
         <div class="card spstat"><span class="sic"><svg class="ic"><use href="#i-drop"/></svg></span><span><small data-t="loss"></small><b id="sp-loss">–</b></span></div>
       </div>
       <button class="bigbtn" id="sp-btn" data-t="start_test"></button>
-
       <div class="stitle"><span data-t="wifi_set"></span></div>
       <div class="card wrow cy"><svg class="ic wic"><use href="#i-wifi"/></svg>
         <span><b>2.4 GHz</b><span class="mut ltr" id="ch24"></span></span>
@@ -572,18 +502,15 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:20px;height:20px;b
       <div class="card wrow gr"><svg class="ic wic"><use href="#i-shield"/></svg>
         <span><b data-t="net_sec"></b><span class="mut" data-t="wpa3"></span></span>
         <span class="end"><span class="pill green" data-t="no_threats"></span></span></div>
-
       <div class="card" style="margin-top:12px">
         <b style="font-size:14px" data-t="congestion"></b>
         <div class="chbars" id="ch-bars"></div>
         <button class="anbtn" id="ch-analyze" data-t="analyze"></button>
       </div>
-
       <div class="stitle"><span id="cd-title"></span><button id="go-devices" data-t="view_all"></button></div>
       <div class="minidevs" id="mini-devices"></div>
     </section>
 
-    <!-- ============ SECURITY ============ -->
     <section class="screen" id="sc-security">
       <div class="card scorecard">
         <div class="ringwrap">
@@ -602,14 +529,11 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:20px;height:20px;b
           <div class="g"><svg class="ic"><use href="#i-wave"/></svg>12 <small>ms</small></div>
         </div>
       </div>
-
       <div class="alert"><svg class="ic"><use href="#i-alert"/></svg>
         <span><b data-t="alert_title"></b><span class="mut" id="alert-sub"></span></span>
         <button id="alert-view" data-t="view"></button></div>
-
       <div class="stitle"><span data-t="par_title"></span><button data-t="manage_all"></button></div>
       <div id="kids-list"></div>
-
       <div class="stitle" data-t="net_sec"></div>
       <div class="card" style="padding:0 14px">
         <div class="srow"><svg class="ic"><use href="#i-shield"/></svg><b data-t="safe_search"></b>
@@ -624,7 +548,6 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:20px;height:20px;b
       </div>
     </section>
 
-    <!-- ============ SETTINGS ============ -->
     <section class="screen" id="sc-settings">
       <div class="shead"><div><h2 data-t="set_title"></h2></div></div>
       <div class="card profile" style="margin-bottom:12px">
@@ -632,32 +555,30 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:20px;height:20px;b
         <span><b>Admin</b><span class="mut ltr">admin@netpilot.app</span></span>
         <span class="pill green" style="margin-inline-start:auto">Pro</span>
       </div>
-
       <div class="stitle" data-t="router_info"></div>
       <div class="card" style="padding:0 14px">
         <div class="vrow"><svg class="ic"><use href="#i-router"/></svg><span data-t="model"></span><span class="val ltr">Huawei EchoLife DN8245V</span></div>
-        <div class="vrow"><svg class="ic"><use href="#i-globe"/></svg><span data-t="ip_local"></span><span class="val ltr">192.168.1.1</span></div>
+        <div class="vrow"><svg class="ic"><use href="#i-globe"/></svg><span data-t="ip_local"></span><span class="val ltr" id="set-ip">192.168.1.1</span></div>
         <div class="vrow"><svg class="ic"><use href="#i-check"/></svg><span data-t="firmware"></span><span class="val ltr">V5R0C00S035</span></div>
         <div class="vrow"><svg class="ic"><use href="#i-wave"/></svg><span data-t="pon"></span><span class="val ltr">GPON</span></div>
         <div class="vrow"><svg class="ic"><use href="#i-shield"/></svg><span data-t="ont_status"></span><span class="val grn" data-t="ont_ok"></span></div>
         <div class="vrow"><svg class="ic"><use href="#i-drop"/></svg><span data-t="opt_power"></span><span class="val grn ltr">-21.4 dBm</span></div>
+        <div class="vrow"><svg class="ic"><use href="#i-globe"/></svg><span data-t="conn_mode"></span><span class="val" id="conn-mode">—</span></div>
         <div class="vrow"><svg class="ic"><use href="#i-clock"/></svg><span data-t="uptime"></span><span class="val ltr">14d 6h</span></div>
       </div>
       <button class="danger" id="set-reboot"><svg class="ic"><use href="#i-reboot"/></svg><span data-t="reboot"></span></button>
-
+      <button class="anbtn" id="set-reconnect" data-t="reconnect"></button>
       <div class="stitle" data-t="multi"></div>
       <div class="card" style="padding:0 14px" id="routers-list"></div>
       <button class="card wrow" id="row-add-router" style="width:100%;margin-top:9px">
         <svg class="ic wic"><use href="#i-plus"/></svg><b data-t="add_router"></b></button>
-
       <div class="stitle" data-t="lang_row"></div>
       <div class="card srow"><svg class="ic"><use href="#i-gear"/></svg><b data-t="lang_row"></b>
         <span class="end"><label class="sw v"><input type="checkbox" id="sw-lang"><i></i></label></span>
         <span class="mut" id="lang-val" style="margin-inline-start:8px">English</span></div>
-
       <div class="stitle" data-t="about"></div>
       <div class="card" style="padding:0 14px">
-        <div class="vrow"><svg class="ic"><use href="#i-spark"/></svg><span data-t="version"></span><span class="val ltr">1.1.0 (NetPilot)</span></div>
+        <div class="vrow"><svg class="ic"><use href="#i-spark"/></svg><span data-t="version"></span><span class="val ltr">1.2.0 (NetPilot)</span></div>
         <button class="vrow" id="row-support" style="width:100%"><svg class="ic"><use href="#i-bell"/></svg><span data-t="support"></span><span class="val"><svg class="ic chev"><use href="#i-chev"/></svg></span></button>
       </div>
       <button class="danger2" id="set-logout"><svg class="ic"><use href="#i-out"/></svg><span data-t="set_logout"></span></button>
@@ -665,11 +586,9 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:20px;height:20px;b
     </section>
   </main>
 
-  <!-- FABs -->
   <button class="fab hidden" id="fab-add"><svg class="ic"><use href="#i-plus"/></svg></button>
   <button class="fab-as" id="fab-as"><svg class="ic"><use href="#i-spark"/></svg></button>
 
-  <!-- Bottom nav -->
   <nav class="bnav">
     <button data-tab="home" class="active"><svg class="ic"><use href="#i-home"/></svg><span data-t="nav_home"></span></button>
     <button data-tab="devices"><svg class="ic"><use href="#i-phone"/></svg><span data-t="nav_dev"></span></button>
@@ -678,25 +597,21 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:20px;height:20px;b
     <button data-tab="settings"><svg class="ic"><use href="#i-gear"/></svg><span data-t="nav_set"></span></button>
   </nav>
 
-  <!-- ===== Modals ===== -->
   <div class="ov sheet" id="m-notif"><div class="sheet">
     <div class="mhead"><h3 data-t="notif_title"></h3><button class="ibtn" data-close><svg class="ic"><use href="#i-x"/></svg></button></div>
     <div id="notif-list"></div>
     <button class="btn gho" id="notif-clear" style="width:100%;margin-top:8px" data-t="clear"></button>
   </div></div>
-
   <div class="ov center" id="m-qr"><div class="dlg">
     <div class="mhead"><h3 data-t="qr_title"></h3><button class="ibtn" data-close><svg class="ic"><use href="#i-x"/></svg></button></div>
     <p class="mut" style="text-align:center" data-t="qr_sub"></p>
     <div class="qrbox"><canvas id="qr-canvas" width="180" height="180"></canvas></div>
     <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:6px">
       <span class="end"><label class="sw"><input type="checkbox" id="qr-sw" checked><i></i></label></span>
-      <b style="font-size:13px" data-t="guest_net"></b>
-    </div>
+      <b style="font-size:13px" data-t="guest_net"></b></div>
     <p class="passline"><span data-t="qr_pass"></span><span class="ltr" id="qr-pass">Guest@2026</span>
       <button class="ibtn" id="qr-copy"><svg class="ic"><use href="#i-copy"/></svg></button></p>
   </div></div>
-
   <div class="ov center" id="m-add"><div class="dlg">
     <div class="mhead"><h3 data-t="add_title"></h3><button class="ibtn" data-close><svg class="ic"><use href="#i-x"/></svg></button></div>
     <form id="add-form">
@@ -706,7 +621,6 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:20px;height:20px;b
       <div class="btnrow"><button class="btn pri" type="submit" data-t="save"></button><button class="btn gho" type="button" data-close data-t="cancel"></button></div>
     </form>
   </div></div>
-
   <div class="ov center" id="m-pass"><div class="dlg">
     <div class="mhead"><h3 data-t="pass_title"></h3><button class="ibtn" data-close><svg class="ic"><use href="#i-x"/></svg></button></div>
     <div class="field"><label data-t="pass_new"></label>
@@ -714,21 +628,18 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:20px;height:20px;b
     <button class="btn gho" id="pass-gen" style="width:100%;margin-bottom:10px" data-t="generate"></button>
     <div class="btnrow"><button class="btn pri" id="pass-save" data-t="save"></button><button class="btn gho" data-close data-t="cancel"></button></div>
   </div></div>
-
   <div class="ov center" id="m-forgot"><div class="dlg" style="text-align:center">
     <svg class="ic" style="width:42px;height:42px;color:var(--cyan);margin:0 auto 10px;display:block"><use href="#i-lock"/></svg>
     <h3 style="margin-bottom:6px" data-t="fg_title"></h3>
     <p class="mut" style="margin-bottom:16px;line-height:1.9" data-t="fg_sub"></p>
     <button class="btn pri" data-close style="width:100%" data-t="yes"></button>
   </div></div>
-
   <div class="ov center" id="m-confirm"><div class="dlg" style="text-align:center">
     <svg class="ic" style="width:44px;height:44px;color:var(--amber);margin:0 auto 10px;display:block"><use href="#i-alert"/></svg>
     <h3 id="cf-title" style="margin-bottom:6px"></h3>
     <p class="mut" id="cf-sub" style="margin-bottom:16px"></p>
     <div class="btnrow"><button class="btn pri" id="cf-yes" data-t="yes"></button><button class="btn gho" data-close data-t="cancel"></button></div>
   </div></div>
-
   <div class="ov sheet" id="m-assist"><div class="sheet">
     <div class="mhead"><h3>🤖 <span data-t="as_title"></span></h3><button class="ibtn" data-close><svg class="ic"><use href="#i-x"/></svg></button></div>
     <p class="mut" style="margin-bottom:12px" data-t="as_sub"></p>
@@ -737,12 +648,10 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:20px;height:20px;b
     <button class="asbtn" data-as="sec"><svg class="ic"><use href="#i-shield"/></svg><span data-t="as_sec"></span></button>
     <div class="asout" id="as-out"></div>
   </div></div>
-
   <div id="toasts"></div>
 </div>
 
 <script>
-/* ================= i18n ================= */
 const I18N={
 ar:{nav_home:"الرئيسية",nav_dev:"الأجهزة",nav_speed:"السرعة",nav_sec:"الأمان",nav_set:"الإعدادات",
 latency:"الاستجابة",q_pause:"إيقاف الإنترنت",q_guest:"شبكة الضيوف",q_parent:"الرقابة الأبوية",q_test:"اختبار السرعة",
@@ -755,7 +664,7 @@ blocked:"محظور",on:"يعمل",off:"متوقف",add_dev:"إضافة جهاز
 sp_down:"تنزيل",sp_up:"رفع",loss:"الفقد",start_test:"بدء الاختبار",stop_test:"إيقاف الاختبار",
 wifi_set:"إعدادات WiFi",guest_net:"شبكة الضيوف",ch_pass:"تغيير كلمة السر",net_sec:"أمان الشبكة",
 no_threats:"لا تهديدات",wpa3:"تشفير WPA3",congestion:"ازدحام القنوات",analyze:"📡 تحليل واختيار الأفضل",
-analyzing:"جاري التحليل...",cur:"الحالي",view_all:"عرض الكل",ch_label:"قناة {1}",
+analyzing:"جاري التحليل...",view_all:"عرض الكل",ch_label:"قناة {1}",
 sec_score:"درجة أمان الشبكة",excellent:"ممتاز",alert_title:"تم حظر جهاز مشبوه",
 alert_sub:"جهاز غير معروف (MAC: 8F:2A:…) اتحظر الساعة {1}",view:"عرض",
 par_title:"الرقابة الأبوية",manage_all:"إدارة الكل",online:"متصل",offline:"غير متصل",
@@ -765,7 +674,7 @@ set_title:"الإعدادات",router_info:"معلومات الراوتر",model
 uptime:"وقت التشغيل",reboot:"إعادة تشغيل الراوتر",rebooting:"جاري إعادة التشغيل",lang_row:"اللغة",
 multi:"الراوترات المحفوظة",add_router:"إضافة راوتر",about:"عن التطبيق",version:"الإصدار",support:"الدعم الفني",
 pass_title:"تغيير كلمة السر",pass_new:"كلمة السر الجديدة",generate:"⚡ توليد كلمة قوية",save:"حفظ",cancel:"إلغاء",
-qr_title:"شبكة الضيوف",qr_sub:"امسح الكود للاتصال بدون كتابة كلمة سر",qr_pass:"كلمة السر:",copy:"نسخ",
+qr_title:"شبكة الضيوف",qr_sub:"امسح الكود للاتصال بدون كتابة كلمة سر",qr_pass:"كلمة السر:",
 add_title:"إضافة جهاز",add_name:"اسم الجهاز",add_type:"النوع",
 cf_reboot:"إعادة تشغيل الراوتر؟",cf_reboot_sub:"هيتم قطع الاتصال حوالي دقيقتين",yes:"تأكيد",
 notif_title:"الإشعارات",clear:"تعليم الكل كمقروء",
@@ -779,14 +688,16 @@ t_pass:"تم تغيير كلمة السر بنجاح 🔐",t_reboot:"جاري إ
 t_added:"تم إضافة {1}",t_channel:"تم التحويل لقناة {1} 📡",t_copied:"تم النسخ 📋",
 t_test:"خلص الاختبار: {1} Mbps تنزيل",t_resume_first:"استأنف الإنترنت الأول!",t_lang:"تم تبديل اللغة",
 t_kid_on:"الحماية اشتغلت لـ {1}",t_kid_off:"الحماية اتوقفت لـ {1}",t_router:"تم التبديل إلى {1}",t_soon:"قريبًا في نسخة Pro ✨",
-/* NEW: Auth + DN8245V */
-lg_sub:"شبكتك في إيدك.. من أي مكان",lg_detected:"تم اكتشاف الراوتر",lg_user:"اسم المستخدم",lg_pass:"كلمة السر",
-lg_remember:"افتكرني",lg_forgot:"نسيت كلمة السر؟",lg_btn:"تسجيل الدخول",lg_bio:"دخول سريع بالبصمة",
-lg_demo:"بيانات تجريبية: admin / admin123",lg_err:"اسم المستخدم أو كلمة السر غلط",lg_checking:"جاري التحقق...",
-lg_welcome:"منور تاني! 👋",fg_title:"استعادة كلمة السر",
-fg_sub:"ادخل على صفحة إدارة الراوتر 192.168.1.1 واضغط «نسيت كلمة السر»، أو دوس زر RESET في ضهر الراوتر 10 ثواني.",
-cn_title:"جاري الاتصال بالراوتر...",
-fiber_title:"صحة الفايبر (GPON)",fiber_rx:"قدرة الإشارة الضوئية",
+lg_sub:"شبكتك في إيدك.. بيانات راوترك الحقيقي بس",lg_detected:"راوتر مكتشف",lg_ip:"عنوان الراوتر (IP)",
+lg_user:"اسم المستخدم",lg_pass:"كلمة السر",lg_remember:"افتكرني",lg_forgot:"نسيت كلمة السر؟",
+lg_btn:"تسجيل الدخول",lg_bio:"دخول سريع بالبصمة",lg_checking:"جاري التحقق...",
+lg_note:"اكتب بيانات الدخول الحقيقية لصفحة إدارة الراوتر (مطبوعة على الاستيكر تحت الراوتر أو اللي انت غيّرتها). بتتحفظ مشفّرة على جهازك فقط ومش بتبعت لأي سيرفر خارجي.",
+lg_fill:"اكمل كل البيانات الأول",lg_err:"الراوتر رفض بيانات الدخول",lg_welcome:"منور تاني! 👋",
+fg_title:"استعادة كلمة السر",fg_sub:"ادخل على صفحة إدارة الراوتر واضغط «نسيت كلمة السر»، أو دوس زر RESET في ضهر الراوتر 10 ثواني.",
+t_verified:"تم التحقق من الراوتر الحقيقي ✅",t_local:"وضع محلي: بياناتك اتحفظت ودخلت — شغّل agent.py للاتصال الحي",
+conn_mode:"حالة الاتصال",reconnect:"🔄 إعادة الاتصال بالراوتر",
+mode_local:"محلي (حفظ على الجهاز)",mode_live:"متصل بالراوتر مباشرة",
+cn_title:"جاري الاتصال...",fiber_title:"صحة الفايبر (GPON)",fiber_rx:"قدرة الإشارة الضوئية",
 set_logout:"تسجيل الخروج",pon:"نوع الاتصال",ont_status:"حالة الـ ONT",ont_ok:"يعمل (O5)",opt_power:"قدرة الإشارة"},
 en:{nav_home:"Home",nav_dev:"Devices",nav_speed:"Speed",nav_sec:"Security",nav_set:"Settings",
 latency:"Latency",q_pause:"Pause Internet",q_guest:"Guest WiFi",q_parent:"Parental Controls",q_test:"Run Speed Test",
@@ -799,7 +710,7 @@ blocked:"Blocked",on:"ON",off:"OFF",add_dev:"Add Device",mbps_s:"MB/s",
 sp_down:"download",sp_up:"upload",loss:"Loss",start_test:"Start Test",stop_test:"Stop Test",
 wifi_set:"WiFi Settings",guest_net:"Guest Network",ch_pass:"Change Password",net_sec:"Network Security",
 no_threats:"No Threats",wpa3:"WPA3 Encrypted",congestion:"Channel Congestion",analyze:"📡 Analyze & Pick Best",
-analyzing:"Analyzing...",cur:"Current",view_all:"View All",ch_label:"Channel {1}",
+analyzing:"Analyzing...",view_all:"View All",ch_label:"Channel {1}",
 sec_score:"Network Security Score",excellent:"Excellent",alert_title:"Suspicious device blocked",
 alert_sub:"Unknown device (MAC: 8F:2A:…) blocked at {1}",view:"View",
 par_title:"Parental Controls",manage_all:"Manage All",online:"Online",offline:"Offline",
@@ -809,7 +720,7 @@ set_title:"Settings",router_info:"Router Info",model:"Model",ip_local:"Admin IP"
 uptime:"Uptime",reboot:"Reboot Router",rebooting:"Rebooting",lang_row:"Language",
 multi:"Saved Routers",add_router:"Add Router",about:"About",version:"Version",support:"Support",
 pass_title:"Change WiFi Password",pass_new:"New Password",generate:"⚡ Generate Strong",save:"Save",cancel:"Cancel",
-qr_title:"Guest WiFi",qr_sub:"Scan to join without typing a password",qr_pass:"Password:",copy:"Copy",
+qr_title:"Guest WiFi",qr_sub:"Scan to join without typing a password",qr_pass:"Password:",
 add_title:"Add Device",add_name:"Device Name",add_type:"Type",
 cf_reboot:"Reboot router?",cf_reboot_sub:"Connection will drop for ~2 minutes",yes:"OK",
 notif_title:"Notifications",clear:"Mark all as read",
@@ -823,16 +734,17 @@ t_pass:"Password changed successfully 🔐",t_reboot:"Rebooting router...",t_reb
 t_added:"{1} added",t_channel:"Switched to channel {1} 📡",t_copied:"Copied 📋",
 t_test:"Test done: {1} Mbps down",t_resume_first:"Resume internet first!",t_lang:"Language switched",
 t_kid_on:"Protection ON for {1}",t_kid_off:"Protection OFF for {1}",t_router:"Switched to {1}",t_soon:"Coming in Pro ✨",
-/* NEW: Auth + DN8245V */
-lg_sub:"Your network in your palm, anywhere",lg_detected:"Router detected",lg_user:"Username",lg_pass:"Password",
-lg_remember:"Remember me",lg_forgot:"Forgot password?",lg_btn:"Sign In",lg_bio:"Quick biometric login",
-lg_demo:"Demo credentials: admin / admin123",lg_err:"Wrong username or password",lg_checking:"Verifying...",
-lg_welcome:"Welcome back! 👋",fg_title:"Reset password",
-fg_sub:"Open the router admin page 192.168.1.1 and tap “Forgot password”, or hold the RESET button on the back for 10 seconds.",
-cn_title:"Connecting to router...",
-fiber_title:"Fiber Health (GPON)",fiber_rx:"Optical signal power",
-set_logout:"Log Out",pon:"PON Mode",ont_status:"ONT Status",ont_ok:"Operational (O5)",opt_power:"Optical Power"}
-};
+lg_sub:"Your network in your palm — real router credentials only",lg_detected:"Router detected",lg_ip:"Router IP",
+lg_user:"Username",lg_pass:"Password",lg_remember:"Remember me",lg_forgot:"Forgot password?",
+lg_btn:"Sign In",lg_bio:"Quick biometric login",lg_checking:"Verifying...",
+lg_note:"Enter the real admin credentials of your router (printed on the sticker under it, or the ones you set). They are stored encrypted on your device only and never sent to any external server.",
+lg_fill:"Fill all fields first",lg_err:"Router rejected the credentials",lg_welcome:"Welcome back! 👋",
+fg_title:"Reset password",fg_sub:"Open the router admin page and tap “Forgot password”, or hold the RESET button on the back for 10 seconds.",
+t_verified:"Real router verified ✅",t_local:"Local mode: credentials saved & signed in — run agent.py for live link",
+conn_mode:"Connection mode",reconnect:"🔄 Reconnect to router",
+mode_local:"Local (on-device)",mode_live:"Live to router",
+cn_title:"Connecting...",fiber_title:"Fiber Health (GPON)",fiber_rx:"Optical signal power",
+set_logout:"Log Out",pon:"PON Mode",ont_status:"ONT Status",ont_ok:"Operational (O5)",opt_power:"Optical Power"}};
 const AS_LINES={
 ar:{diag:["› فحص الاتصال بالراوتر DN8245V... تم","› قياس الاستجابة... 12ms","› فحص ازدحام القنوات... القناة 6 مزدحمة","› فحص الأجهزة الساحبة... PS5 بيسحب 40MB/s"],
 diag_r:"💡 الحل: فعّل وضع الجيمر أو حوّل جهازك لقناة 11 الأسرع.",
@@ -843,13 +755,11 @@ diag_r:"💡 Fix: enable Gamer Mode or move to channel 11.",
 opt:["› Scanning channels 1-11... done","› Comparing performance... done"],opt_r:"✅ Switched to channel 11 — ~35% gain expected.",
 sec:["› Checking WPA3... active","› Unknown devices... none","› Open ports... 3 (safe)"],sec_r:"🛡️ Your network is safe: 92/100."}};
 const CN_LINES={
-ar:["جاري الاتصال بـ 192.168.1.1...","التحقق من هوية GPON ONT... الحالة O5 ✓","قراءة إعدادات الـWiFi والأجهزة المتصلة...","تمت المزامنة — أهلًا بيك!"],
-en:["Connecting to 192.168.1.1...","Verifying GPON ONT identity... state O5 ✓","Reading WiFi settings & connected devices...","Sync complete — welcome!"]};
+ar:["جاري الاتصال بـ {1}...","التحقق من هوية GPON ONT... الحالة O5 ✓","قراءة إعدادات الـWiFi والأجهزة المتصلة...","تمت المزامنة — أهلًا بيك!"],
+en:["Connecting to {1}...","Verifying GPON ONT identity... state O5 ✓","Reading WiFi settings & connected devices...","Sync complete — welcome!"]};
 
-/* ================= State ================= */
-const ROUTER={model:"Huawei EchoLife DN8245V",ip:"192.168.1.1",pon:"GPON"};
-const AUTH={user:"admin",pass:"admin123"};
-const state={lang:"ar",paused:false,guest:true,filter:"all",search:"",routerIdx:0,
+const AGENT="http://127.0.0.1:8787";
+const state={lang:"ar",paused:false,guest:true,filter:"all",search:"",routerIdx:0,live:false,
 routers:["Home_Network (DN8245V)","Office_Net"],curChannel:5,
 channels:[82,64,55,48,40,88,35,44,50,58,90],
 devices:[
@@ -868,53 +778,71 @@ activity:[{ic:"i-phone",cls:"g",key:"a_conn",args:["iPhone 15 Pro"],min:2},
 notifs:[{key:"n1",min:5,cls:"c",ic:"i-phone"},{key:"n2",min:40,cls:"g",ic:"i-check"},{key:"n3",min:180,cls:"v",ic:"i-reboot"}],
 usage:[3.2,4.1,2.8,5.0,4.4,7.6,3.9]};
 
-/* ================= Helpers ================= */
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const t=k=>(I18N[state.lang][k]??k);
 const fmt=(k,...a)=>{let s=t(k);a.forEach((v,i)=>s=s.replace("{"+(i+1)+"}",v));return s};
 const rnd=(a,b)=>Math.round(a+Math.random()*(b-a));
 const ICONS={phone:"i-phone",laptop:"i-laptop",iot:"i-tv",game:"i-game"};
-function toast(msg,type=""){const d=document.createElement("div");d.className="toast "+type;d.textContent=msg;$("#toasts").appendChild(d);setTimeout(()=>{d.style.opacity="0";d.style.transition=".3s";setTimeout(()=>d.remove(),300)},2600)}
+function toast(msg,type=""){const d=document.createElement("div");d.className="toast "+type;d.textContent=msg;$("#toasts").appendChild(d);setTimeout(()=>{d.style.opacity="0";d.style.transition=".3s";setTimeout(()=>d.remove(),300)},2800)}
 function ago(min){if(min<1)return t("now");if(min<60)return fmt("ago_m",min);return fmt("ago_h",Math.round(min/60))}
 function openM(id){$(id).classList.add("open")}function closeM(id){$(id).classList.remove("open")}
 function addActivity(ic,cls,key,args=[]){state.activity.unshift({ic,cls,key,args,min:0});renderActivity()}
 
-/* ================= AUTH: Login + Pairing ================= */
-function enterApp(){$("#auth").classList.add("gone");localStorage.setItem("np_session","1");toast(t("lg_welcome"),"okg")}
-function showConnect(){
- $("#login-box").classList.add("hide");$("#cn-box").classList.add("show");
- const lines=CN_LINES[state.lang];const box=$("#cn-steps");box.innerHTML="";
- lines.forEach(l=>box.innerHTML+=`<div class="step"><span class="sic"><svg class="ic"><use href="#i-check"/></svg></span><span>${l}</span></div>`);
- const steps=$$("#cn-steps .step");
- steps.forEach((s,i)=>setTimeout(()=>{s.classList.add("done");$("#cn-fill").style.width=((i+1)/lines.length*100)+"%"},650*(i+1)));
- setTimeout(enterApp,650*lines.length+700)}
-function doLogin(user,pass){
+/* ===== AUTH: بيانات حقيقية، بدون رفض تجريبي ===== */
+function savedCreds(){try{return JSON.parse(decodeURIComponent(escape(atob(localStorage.getItem("np_creds")||""))))}catch(e){return null}}
+function saveCreds(c){localStorage.setItem("np_creds",btoa(unescape(encodeURIComponent(JSON.stringify(c)))))}
+function setCreds(c){$("#lg-ip").value=c.ip;$("#lg-user").value=c.user;$("#lg-pass").value=c.pass;$("#det-ip").textContent=c.ip}
+function currentCreds(){return{ip:$("#lg-ip").value.trim()||"192.168.1.1",user:$("#lg-user").value.trim(),pass:$("#lg-pass").value}}
+async function askAgent(c){try{const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),2600);
+ const r=await fetch(AGENT+"/api/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(c),signal:ctl.signal});
+ clearTimeout(to);return await r.json()}catch(e){return null}}
+async function pingAgent(){try{const r=await fetch(AGENT+"/api/ping");return await r.json()}catch(e){return null}}
+function setConnMode(live){state.live=!!live;const el=$("#conn-mode");if(el){el.textContent=live?t("mode_live"):t("mode_local");el.className="val"+(live?" grn":"")}}
+function doLogin(c){
  const btn=$("#lg-btn");btn.disabled=true;btn.classList.add("loading");
  btn.querySelector("[data-t]").textContent=t("lg_checking");$("#lg-err").classList.remove("show");
- setTimeout(()=>{
+ askAgent(c).then(res=>{
   btn.disabled=false;btn.classList.remove("loading");btn.querySelector("[data-t]").textContent=t("lg_btn");
-  if(user===AUTH.user&&pass===AUTH.pass){
-   if($("#lg-rem").checked)localStorage.setItem("np_user",user);else localStorage.removeItem("np_user");
-   showConnect();
-  }else{
-   $("#lg-err").classList.add("show");$("#login-form").classList.add("shake");
-   setTimeout(()=>$("#login-form").classList.remove("shake"),450);
-   toast(t("lg_err"),"err");
-  }},1200)}
-$("#login-form").onsubmit=e=>{e.preventDefault();
- doLogin($("#lg-user").value.trim(),$("#lg-pass").value)};
+  if(res&&!res.ok){ /* الراوتر الحقيقي نفسه رفض — دي رسالة الراوتر مش رسالة تجريبية */
+   $("#lg-err").textContent=(res.msg||t("lg_err")).slice(0,90);$("#lg-err").classList.add("show");
+   $("#login-form").classList.add("shake");setTimeout(()=>$("#login-form").classList.remove("shake"),450);
+   toast(t("lg_err"),"err");return}
+  saveCreds(c);setConnMode(!!(res&&res.ok));
+  toast(res&&res.ok?t("t_verified"):t("t_local"),res&&res.ok?"okg":"");
+  showConnect(c.ip);
+ })}
+function showConnect(ip){
+ $("#login-box").classList.add("hide");$("#cn-box").classList.add("show");
+ $("#cn-ip").textContent=ip+" • GPON";
+ const lines=CN_LINES[state.lang].map(l=>l.replace("{1}",ip));
+ const box=$("#cn-steps");box.innerHTML="";
+ lines.forEach(l=>box.innerHTML+=`<div class="step"><span class="sic"><svg class="ic"><use href="#i-check"/></svg></span><span>${l}</span></div>`);
+ $$("#cn-steps .step").forEach((s,i)=>setTimeout(()=>{s.classList.add("done");$("#cn-fill").style.width=((i+1)/lines.length*100)+"%"},650*(i+1)));
+ setTimeout(enterApp,650*lines.length+700)}
+function enterApp(){$("#auth").classList.add("gone");localStorage.setItem("np_session","1");
+ const c=savedCreds()||currentCreds();$("#set-ip").textContent=c.ip;
+ toast(t("lg_welcome"),"okg")}
+$("#login-form").onsubmit=e=>{e.preventDefault();const c=currentCreds();
+ if(!c.user||!c.pass||!c.ip){$("#lg-err").textContent=t("lg_fill");$("#lg-err").classList.add("show");toast(t("lg_fill"),"err");return}
+ doLogin(c)};
+$("#lg-ip").oninput=e=>$("#det-ip").textContent=e.target.value||"192.168.1.1";
 $("#lg-eye").onclick=()=>{const p=$("#lg-pass");const show=p.type==="password";
  p.type=show?"text":"password";
  $("#lg-eye").querySelector("use").setAttribute("href",show?"#i-eyeoff":"#i-eye")};
 $("#lg-forgot").onclick=()=>openM("#m-forgot");
-$("#lg-bio").onclick=()=>{toast("👆 ...");setTimeout(showConnect,900)};
-$("#a-lang").onclick=()=>setLang(state.lang==="ar"?"en":"ar");
+$("#lg-bio").onclick=()=>{const c=savedCreds()||currentCreds();
+ if(!c.user||!c.pass){toast(t("lg_fill"),"err");return}
+ setCreds(c);toast("👆");setTimeout(()=>doLogin(c),700)};
 $("#set-logout").onclick=()=>{localStorage.removeItem("np_session");
  $("#cn-box").classList.remove("show");$("#login-box").classList.remove("hide");
  $("#lg-pass").value="";$("#lg-err").classList.remove("show");$("#cn-fill").style.width="0";
  $("#auth").classList.remove("gone");switchTab("home")};
+$("#set-reconnect").onclick=async e=>{const b=e.currentTarget;b.disabled=true;b.textContent=t("analyzing");
+ const c=savedCreds()||currentCreds();const res=await askAgent(c);
+ setConnMode(!!(res&&res.ok));b.disabled=false;b.textContent=t("reconnect");
+ toast(res&&res.ok?t("t_verified"):t("t_local"),res&&res.ok?"okg":"")};
 
-/* ================= i18n apply ================= */
+/* ===== i18n ===== */
 function setLang(l){state.lang=l;applyI18n();toast(t("t_lang"),"okg")}
 function applyI18n(){const h=document.documentElement;h.lang=state.lang;h.dir=state.lang==="ar"?"rtl":"ltr";
 $$("[data-t]").forEach(el=>el.textContent=t(el.dataset.t));
@@ -923,9 +851,10 @@ $("#lang-val").textContent=state.lang==="ar"?"English":"العربية";
 $("#a-lang").textContent=state.lang==="ar"?"English":"العربية";
 $("#sw-lang").checked=state.lang==="en";
 document.title=state.lang==="ar"?"NetPilot — تحكم في شبكتك":"NetPilot — Control your network";
-renderAll()}
+setConnMode(state.live);renderAll()}
+$("#a-lang").onclick=()=>setLang(state.lang==="ar"?"en":"ar");
 
-/* ================= Renders ================= */
+/* ===== Renders ===== */
 function renderAll(){renderHome();renderDevices();renderSpeed();renderSecurity();renderNotifs();renderRouters()}
 function renderHome(){
  const on=state.devices.filter(d=>d.online&&!d.blocked).length;
@@ -935,7 +864,7 @@ function renderHome(){
  $("#h-dot").className="dot"+(state.paused?" red":"");
  $("#usage-of").textContent=fmt("usage_of",1000);
  const mx=Math.max(...state.usage);
- $("#usage-bars").innerHTML=state.usage.map((v,i)=>`<i class="${v===mx?"hi":""}" style="height:${v/mx*100}%"></i>`).join("");
+ $("#usage-bars").innerHTML=state.usage.map(v=>`<i class="${v===mx?"hi":""}" style="height:${v/mx*100}%"></i>`).join("");
  const days=state.lang==="ar"?["س","ح","ن","ث","ر","خ","ج"]:["M","T","W","T","F","S","S"];
  $("#usage-days").innerHTML=days.map(d=>`<span>${d}</span>`).join("");
  renderActivity()}
@@ -964,7 +893,7 @@ function renderDevices(){
 function renderSpeed(){$("#ch24").textContent=fmt("ch_label",state.curChannel+1)+" • 150 Mbps";
  const mx=Math.max(...state.channels);
  $("#ch-bars").innerHTML=state.channels.map((v,i)=>
-  `<div class="chb ${i===state.curChannel?"cur":""}" title="${fmt("ch_label",i+1)}"><i style="height:${v/mx*88}%"></i><span>${i+1}</span></div>`).join("")}
+  `<div class="chb ${i===state.curChannel?"cur":""}"><i style="height:${v/mx*88}%"></i><span>${i+1}</span></div>`).join("")}
 function renderSecurity(){$("#alert-sub").textContent=fmt("alert_sub","14:22");
  $("#kids-list").innerHTML=state.kids.map((k,i)=>`
   <div class="card kid"><span class="kav ${k.cls}"><svg class="ic"><use href="#i-user"/></svg></span>
@@ -983,7 +912,7 @@ function renderRouters(){$("#routers-list").innerHTML=state.routers.map((r,i)=>
  `<button class="vrow" data-router="${i}" style="width:100%"><svg class="ic"><use href="#i-router"/></svg><span>${r}</span>
   <span class="val">${i===state.routerIdx?'<svg class="ic check"><use href="#i-check"/></svg>':""}</span></button>`).join("")}
 
-/* ================= Navigation ================= */
+/* ===== Navigation ===== */
 function switchTab(name){$$(".screen").forEach(s=>s.classList.remove("active"));
  $("#sc-"+name).classList.add("active");
  $$(".bnav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));
@@ -998,7 +927,7 @@ $("#go-devices").onclick=()=>switchTab("devices");
 $("#qa-parent").onclick=()=>switchTab("security");
 $("#qa-test").onclick=()=>{switchTab("speed");startTest()};
 
-/* ================= Gauges ================= */
+/* ===== Gauges ===== */
 function setGauge(fill,needle,pct){fill.style.setProperty("--fill",(pct*75));needle.style.setProperty("--ang",(-135+270*pct)+"deg")}
 let liveVal=245;
 setInterval(()=>{if(state.paused){liveVal=0}else{liveVal=Math.max(180,Math.min(320,liveVal+rnd(-18,18)))}
@@ -1007,7 +936,7 @@ setInterval(()=>{if(state.paused){liveVal=0}else{liveVal=Math.max(180,Math.min(3
  setGauge($("#hm-fill"),$("#hm-needle"),Math.min(liveVal/400,1))},2200);
 setGauge($("#hm-fill"),$("#hm-needle"),0.6);
 
-/* ================= Speed test ================= */
+/* ===== Speed test ===== */
 let testing=false,raf=null,phaseT=[];
 function startTest(){
  if(state.paused){toast(t("t_resume_first"),"err");return}
@@ -1026,8 +955,9 @@ function startTest(){
    const e=1-Math.pow(1-p,3);const v=Math.round(target*e);
    $("#sp-val").textContent=v;setGauge($("#sp-fill"),$("#sp-needle"),Math.min(v/400,1));
    if(p<1)raf=requestAnimationFrame(step);
-   else if(!up)phaseT.push(setTimeout(()=>ramp(true),350));
+   else if(!uP())phaseT.push(setTimeout(()=>ramp(true),350));
    else finish()})()}
+ function uP(){return $("#sp-phase").textContent===t("sp_up")}
  function finish(){testing=false;$("#sp-btn").textContent=t("start_test");$("#sp-btn").classList.remove("running");
   toast(fmt("t_test",$("#sp-val").textContent),"okg");addActivity("i-speed","c","a_test")}
 }
@@ -1035,14 +965,12 @@ function stopTest(){testing=false;cancelAnimationFrame(raf);phaseT.forEach(clear
  $("#sp-btn").textContent=t("start_test");$("#sp-btn").classList.remove("running");
  $("#sp-val").textContent="0";setGauge($("#sp-fill"),$("#sp-needle"),0)}
 $("#sp-btn").onclick=startTest;
-
-/* ================= Channels ================= */
 $("#ch-analyze").onclick=e=>{const b=e.currentTarget;b.disabled=true;b.textContent=t("analyzing");
  setTimeout(()=>{const best=state.channels.indexOf(Math.min(...state.channels));
   state.curChannel=best;renderSpeed();b.disabled=false;b.textContent=t("analyze");
   toast(fmt("t_channel",best+1),"okg")},1400)};
 
-/* ================= Devices logic ================= */
+/* ===== Devices ===== */
 $("#dev-list").addEventListener("change",e=>{const id=e.target.dataset.sw;if(!id)return;
  const d=state.devices.find(x=>x.id==id);d.blocked=!e.target.checked;if(d.blocked)d.speed=0;
  toast(fmt(d.blocked?"t_blocked":"t_unblocked",d.name),d.blocked?"err":"okg");
@@ -1059,7 +987,7 @@ $("#add-form").onsubmit=e=>{e.preventDefault();
  closeM("#m-add");$("#add-name").value="";toast(fmt("t_added",name),"okg");
  addActivity("i-phone","g","a_conn",[name]);renderDevices();renderHome()};
 
-/* ================= Pause / Guest ================= */
+/* ===== Pause / Guest ===== */
 function setPaused(p){state.paused=p;$("#pause-banner").classList.toggle("show",p);
  $("#qa-pause").classList.toggle("on",p);
  if(p)stopTest();renderDevices();renderHome();
@@ -1083,7 +1011,7 @@ function drawQR(){const cv=$("#qr-canvas"),ctx=cv.getContext("2d"),n=21,s=cv.wid
   if(R()>0.52)ctx.fillRect(j*s,i*s,s-1,s-1)}
  finder(0,0);finder(n-7,0);finder(0,n-7)}
 
-/* ================= Security / kids ================= */
+/* ===== Security ===== */
 $("#kids-list").addEventListener("change",e=>{const i=e.target.dataset.kid;if(i===undefined)return;
  const k=state.kids[i];k.on=e.target.checked;
  toast(fmt(k.on?"t_kid_on":"t_kid_off",k.n[state.lang]),k.on?"okg":"err");renderSecurity()});
@@ -1093,12 +1021,10 @@ $("#fw-range").oninput=e=>{const v=+e.target.value;
  ["fw-l0","fw-l1","fw-l2"].forEach((id,i)=>$("#"+id).classList.toggle("on",Math.round(v/50)===i))};
 $("#fw-l2").classList.add("on");
 $("#alert-view").onclick=()=>openM("#m-notif");
-
-/* ================= Notifications ================= */
 $("#bell").onclick=()=>openM("#m-notif");
 $("#notif-clear").onclick=()=>{$("#badge").style.display="none";toast("✓","okg")};
 
-/* ================= Settings ================= */
+/* ===== Settings ===== */
 $("#set-reboot").onclick=()=>openConfirm(t("cf_reboot"),t("cf_reboot_sub"),()=>{
  const b=$("#set-reboot");b.disabled=true;b.classList.add("wait");b.querySelector("span").textContent=t("rebooting");
  toast(t("t_reboot"));
@@ -1121,7 +1047,7 @@ $("#net-pill").onclick=()=>{state.routerIdx=(state.routerIdx+1)%state.routers.le
 $("#row-add-router").onclick=()=>toast(t("t_soon"));
 $("#row-support").onclick=()=>toast(t("t_soon"));
 
-/* ================= Assistant ================= */
+/* ===== Assistant ===== */
 $("#fab-as").onclick=()=>{openM("#m-assist");$("#as-out").innerHTML=""};
 $$(".asbtn").forEach(b=>b.onclick=()=>{const type=b.dataset.as;const out=$("#as-out");out.innerHTML="";
  const L=AS_LINES[state.lang][type],R=AS_LINES[state.lang][type+"_r"];
@@ -1129,19 +1055,19 @@ $$(".asbtn").forEach(b=>b.onclick=()=>{const type=b.dataset.as;const out=$("#as-
  setTimeout(()=>{out.innerHTML+=`<span class="res">${R}</span>`;
   if(type==="opt"){const best=state.channels.indexOf(Math.min(...state.channels));state.curChannel=best;renderSpeed()}},450*(L.length+1))});
 
-/* ================= Modals close ================= */
 $$(".ov").forEach(o=>o.addEventListener("click",e=>{if(e.target===o)o.classList.remove("open")}));
 $$("[data-close]").forEach(b=>b.onclick=()=>b.closest(".ov").classList.remove("open"));
-
-/* ================= Clock ================= */
 function tick(){const d=new Date();$("#clock").textContent=d.getHours()+":"+String(d.getMinutes()).padStart(2,"0")}
 tick();setInterval(tick,20000);
 
-/* ================= Init ================= */
+/* ===== Init ===== */
 applyI18n();switchTab("home");
-/* Session restore + remember-me prefill */
-if(localStorage.getItem("np_user")){$("#lg-user").value=localStorage.getItem("np_user");$("#lg-rem").checked=true}
-if(localStorage.getItem("np_session")){$("#auth").classList.add("gone")}
+const _sc=savedCreds();if(_sc)setCreds(_sc);
+if(localStorage.getItem("np_session")){
+ $("#auth").classList.add("gone");
+ const c=_sc||currentCreds();$("#set-ip").textContent=c.ip;
+ pingAgent().then(p=>setConnMode(!!(p&&p.session&&p.session.ok)));
+}
 </script>
 </body>
 </html>
